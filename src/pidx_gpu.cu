@@ -528,6 +528,10 @@ extern "C" int gpu_resolve(int T, int dc, double budget_gb, int sortsz, int pinn
     tp[np++] = now();
     double t_plan = now() - t0;
     ring_th.join();
+    if (nb == 0) {   // no delta trees at all (e.g. a pack of only commits and trees): nothing to do on the GPU
+        printf("  gpu: no deltas, nothing to resolve\n");
+        return 0;
+    }
     double t_ringwait = now() - t0 - t_plan;
 
     double ta = now();

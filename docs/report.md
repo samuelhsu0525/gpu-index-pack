@@ -404,6 +404,7 @@ GPU 偵測到碰撞時設定旗標，程式以「SHA-1 collision attack detected
   - 名字沒有重複。
 
   開發期間有一次 GPU 批次排程錯誤，就是被「名字重複」檢查擋下來的，沒有寫出錯誤的索引。
+- 完整的正確性測試也找出一個邊界情況：完全沒有 delta 的 pack（weak scaling 的前幾個切片只有 commit 和 tree）在 GPU 路徑上會因為「0 個批次」而當掉。已修正並重新驗證。
 - **不支援的輸入會明確報錯**：thin pack（base 不在 pack 內）會像 git 一樣回報「unresolved deltas」。
 
 ### 2.9 挑戰與解法總覽
@@ -482,9 +483,8 @@ pidx 的設定：
 
 | 測試 | 結果 |
 |---|---|
-| 8 個 pack × 8 種設定（CPU tree、CPU level、GPU 強制開啟、C 或 Rust 或 GPU sha1dc、一般 SHA-1），每次執行前刪除輸出 | **64 / 64 組的 `.idx` 和 `.rev` 和 git 逐 byte 相同** |
+| 13 個 pack（3 個真實 repo、3 種 delta 深度、big blob、REF_DELTA、5 個 weak scaling 切片）× 8 種設定（CPU tree、CPU level、GPU 強制開啟、C 或 Rust 或 GPU sha1dc、一般 SHA-1），每次執行前刪除輸出 | **104 / 104 組的 `.idx` 和 `.rev` 和 git 逐 byte 相同** |
 | 8 種損壞的 pack × 8 種設定 | **64 / 64 組以 exit 128 結束，沒有留下輸出檔** |
-| weak scaling 的 5 個 Linux kernel 切片（pidx Rust 版） | 5 / 5 逐 byte 相同 |
 | GPU sha1dc 單元測試：2 萬個隨機 buffer（0–70 KB）、長度 0–299 的所有情況 | 和 git 的 C 版 sha1dc 雜湊值與碰撞旗標完全一致 |
 | GPU sha1dc 對 git 的碰撞測試檔 `t/t0013/shattered-1.pdf` | **正確偵測出碰撞** |
 
