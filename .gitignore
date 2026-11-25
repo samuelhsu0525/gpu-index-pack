@@ -1,0 +1,9 @@
+build/
+work/
+rsdc/target/
+rsdc/Cargo.lock
+*.o
+*.idx
+*.rev
+*.pack
+__pycache__/
