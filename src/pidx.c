@@ -31,8 +31,11 @@
 #include "sha1.h"   /* third_party/sha1dc */
 
 static double now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + t.tv_nsec * 1e-9; }
+// _exit, not exit: in GPU builds gpu_prewarm() may still be initializing CUDA on its own thread, and the
+// runtime's exit-time teardown racing with that initialization crashes (exit 139 instead of 128)
 static void die(const char *fmt, ...) {
-    va_list ap; va_start(ap, fmt); fputs("fatal: ", stderr); vfprintf(stderr, fmt, ap); fputc('\n', stderr); va_end(ap); exit(128);
+    va_list ap; va_start(ap, fmt); fputs("fatal: ", stderr); vfprintf(stderr, fmt, ap); fputc('\n', stderr); va_end(ap);
+    fflush(stdout); fflush(stderr); _exit(128);
 }
 static void usage(void) {
     fprintf(stderr,
