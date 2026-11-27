@@ -4,7 +4,7 @@
 #   git + Chacon's SIMD sha1dc series, git + Schindelin's Rust sha1dc series (GitGitGadget #2240),
 #   gitoxide (max-pure, includes sirocco), bare clones of git/git, linux, llvm-project,
 #   repacks with delta depth 10/50/250, a pack with large blobs, a REF_DELTA pack, corrupted packs,
-#   and the weak-scaling slices of the linux pack.
+#   hand-built edge-case packs (mkspecial.py), and the weak-scaling slices of the linux pack.
 set -e
 source "$(dirname "$0")/env.sh"
 cd "$WORK"; mkdir -p src inst data
@@ -49,6 +49,8 @@ if [ ! -d data/corrupt ]; then
   make -C "$HERE/.." prototypes >/dev/null; "$BIN/packscan" "$(pack_of git)" data/git_tab.bin > /dev/null
   $PY "$HERE/mkcorrupt.py" "$(pack_of git)" data/git_tab.bin data/corrupt
 fi
+# --- hand-built edge cases: duplicate objects, a pack that forces a stitch re-walk with 2 chunks
+[ -f data/special/stitch.pack ] || { mkdir -p data/special; $PY "$HERE/mkspecial.py" data/special; }
 # --- weak scaling: the piece containing HEAD of `pack-objects --max-pack-size=206*T MB` (nested prefixes)
 mkdir -p data/weak; HEADC=$($G -C linux.git rev-parse HEAD)
 mkslice() { local t=$1 d=data/weak/tmp$1; [ -f data/weak/w$t.pack ] && return; rm -rf $d; mkdir -p $d

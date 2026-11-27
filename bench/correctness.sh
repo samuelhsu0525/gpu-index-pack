@@ -5,12 +5,14 @@ source "$(dirname "$0")/env.sh"; cd "$WORK"
 CFGS=("pidx --sha1=dc" "pidx --sha1=plain" "pidx --sha1=dc --level" "pidx-rs --sha1=dc-rs"
       "pidx-gpu --gpu --gpu-min 0 --sha1=dc" "pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc"
       "pidx-gpu --gpu --gpu-min 0 --sha1=plain" "pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs")
-PACKS="$(pack_of git) $(pack_of linux) $(pack_of llvm) $(ls data/d10/objects/pack/*.pack data/d50/objects/pack/*.pack data/d250/objects/pack/*.pack data/big/objects/pack/*.pack) data/ref.pack $(ls data/weak/w{1,2,4,8,16}.pack)"
+PACKS="$(pack_of git) $(pack_of linux) $(pack_of llvm) $(ls data/d10/objects/pack/*.pack data/d50/objects/pack/*.pack data/d250/objects/pack/*.pack data/big/objects/pack/*.pack) data/ref.pack $(ls data/weak/w{1,2,4,8,16}.pack) data/special/dup.pack data/special/stitch.pack"
 fail=0
 for P in $PACKS; do
   rm -f "$OUT/ref.idx" "$OUT/ref.rev"; "$GITREF" index-pack --threads=$THREADS --rev-index -o "$OUT/ref.idx" "$P" > /dev/null 2>&1
+  # stitch.pack only exercises the re-walk with exactly two pass-1 chunks
+  case $P in *stitch.pack) TOPT="-t 2 --cpt 1";; *) TOPT="-t $THREADS";; esac
   for cfg in "${CFGS[@]}"; do set -- $cfg; b=$1; shift; [ -x "$BIN/$b" ] || continue
-    rm -f "$OUT/c.idx" "$OUT/c.rev"; "$BIN/$b" -t $THREADS "$@" -o "$OUT/c.idx" --rev "$OUT/c.rev" "$P" > /dev/null 2>&1; ex=$?
+    rm -f "$OUT/c.idx" "$OUT/c.rev"; "$BIN/$b" $TOPT "$@" -o "$OUT/c.idx" --rev "$OUT/c.rev" "$P" > /dev/null 2>&1; ex=$?
     if [ $ex = 0 ] && cmp -s "$OUT/c.idx" "$OUT/ref.idx" && cmp -s "$OUT/c.rev" "$OUT/ref.rev"; then r=SAME; else r="DIFF(exit=$ex)"; fail=1; fi
     echo "$(basename "$P" | cut -c1-16) [$cfg] $r"; done
 done

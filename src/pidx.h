@@ -22,6 +22,7 @@ void hash_obj(int type, const unsigned char *data, uint64_t size, unsigned char 
 void *gpu_prewarm(void *arg);
 extern int gpu_cpudc, gpu_split; extern uint64_t gpu_bigh, gpu_blk;
 int gpu_resolve(int T, int use_dc, double budget_gb, int sortsz, int pinned);
+void cpu_resolve_roots(const uint32_t *r, uint64_t n);   // CPU tree resolver for the given base objects
 #ifdef __cplusplus
 }
 #endif

@@ -372,9 +372,12 @@ static void launch(Live &L, Batch &bb, Dev &dv, int maxd, int dc, int T, cudaStr
 static void finish(Live &L, Batch &bb, int dc, cudaStream_t sc) {
     double ts = now();
     CK(cudaStreamSynchronize(sc));
-    int herr; CK(cudaMemcpy(&herr, L.dv->err, 4, cudaMemcpyDeviceToHost)); if (herr) { fprintf(stderr, "GPU delta error %d in batch %d\n", herr, L.b); exit(1); }
+    // the delta kernels validate every instruction: an error here is a corrupt pack (exit 128, like the CPU path)
+    int herr; CK(cudaMemcpy(&herr, L.dv->err, 4, cudaMemcpyDeviceToHost)); if (herr) { fprintf(stderr, "fatal: corrupt delta (GPU delta error %d in batch %d)\n", herr, L.b); exit(128); }
+    // pass 1 already inflated and Adler-checked every stream with zlib, so an nvCOMP failure is not the pack's
+    // fault but a GPU/nvCOMP problem: keep exit code 1 (as for CUDA errors) so it is not mistaken for corruption
     std::vector<nvcompStatus_t> hs(L.n); CK(cudaMemcpy(hs.data(), L.dv->st, L.n * sizeof(nvcompStatus_t), cudaMemcpyDeviceToHost));
-    for (size_t j = 0; j < L.n; j++) if (hs[j] != nvcompSuccess) { fprintf(stderr, "nvcomp status %d at node %zu\n", (int)hs[j], j); exit(1); }
+    for (size_t j = 0; j < L.n; j++) if (hs[j] != nvcompSuccess) { fprintf(stderr, "pidx: nvCOMP inflate failed (status %d, object at offset %lu) on data zlib accepted\n", (int)hs[j], (unsigned long)O[bb.nodes[j]].off); exit(1); }
     float m; cudaEventElapsedTime(&m, L.e[0], L.e[1]); ms_inf += m; cudaEventElapsedTime(&m, L.e[1], L.e[2]); ms_apply += m; cudaEventElapsedTime(&m, L.e[2], L.e[3]); ms_hash += m;
     for (size_t j = L.lb1; j < L.n; j++) O[bb.nodes[j]].real = L.ty[j];
     if ((!dc || !gpu_cpudc) && L.n > (size_t)L.lb1) {   // names computed on the GPU (plain SHA-1, or sha1dc below the size cut)
@@ -492,8 +495,11 @@ extern "C" int gpu_resolve(int T, int dc, double budget_gb, int sortsz, int pinn
       int split = gpu_split >= 0 ? gpu_split : (dc && gpu_cpudc);
       if (F > budget && split) { budget /= 2; two_areas = 1; } }
     std::vector<int> bat(N, -1); int nb = 0; uint64_t acc = 0, maxfoot = 0;
+    std::vector<uint32_t> cpu_roots;   // delta trees that cannot fit in one device area: resolved on the CPU
+    uint64_t cpu_foot = 0, cpu_maxfoot = 0;
     for (uint64_t i = 0; i < N; i++) if (O[i].base < 0 && kid_beg[i + 1] > kid_beg[i]) {
-        if (foot[i] > budget) { fprintf(stderr, "subtree of %lu needs %.2f GB > budget\n", i, foot[i] / 1e9); exit(1); }
+        // the CPU resolver keeps only the buffers along the current path, so any tree fits there
+        if (foot[i] > budget) { cpu_roots.push_back((uint32_t)i); cpu_foot += foot[i]; cpu_maxfoot = std::max(cpu_maxfoot, foot[i]); continue; }
         if (acc + foot[i] > budget || nb == 0) { nb++; acc = 0; }
         bat[i] = nb - 1; acc += foot[i]; if (acc > maxfoot) maxfoot = acc;
     }
@@ -528,8 +534,17 @@ extern "C" int gpu_resolve(int T, int dc, double budget_gb, int sortsz, int pinn
     tp[np++] = now();
     double t_plan = now() - t0;
     ring_th.join();
-    if (nb == 0) {   // no delta trees at all (e.g. a pack of only commits and trees): nothing to do on the GPU
-        printf("  gpu: no deltas, nothing to resolve\n");
+    auto resolve_on_cpu = [&]() {
+        if (cpu_roots.empty()) return;
+        double tc = now();
+        fprintf(stderr, "pidx: %zu delta tree(s) need more than the GPU budget of %.2f GB (largest %.2f GB), resolving them on the CPU\n",
+                cpu_roots.size(), budget / 1e9, cpu_maxfoot / 1e9);
+        cpu_resolve_roots(cpu_roots.data(), cpu_roots.size());
+        printf("  gpu: %zu oversized tree(s) (%.2f GB) resolved on the CPU in %.3f s\n", cpu_roots.size(), cpu_foot / 1e9, now() - tc);
+    };
+    if (nb == 0) {   // no delta trees for the GPU (e.g. a pack of only commits and trees, or only oversized trees)
+        printf("  gpu: no deltas for the GPU\n");
+        resolve_on_cpu();
         return 0;
     }
     double t_ringwait = now() - t0 - t_plan;
@@ -554,6 +569,7 @@ extern "C" int gpu_resolve(int T, int dc, double budget_gb, int sortsz, int pinn
         if (dc) { if (gpu_cpudc) hash_out(Ls[b], B[b], T, sx, evo); else hash_big(Ls[b], B[b], T, sx, evo); }
         if (nd_ == 1 && b + 1 < nb) launch(Ls[b + 1], B[b + 1], dv[0], maxd, dc, T, scs[0], evr, dummy);
     }
+    resolve_on_cpu();   // after the GPU batches: ndelta_done is only updated by this thread until here
     printf("  gpu-plan: foot %.3f batch %.3f bucket %.3f sort %.3f ringwait %.3f\n", tp[1] - tp[0], tp[2] - tp[1], tp[3] - tp[2], tp[4] - tp[3], t_ringwait);
     printf("  gpu: sha1 %s | ", !dc ? "plain-GPU" : gpu_cpudc ? "sha1dc-CPU" : "sha1dc-GPU(hybrid)");
     printf("gpu: batches %d (budget %.1f GB%s, max %.2f GB) prewarm %.3f plan %.3f alloc %.3f prep %.3f h2d %.3f (%.1f GB) [inflate %.3f apply %.3f sha %.3f GPU-s] fin %.3f out %.3f (d2h %.1f GB, cpu sha1dc %.3f, wait %.3f) | %.1f GB reconstructed%s%s\n",

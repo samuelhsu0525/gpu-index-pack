@@ -9,3 +9,5 @@ use std::{ptr, slice};
     let hasher = *Box::from_raw(h as *mut Hasher);
     match hasher.finalize() { Ok(d) => { ptr::copy_nonoverlapping(d.as_bytes().as_ptr(), out, 20); 0 } Err(_) => 1 }
 }
+/// drops a hasher without finalizing it
+#[no_mangle] pub unsafe extern "C" fn rsdc_free(h: *mut c_void) { drop(Box::from_raw(h as *mut Hasher)); }

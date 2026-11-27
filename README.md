@@ -73,19 +73,23 @@ build/pidx --help
 ```
 
 Packs smaller than 1 GB use the CPU path even with `--gpu` (`--gpu-min 0` forces the GPU).
+Delta trees too large for the GPU memory budget are resolved on the CPU after the GPU batches.
 `--sha1=plain` disables collision detection and exists only for comparison.
 
 Supported:
 - OFS_DELTA and REF_DELTA packs;
 - packs over 2 GB (64-bit offset table);
-- blobs of any size, streamed in pass 1.
+- blobs of any size, streamed in pass 1;
+- duplicate objects (the same object stored twice), accepted as `git index-pack` does without `--strict`
+  since git 2.50: the first occurrence of a name expands its REF_DELTA children.
 
 Not supported:
 - thin packs (`--fix-thin`);
 - reading from `--stdin`;
 - collision checks against objects that already exist in a repository.
 
-Corrupt packs are rejected with exit code 128.
+Corrupt packs are rejected with exit code 128, and no `.idx` / `.rev` is left behind (outputs are written to a
+temporary file and renamed). Usage errors exit with 1, as do CUDA or nvCOMP failures in the GPU builds.
 
 ## Reproducing the experiments
 
