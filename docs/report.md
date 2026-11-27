@@ -405,6 +405,9 @@ GPU 偵測到碰撞時設定旗標，程式以「SHA-1 collision attack detected
 
   開發期間有一次 GPU 批次排程錯誤，就是被「名字重複」檢查擋下來的，沒有寫出錯誤的索引。
 - 完整的正確性測試也找出一個邊界情況：完全沒有 delta 的 pack（weak scaling 的前幾個切片只有 commit 和 tree）在 GPU 路徑上會因為「0 個批次」而當掉。已修正並重新驗證。
+- 兩個手工建構的邊界情況 pack（`bench/mkspecial.py`）抓到另外兩個錯誤，都已修正：
+  - **銜接補走越過整塊錯誤的走訪**（`stitch.pack`）：舊版會保留其中的假物件，把正常的 pack 誤判為損壞。現在沒遇上的那塊整塊捨棄。
+  - **重複物件**（`dup.pack`，git 2.50 起在沒有 `--strict` 時接受）：舊版會把 REF_DELTA 子物件還原兩次。現在只由名字第一次出現的物件展開子物件，`.idx` 中同名條目依 pack 順序排列。
 - **不支援的輸入會明確報錯**：thin pack（base 不在 pack 內）會像 git 一樣回報「unresolved deltas」。
 
 ### 2.9 挑戰與解法總覽
@@ -435,7 +438,7 @@ GPU 偵測到碰撞時設定旗標，程式以「SHA-1 collision attack detected
 | 記憶體 | 503 GB |
 | GPU | NVIDIA RTX A6000（Ampere，sm_86），48 GB，**PCIe 3.0 x16** |
 | 作業系統 | Ubuntu 22.04.3，NVIDIA driver 535.129 |
-| 編譯器 | gcc 11.4（`-O3 -march=native -fopenmp`）；nvcc 12.2（`-O3 -arch=sm_86`）；Rust 1.100（`sha1dc` crate 0.1.3，`-C target-cpu=native`） |
+| 編譯器 | gcc 11.4（`-O3 -march=native -fopenmp`）；nvcc 12.2（`-O3 -arch=sm_86`）；Rust 1.100（`sha1dc` crate 0.1.5，`-C target-cpu=native`） |
 | 函式庫 | zlib 1.2.11、OpenSSL 3.0.2、nvCOMP 6.0、git 2.56.1 的 sha1dc 原始碼 |
 
 **量測方式**：
@@ -483,7 +486,7 @@ pidx 的設定：
 
 | 測試 | 結果 |
 |---|---|
-| 13 個 pack（3 個真實 repo、3 種 delta 深度、big blob、REF_DELTA、5 個 weak scaling 切片）× 8 種設定（CPU tree、CPU level、GPU 強制開啟、C 或 Rust 或 GPU sha1dc、一般 SHA-1），每次執行前刪除輸出 | **104 / 104 組的 `.idx` 和 `.rev` 和 git 逐 byte 相同** |
+| 15 個 pack（3 個真實 repo、3 種 delta 深度、big blob、REF_DELTA、5 個 weak scaling 切片、2 個手工邊界情況 pack）× 8 種設定（CPU tree、CPU level、GPU 強制開啟、C 或 Rust 或 GPU sha1dc、一般 SHA-1），每次執行前刪除輸出 | **120 / 120 組的 `.idx` 和 `.rev` 和 git 逐 byte 相同** |
 | 8 種損壞的 pack × 8 種設定 | **64 / 64 組以 exit 128 結束，沒有留下輸出檔** |
 | GPU sha1dc 單元測試：2 萬個隨機 buffer（0–70 KB）、長度 0–299 的所有情況 | 和 git 的 C 版 sha1dc 雜湊值與碰撞旗標完全一致 |
 | GPU sha1dc 對 git 的碰撞測試檔 `t/t0013/shattered-1.pdf` | **正確偵測出碰撞** |
