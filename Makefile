@@ -16,15 +16,23 @@ CUDA_ARCH ?= sm_86
 # nvCOMP install: must contain include/nvcomp/ and lib64/ (or lib/)
 NVCOMP    ?= /usr/local/nvcomp
 CFLAGS    ?= -O3 -march=native
+CPPFLAGS  ?=
+LDFLAGS   ?=
 PY        ?= python3
+OMPFLAGS  ?= -fopenmp
+OMPLIBS   ?=
+# macOS (Apple silicon, Homebrew libomp + openssl@3, Apple clang), CPU variants only:
+#   make CC=clang CFLAGS="-O3 -mcpu=apple-m1" OMPFLAGS="-Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include" \
+#        OMPLIBS="-L/opt/homebrew/opt/libomp/lib -lomp" CPPFLAGS=-I/opt/homebrew/opt/openssl@3/include \
+#        LDFLAGS=-L/opt/homebrew/opt/openssl@3/lib
 
 B        := build
 SHA1DC   := third_party/sha1dc
 NVLIBDIR := $(firstword $(wildcard $(NVCOMP)/lib64) $(NVCOMP)/lib)
 RSLIB    := rsdc/target/release/libpidx_sha1dc.a
 
-COMMON   := $(CFLAGS) -fopenmp -Wall -Wno-deprecated-declarations -I$(SHA1DC)
-LIBS     := -lz -lcrypto -lpthread
+COMMON   := $(CFLAGS) $(CPPFLAGS) $(OMPFLAGS) -Wall -Wno-deprecated-declarations -I$(SHA1DC)
+LIBS     := $(LDFLAGS) $(OMPLIBS) -lz -lcrypto -lpthread
 NVFLAGS  := -O3 -arch=$(CUDA_ARCH) -Xcompiler -fopenmp -I$(SHA1DC) -I$(B) -I$(NVCOMP)/include
 NVLINK   := -L$(NVLIBDIR) -Xlinker -rpath=$(NVLIBDIR) -lnvcomp
 RSLIBS   := -ldl -lm
@@ -77,9 +85,9 @@ $(B)/pidx-gpu-rs: $(B)/pidx_gr.o $(B)/pidx_gpu.o $(SHA1DC_O) $(RSLIB)
 $(B)/sha1dc_test: tests/sha1dc_test.cu $(B)/sha1dc_dev.cuh $(SHA1DC_O)
 	$(NVCC) -O3 -arch=$(CUDA_ARCH) -I$(SHA1DC) -I$(B) -o $@ tests/sha1dc_test.cu $(SHA1DC_O)
 $(B)/packscan: prototypes/packscan.c | $(B)
-	$(CC) -O2 -o $@ $< -lz -lcrypto -Wno-deprecated-declarations
+	$(CC) -O2 $(CPPFLAGS) -o $@ $< $(LDFLAGS) -lz -lcrypto -Wno-deprecated-declarations
 $(B)/bfind: prototypes/bfind.c | $(B)
-	$(CC) -O2 -fopenmp -o $@ $< -lz -lcrypto -Wno-deprecated-declarations -Wno-unused-result
+	$(CC) -O2 $(OMPFLAGS) $(CPPFLAGS) -o $@ $< $(LDFLAGS) $(OMPLIBS) -lz -lcrypto -Wno-deprecated-declarations -Wno-unused-result
 $(B)/gpuinflate: prototypes/gpuinflate.cu | $(B)
 	$(NVCC) -O2 -arch=$(CUDA_ARCH) -Xcompiler -fopenmp -I$(NVCOMP)/include -o $@ $< $(NVLINK) -lz
 

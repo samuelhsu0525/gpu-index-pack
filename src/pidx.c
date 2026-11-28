@@ -439,7 +439,12 @@ int main(int argc, char **argv) {
     double t0 = now();
     int fd = open(packp, O_RDONLY); struct stat st; if (fd < 0 || fstat(fd, &st)) die("cannot open %s: %s", packp, strerror(errno));
     if (st.st_size < 32) die("not a pack: %s", packp);
+#ifdef MAP_POPULATE
     pk = mmap(NULL, st.st_size, PROT_READ, MAP_PRIVATE | MAP_POPULATE, fd, 0);
+#else   /* macOS: no MAP_POPULATE; ask for read-ahead instead */
+    pk = mmap(NULL, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
+    if (pk != MAP_FAILED) madvise((void *)pk, st.st_size, MADV_WILLNEED);
+#endif
     if (pk == MAP_FAILED) die("cannot map %s: %s", packp, strerror(errno));
     if (memcmp(pk, "PACK", 4)) die("not a pack: %s", packp);
     uint32_t ver = (pk[4] << 24) | (pk[5] << 16) | (pk[6] << 8) | pk[7];
@@ -520,7 +525,7 @@ int main(int argc, char **argv) {
     }
     // gather into one array in pack order
     N = extra.n; for (int k = 0; k < C; k++) N += to[k] - from[k];
-    if (N != nobj) { fprintf(stderr, "found %lu objects, header says %u\n", N, nobj); die("object count mismatch"); }
+    if (N != nobj) { fprintf(stderr, "found %llu objects, header says %u\n", (unsigned long long)N, nobj); die("object count mismatch"); }
     O = malloc(N * sizeof(obj_t));
     {
         uint64_t x = 0; size_t ei = 0; uint64_t *dst = malloc((C + 1) * 8);
@@ -551,7 +556,7 @@ int main(int argc, char **argv) {
         for (uint64_t i = 0; i < N; i++) if (O[i].type == 7) { memcpy(refs[r].sha, pk + O[i].off + O[i].hdr - 20, 20); refs[r].idx = i; r++; }
         qsort(refs, nref, sizeof(ref_t), cmp_ref);
         ref_claimed = calloc(nref, 1);
-        if (gpu || level) { fprintf(stderr, "pidx: pack has %lu REF_DELTA objects, using the CPU tree resolver\n", nref); gpu = 0; level = 0; }
+        if (gpu || level) { fprintf(stderr, "pidx: pack has %llu REF_DELTA objects, using the CPU tree resolver\n", (unsigned long long)nref); gpu = 0; level = 0; }
     }
     nd = nref;
     #pragma omp parallel for reduction(+:nd)
@@ -683,8 +688,8 @@ int main(int argc, char **argv) {
     }
     double t_write = now() - t7;
     double tot = now() - t0;
-    printf("pidx T=%d sha1=%s mode=%s objects=%lu deltas=%lu chunks=%d probes=%ld fixups=%ld\n",
-           T, use_dc ? (dc_rs ? "dc-rs" : "dc") : "plain", gpu ? "gpu" : level ? "level" : "tree", N, nd, C, probes, fixups);
+    printf("pidx T=%d sha1=%s mode=%s objects=%llu deltas=%llu chunks=%d probes=%ld fixups=%ld\n",
+           T, use_dc ? (dc_rs ? "dc-rs" : "dc") : "plain", gpu ? "gpu" : level ? "level" : "tree", (unsigned long long)N, (unsigned long long)nd, C, probes, fixups);
     printf("  map %.3f | pass1 walk %.3f (chunk max %.3f, sum %.3f) stitch %.3f | tree %.3f resolve %.3f | packsum %.3f (wait %.3f) | sort %.3f write %.3f | total %.3f s\n",
            t_map, t_walk, wmax, wsum, t_stitch, t_tree, t_resolve, t_packsum, t_sumwait, t_sort, t_write, tot);
     return 0;
