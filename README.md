@@ -2,17 +2,22 @@
 
 `pidx` builds the index of a git packfile (`.idx` v2 and `.rev`) **byte-for-byte identical to
 `git index-pack`**, with all of git's checks kept: collision-detecting SHA-1 (sha1dc), per-object
-CRC32, the whole-pack checksum, and zlib's Adler-32. It is 7–11.5× faster than git 2.56.1 on large
+CRC32, the whole-pack checksum, and zlib's Adler-32. It is 7–11.6× faster than git 2.56.1 on large
 repositories.
 
 | 32 threads, median of 3 | Linux kernel (6.6 GB pack) | llvm-project (4.1 GB) | git/git (0.33 GB) |
 |---|---:|---:|---:|
-| git 2.56.1 | 194.6 s | 126.2 s | 7.68 s |
-| gitoxide | 74.0 s | 51.2 s | 3.63 s |
-| pidx, CPU only (Rust sha1dc) | 24.3 s (8.0×) | 21.2 s (6.0×) | 1.03 s (7.5×) |
-| **pidx, GPU** (sha1dc on the GPU) | **16.9 s (11.5×)** | **18.1 s (7.0×)** | 1.13 s (falls back to the CPU) |
+| git 2.56.1 | 191.1 s | 128.2 s | 7.49 s |
+| gitoxide | 74.2 s | 52.6 s | 3.70 s |
+| pidx, CPU only (Rust sha1dc) | 24.9 s (7.7×) | 21.7 s (5.9×) | 1.07 s (7.0×) |
+| **pidx, GPU** (sha1dc on the GPU) | **16.4 s (11.6×)** | **18.1 s (7.1×)** | 1.06 s (falls back to the CPU) |
 
-Measured on 2× Xeon Gold 6226R (32 cores) and an RTX A6000.
+Measured on 2× Xeon Gold 6226R (32 cores) and an RTX A6000. pidx scales to 18.4–19.2× over its own
+single-thread time at 32 threads (git: 5.1×).
+
+On an Apple M1 (8 threads, CPU only, C sha1dc) pidx is 1.6–1.7× faster than git 2.56.1. There, software
+sha1dc dominates: pidx without collision detection is 3–4× faster again, and git with the SIMD/ARMv8 sha1dc
+patch matches pidx on the Linux kernel (102 s vs 99 s) and beats it on llvm-project (75.5 s vs 93.1 s).
 
 ## How it works
 
@@ -64,6 +69,17 @@ make test-sha1dc NVCOMP=...            # GPU sha1dc unit test and throughput
 nvCOMP can also come from pip: `pip install --target DIR nvidia-nvcomp-cu12`, then
 `NVCOMP=DIR/nvidia/libnvcomp`. If only `libnvcomp.so.N` exists there, create a `libnvcomp.so` symlink.
 
+### macOS (Apple silicon, CPU only)
+
+Use Apple clang with Homebrew `libomp` and `openssl@3` (Homebrew gcc does not work with recent macOS SDKs):
+
+```bash
+make CC=clang CFLAGS="-O3 -mcpu=apple-m1" \
+     OMPFLAGS="-Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include" \
+     OMPLIBS="-L/opt/homebrew/opt/libomp/lib -lomp" \
+     CPPFLAGS=-I/opt/homebrew/opt/openssl@3/include LDFLAGS=-L/opt/homebrew/opt/openssl@3/lib
+```
+
 ## Usage
 
 ```bash
@@ -102,7 +118,12 @@ bench/compare.sh    > compare.log     # end-to-end comparison (3 repetitions)
 bench/scaling.sh    > scaling.log     # strong and weak scaling
 bench/ablation.sh   > ablation.log    # ablations and sensitivity
 bench/parse_bench.py compare.log --median
+bench/macos.sh      > macos.log       # Apple silicon: correctness, comparison, strong scaling (CPU only)
+python3 docs/figures/make_figures.py --a6000 DIR_WITH_THE_THREE_LOGS --m1 macos.log --out docs/figures
 ```
+
+`make_figures.py` redraws every figure in `docs/figures/` (PDF and PNG) from the raw logs and writes each
+plotted number to `figures_data.txt`. It also reads `sha1dc_test.log` (output of `build/sha1dc_test`).
 
 ## Repository layout
 
@@ -115,5 +136,6 @@ bench/parse_bench.py compare.log --median
 | `rsdc/` | C-ABI wrapper around the Rust `sha1dc` crate |
 | `tests/sha1dc_test.cu` | GPU sha1dc vs. C sha1dc: random buffers, all short lengths, collision files, throughput |
 | `prototypes/` | feasibility tools: sequential pack scanner, first boundary-search prototype, nvCOMP inflate test |
-| `bench/` | experiment scripts and log parser |
+| `bench/` | experiment scripts (`macos.sh` for Apple silicon) and log parser |
+| `docs/figures/` | paper figures and `make_figures.py`, which regenerates them from the logs |
 | `docs/report.md` | full report |
