@@ -8,21 +8,32 @@ import re, sys, statistics
 
 def parse(path):
     rows, cur = [], None
+    section = ''
     for line in open(path, errors='replace'):
+        if line.startswith('#### '):
+            section = line[5:].strip()
+            cur = None
         if line.startswith('## '):
+            cur = None
             m = re.match(r'## git (\S+) T=(\d+) (\S+) load=([\d.]+)', line)
             if m:
-                cur = dict(tool='git-' + m[1], T=int(m[2]), repo=m[3], extra='', load=float(m[4])); rows.append(cur); continue
+                cur = dict(tool='git-' + m[1], T=int(m[2]), repo=m[3], extra='', load=float(m[4]), section=section); rows.append(cur); continue
             m = re.match(r'## gix T=(\d+) (\S+) load=([\d.]+)', line)
             if m:
-                cur = dict(tool='gix', T=int(m[1]), repo=m[2], extra='', load=float(m[3])); rows.append(cur); continue
+                cur = dict(tool='gix', T=int(m[1]), repo=m[2], extra='', load=float(m[3]), section=section); rows.append(cur); continue
             m = re.match(r'## (pidx\S*) T=(\d+) (\S+) ?(.*?) load=([\d.]+)', line)
             if m:
-                cur = dict(tool=m[1], T=int(m[2]), repo=m[3], extra=m[4].strip(), load=float(m[5])); rows.append(cur); continue
+                cur = dict(tool=m[1], T=int(m[2]), repo=m[3], extra=m[4].strip(), load=float(m[5]), section=section); rows.append(cur); continue
         if cur is None:
             continue
         m = re.search(r'TOTAL\s+([\d.]+) s', line)
         if m: cur['total'] = float(m[1])
+        m = re.search(r'\bmode=(tree|level|gpu)\b', line)
+        if m: cur['mode'] = m[1]
+        m = re.search(r'\binput_repo=(git|linux|llvm)\b', line)
+        if m: cur['input_repo'] = m[1]
+        m = re.search(r'\bRSS\s+(\d+) KB\b', line)
+        if m: cur['rss_bytes'] = int(m[1]) * 1024
         m = re.search(r'([\d.]+) (Indexing|Receiving) objects: 100%', line)
         if m: cur['p1'] = float(m[1])
         m = re.search(r'([\d.]+) Resolving deltas: 100%', line)

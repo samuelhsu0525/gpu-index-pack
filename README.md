@@ -119,11 +119,47 @@ bench/scaling.sh    > scaling.log     # strong and weak scaling
 bench/ablation.sh   > ablation.log    # ablations and sensitivity
 bench/parse_bench.py compare.log --median
 bench/macos.sh      > macos.log       # Apple silicon: correctness, comparison, strong scaling (CPU only)
-python3 docs/figures/make_figures.py --a6000 DIR_WITH_THE_THREE_LOGS --m1 macos.log --out docs/figures
+sed -n '/^#### compare$/,/^#### strong$/p' macos.log > macos-compare.log
+python3 docs/figures/make_figures.py --a6000 SERVER_LOG_DIR --m1 macos-compare.log --out docs/figures
 ```
 
 `make_figures.py` redraws every figure in `docs/figures/` (PDF and PNG) from the raw logs and writes each
 plotted number to `figures_data.txt`. It also reads `sha1dc_test.log` (output of `build/sha1dc_test`).
+
+### Compare independently measured platforms
+
+Use a result directory for each machine. The repeatable `--run LABEL=DIRECTORY`
+argument accepts Linux benchmark logs and macOS results, with any subset of
+platforms available. Use the actual machine and run mode in each label.
+
+```bash
+python3 docs/figures/make_figures.py \
+  --run 'Intel CPU=results/intel-cpu' \
+  --run 'M1 CPU=results/m1-cpu' \
+  --run 'M1 Pro CPU=results/m1-pro-cpu' \
+  --run 'M5 CPU=results/cpu-full-20261129.rzrmiP' \
+  --run 'A600 CPU+GPU=results/a600' \
+  --run 'TWCC CPU+GPU=results/twcc' \
+  --run '1060 CPU+GPU=results/1060' \
+  --out results/platform-figures
+```
+
+Requires Python with Matplotlib 3.7 or newer. Replace directory paths with the actual archives
+and omit any unavailable `--run` arguments. `--threads 8` restricts the
+end-to-end figures to 8-thread runs. Otherwise, the figure labels show each
+measurement's thread count. End-to-end speedups use the same platform, pack and
+thread count's Git 2.56.1 measurement. Strong scaling uses each series' own
+one-thread measurement and omits the speedup series when that measurement is
+missing. Plots distinguish GPU runs that report CPU fallback. Use matching pack
+SHA-256 hashes and thread counts for hardware-to-hardware timing comparisons.
+
+The new mode writes PNG/PDF figures and `platform_data.csv` with source file,
+thread count, sample count, medians, calculated ratios and pack hashes when
+available. It uses `compare.log`, `scaling.log`, `ablation.log`, and
+`sha1dc_test.log` on Linux, or `macos.log` (also accepts its split logs/CSVs),
+`cpu-extra.csv`, `weak-workload.json` and `inputs.json` on macOS. Missing groups
+produce no figure. New Linux ablation logs identify both inputs for the GPU
+threshold sweeps. Complete legacy pairs use the original Linux-then-LLVM order.
 
 ## Repository layout
 

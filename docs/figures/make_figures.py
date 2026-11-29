@@ -2,6 +2,7 @@
 """Paper figures for pidx, regenerated from the raw benchmark logs.
 
 usage: make_figures.py --a6000 DIR --m1 LOG [--out DIR]
+       make_figures.py --run 'Platform=DIR' [--run 'Platform=DIR' ...] [--threads N] [--out DIR]
   DIR (A6000 server): compare.log, scaling.log, ablation.log, sha1dc_test.log   (bench/*.sh output)
   LOG (Apple M1):     output of bench/macos.sh
 Writes fig_*.pdf (for LaTeX) and fig_*.png (preview) and figures_data.txt (every plotted number).
@@ -334,8 +335,25 @@ def fig_platforms(C, M, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--a6000', required=True); ap.add_argument('--m1'); ap.add_argument('--out', default=os.path.dirname(os.path.abspath(__file__)))
+    ap.add_argument('--a6000'); ap.add_argument('--m1'); ap.add_argument('--out')
+    ap.add_argument('--run', action='append', metavar='LABEL=DIRECTORY', help='plot one result directory; repeat for each platform')
+    ap.add_argument('--threads', type=int, help='restrict cross-platform comparison to this thread count')
     a = ap.parse_args()
+    if a.run:
+        if a.a6000 or a.m1:
+            ap.error('--run cannot be combined with --a6000 or --m1')
+        if a.threads is not None and a.threads < 1:
+            ap.error('--threads must be positive')
+        from pathlib import Path
+        from platform_figures import draw_results
+        try:
+            draw_results(a.run, Path(a.out or 'results/platform-figures'), a.threads)
+        except (ValueError, OSError) as error:
+            ap.error(str(error))
+        return
+    if not a.a6000 or a.threads is not None:
+        ap.error('provide --run for platform plots or --a6000 for the legacy paper plots; --threads requires --run')
+    a.out = a.out or os.path.dirname(os.path.abspath(__file__))
     os.makedirs(a.out, exist_ok=True)
     C = medians(parse(os.path.join(a.a6000, 'compare.log')))
     S = medians(parse(os.path.join(a.a6000, 'scaling.log')))
