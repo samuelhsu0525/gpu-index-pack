@@ -107,6 +107,58 @@ Not supported:
 Corrupt packs are rejected with exit code 128, and no `.idx` / `.rev` is left behind (outputs are written to a
 temporary file and renamed). Usage errors exit with 1, as do CUDA or nvCOMP failures in the GPU builds.
 
+## Capture one Linux result directory (Intel CPU or NVIDIA CPU+GPU)
+
+Run from the repo root. Use a fresh absolute `WORK` outside the project Git
+checkout for the original setup script. If comparing hosts, place copies of
+the same bare repositories in each `WORK` before setup and retain the pack hashes.
+
+```bash
+export WORK=/scratch/pidx-work
+export RUN_DIR="$PWD/results/intel-cpu"    # Use a new directory per run
+export THREADS=8 REPS=3                   # Set to the intended test matrix
+export SCALING_THREADS='1 2 4 8' WEAK_THREADS='1 2 4 8'
+mkdir -p "$RUN_DIR"
+
+# Choose one profile before continuing.
+export CPU_ONLY=1
+make -j"$(nproc)" default rs
+
+# NVIDIA profile instead: set RUN_DIR, NVCOMP and CUDA_ARCH for this machine.
+# export CPU_ONLY=0 NVCOMP=/path/to/nvcomp CUDA_ARCH=sm_86  # sm_86 is the original A6000 setting
+# make -j"$(nproc)" all-variants test-sha1dc
+
+bench/setup.sh       > "$RUN_DIR/setup.log" 2>&1
+bench/correctness.sh > "$RUN_DIR/correctness.log" 2>&1
+bench/compare.sh     > "$RUN_DIR/compare.log" 2>&1
+bench/scaling.sh     > "$RUN_DIR/scaling.log" 2>&1
+bench/ablation.sh    > "$RUN_DIR/ablation.log" 2>&1
+
+bash -c 'source bench/env.sh; cd "$WORK" || exit; for repo in git linux llvm; do
+  hash=$(sha256sum "$(pack_of "$repo")") || exit
+  printf '%s  %s.pack\n' "${hash%% *}" "$repo"
+done' > "$RUN_DIR/packs.sha256"
+
+# NVIDIA profile only.
+# build/sha1dc_test "$WORK/src/dc/t/t0013/shattered-1.pdf" > "$RUN_DIR/sha1dc_test.log" 2>&1
+```
+
+`setup.sh` prepares the baselines, the three source packs, and the derived
+packs. `correctness.sh` compares indexes and checks rejection of damaged packs.
+`compare.sh` records end-to-end timings and the Git OpenSSL controls.
+`scaling.sh` records strong and weak scaling. `ablation.sh` records changes in
+chunk count, CPU scheduling, input structure and, with CUDA enabled, GPU
+settings. The CUDA test logs GPU/CPU hash agreement and throughput. The three
+benchmark scripts share scratch output under `WORK/out`; run them sequentially.
+Check that correctness ends with `ALL CORRECT` and that all intended variants
+were present. If RAM is limited, set `SKIP_LEVEL=1` and record the omitted cases.
+Scaling currently measures CPU paths even in the NVIDIA profile. GPU correctness
+forces GPU use for small packs; end-to-end comparison retains the default CPU
+fallback threshold. For a smaller GPU such as a GTX 1060, verify the local CUDA
+toolchain, target architecture, nvCOMP support and available VRAM. Set
+`GPU_BUDGET` and the space-separated `GPU_BUDGETS` ablation sweep to sizes the
+device can support; `GPU_BUDGETS=''` omits the fixed-size sweep.
+
 ## Reproducing the experiments
 
 ```bash

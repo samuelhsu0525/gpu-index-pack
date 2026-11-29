@@ -46,7 +46,7 @@ fi
 [ -f data/ref.pack ] || $G -C git.git pack-objects --revs --all --stdout < /dev/null > data/ref.pack
 # --- corrupted copies of the git/git pack (trailer re-hashed so only internal checks can catch them)
 if [ ! -d data/corrupt ]; then
-  make -C "$HERE/.." prototypes >/dev/null; "$BIN/packscan" "$(pack_of git)" data/git_tab.bin > /dev/null
+  make -C "$HERE/.." build/packscan >/dev/null; "$BIN/packscan" "$(pack_of git)" data/git_tab.bin > /dev/null
   $PY "$HERE/mkcorrupt.py" "$(pack_of git)" data/git_tab.bin data/corrupt
 fi
 # --- hand-built edge cases: duplicate objects, a pack that forces a stitch re-walk with 2 chunks

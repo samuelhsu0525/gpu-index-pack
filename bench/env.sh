@@ -16,8 +16,10 @@ pack_of() { ls "$WORK/$1.git/objects/pack/"*.pack | head -1; }     # pack_of lin
 load()    { cut -d' ' -f1 /proc/loadavg; }
 
 # pidxrun <binary> <threads> <pack> <tag> [options...]   (prints pidx's own phase timers)
-pidxrun() { local b=$1 t=$2 p=$3 tag=$4; shift 4
+pidxrun() { local b=$1 t=$2 p=$3 tag=$4 input; shift 4
+  if [[ $b == pidx-gpu* && -n ${GPU_BUDGET:-} ]]; then set -- --budget "$GPU_BUDGET" "$@"; fi
   echo "## $b T=$t $tag $* load=$(load)"; rm -f "$OUT/b.idx" "$OUT/b.rev"
+  case $p in */*.git/objects/pack/*) input=${p%/objects/pack/*}; input=${input##*/}; echo "  input_repo=${input%.git}";; esac
   "$BIN/$b" -t "$t" "$@" -o "$OUT/b.idx" --rev "$OUT/b.rev" "$p" 2>&1 | sed 's/^/  /'; }
 # gitrun <variant> <threads> <pack> <tag>   (variant = dc | ossl | chacon | dscho, see setup.sh)
 gitrun() { echo "## git $1 T=$2 $4 load=$(load)"
