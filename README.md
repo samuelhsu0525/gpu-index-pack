@@ -71,6 +71,9 @@ nvCOMP can also come from pip: `pip install --target DIR nvidia-nvcomp-cu12`, th
 
 ### macOS (Apple silicon, CPU only)
 
+To prepare the real repository datasets, Git baselines, Rust sha1dc and gitoxide,
+see [the macOS setup guide](bench/SETUP_MACOS.md).
+
 Use Apple clang with Homebrew `libomp` and `openssl@3` (Homebrew gcc does not work with recent macOS SDKs):
 
 ```bash
@@ -79,6 +82,30 @@ make CC=clang CFLAGS="-O3 -mcpu=apple-m1" \
      OMPLIBS="-L/opt/homebrew/opt/libomp/lib -lomp" \
      CPPFLAGS=-I/opt/homebrew/opt/openssl@3/include LDFLAGS=-L/opt/homebrew/opt/openssl@3/lib
 ```
+
+## Capture one Apple silicon CPU result directory
+
+Use the same procedure separately on M1, M1 Pro and M5. For a fresh machine,
+follow [the macOS setup guide](bench/SETUP_MACOS.md). The extended CPU runner uses
+Python 3.11 or later and the default project-local `work` directory.
+
+```bash
+project="$PWD"                           # run from the repo root
+source work/macos-env.sh
+mkdir -p "$project/results"
+run_dir=$(mktemp -d "$project/results/macos-cpu.XXXXXX")
+(cd /private/tmp && THREADS=8 REPS=3 bash "$project/bench/macos.sh") \
+  > "$run_dir/macos.log" 2>&1
+python3 bench/cpu_full_macos.py "$run_dir" all > "$run_dir/extra-progress.log" 2>&1
+```
+
+`macos.sh` writes basic correctness, end-to-end comparison and a strong-scaling
+section to `macos.log`. The extended runner creates the derived packs, covers
+corruption checks, adds strong/weak scaling and CPU ablations, and writes
+`cpu-extra.csv`, per-command `raw/` logs, `inputs.json`, `weak-workload.json`, and
+the split `macos-compare.*` / `macos-strong.*` files. Large level cases are
+omitted by default. A logged `DIFF` requires investigation even if the script
+prints `done-macos`.
 
 ## Usage
 

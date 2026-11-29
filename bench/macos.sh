@@ -1,21 +1,37 @@
 #!/bin/bash
 # CPU-only experiments on macOS / Apple silicon (no GPU): correctness, comparison with git, strong scaling.
-# Expects: packs in $WORK/packs/{git,linux,llvm}.pack and git builds in $WORK/inst/{dc,ossl,chacon}
+# Expects: packs in $WORK/packs/{git,linux,llvm}.pack, Git builds in
+# $WORK/inst/{dc,ossl,chacon,dscho}, pidx and pidx-rs in $BIN, and gitoxide at $GIX.
 # (see README, "macOS"). Output format matches the Linux scripts, so parse_bench.py works on it.
+set -eo pipefail
+export LC_ALL=C
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 WORK=${WORK:-$HERE/../work}; BIN=${BIN:-$HERE/../build}; PY=${PY:-python3}
-NT=${THREADS:-$(sysctl -n hw.ncpu)}; REPS=${REPS:-3}
-OUT=$WORK/out; mkdir -p "$OUT"
-load() { sysctl -n vm.loadavg | awk '{print $2}'; }
-pidxrun() { local t=$1 p=$2 tag=$3; shift 3
-  echo "## pidx T=$t $tag $* load=$(load)"; rm -f "$OUT/b.idx" "$OUT/b.rev"
-  "$BIN/pidx" -t "$t" "$@" -o "$OUT/b.idx" --rev "$OUT/b.rev" "$p" 2>&1 | sed 's/^/  /'; }
+GIX=${GIX:-$WORK/src/gitoxide/target/release/gix}
+NT=${THREADS:-$("$PY" -c 'import os; print(os.cpu_count() or 1)')}; REPS=${REPS:-3}
+P() { echo "$WORK/packs/$1.pack"; }
+for executable in "$BIN"/{pidx,pidx-rs} "$WORK"/inst/{dc,ossl,chacon,dscho}/bin/git "$GIX"; do
+  if [ ! -x "$executable" ]; then echo "Missing executable: $executable" >&2; exit 1; fi
+done
+for r in git llvm linux; do
+  if [ ! -r "$(P "$r")" ]; then echo "Missing pack: $(P "$r")" >&2; exit 1; fi
+done
+mkdir -p "$WORK/out"
+OUT=$(mktemp -d "$WORK/out/macos.XXXXXX")
+mkdir "$OUT/gix"
+load() { "$PY" -c 'import os; print(os.getloadavg()[0])'; }
+pidxrun() { local binary=$1 t=$2 p=$3 tag=$4; shift 4
+  echo "## $binary T=$t $tag $* load=$(load)"; rm -f "$OUT/b.idx" "$OUT/b.rev"
+  "$BIN/$binary" -t "$t" "$@" -o "$OUT/b.idx" --rev "$OUT/b.rev" "$p" 2>&1 | sed 's/^/  /'; }
 gitrun() { local v=$1 t=$2 p=$3 tag=$4
   echo "## git $v T=$t $tag load=$(load)"; rm -f "$OUT/g.idx" "$OUT/g.rev"
-  "$WORK/inst/$v/bin/git" index-pack --threads="$t" -v --rev-index -o "$OUT/g.idx" "$p" 2>&1 >/dev/null | $PY -u "$HERE/tsp.py" | sed 's/^\( *[0-9.]*\) end$/&\nTOTAL \1 s/'; }
-P() { echo "$WORK/packs/$1.pack"; }
+  "$WORK/inst/$v/bin/git" index-pack --threads="$t" -v --rev-index -o "$OUT/g.idx" "$p" 2>&1 >/dev/null | "$PY" -u "$HERE/tsp.py" | sed 's/^\( *[0-9.]*\) end$/&\nTOTAL \1 s/'; }
+gixrun() { local t=$1 p=$2 tag=$3 TIMEFORMAT='TOTAL %3R s'
+  echo "## gix T=$t $tag load=$(load)"
+  { time "$GIX" --threads "$t" free pack index create -p "$p" "$OUT/gix" >/dev/null; } 2>&1
+  rm -f "$OUT/gix/"pack-*.{idx,pack,keep}; }
 
-echo "#### machine"; sysctl -n machdep.cpu.brand_string hw.ncpu hw.perflevel0.physicalcpu hw.perflevel1.physicalcpu hw.memsize; sw_vers -productVersion
+echo "#### machine"; sysctl -n machdep.cpu.brand_string hw.ncpu hw.perflevel0.physicalcpu hw.perflevel1.physicalcpu hw.memsize || true; sw_vers -productVersion
 echo "#### correctness"
 for r in git llvm linux; do
   rm -f "$OUT/r.idx" "$OUT/r.rev" "$OUT/c.idx" "$OUT/c.rev"
@@ -26,11 +42,13 @@ for r in git llvm linux; do
 done
 echo "#### compare"
 for i in $(seq $REPS); do for r in git llvm linux; do cat "$(P $r)" > /dev/null
-  for v in dc chacon ossl; do gitrun $v $NT "$(P $r)" $r; done
-  pidxrun $NT "$(P $r)" $r --sha1=dc
-  pidxrun $NT "$(P $r)" $r --sha1=plain
+  for v in dc chacon dscho ossl; do gitrun $v $NT "$(P $r)" "$r"; done
+  gixrun $NT "$(P $r)" "$r"
+  pidxrun pidx $NT "$(P $r)" "$r" --sha1=dc
+  pidxrun pidx $NT "$(P $r)" "$r" --sha1=plain
+  pidxrun pidx-rs $NT "$(P $r)" "$r" --sha1=dc-rs
 done; done
 echo "#### strong"
-for t in 1 2 4 8; do pidxrun $t "$(P git)" git --sha1=dc; pidxrun $t "$(P llvm)" llvm --sha1=dc; done
+for t in 1 2 4 8; do pidxrun pidx $t "$(P git)" git --sha1=dc; pidxrun pidx $t "$(P llvm)" llvm --sha1=dc; done
 for t in 1 4 8; do gitrun dc $t "$(P git)" git; gitrun dc $t "$(P llvm)" llvm; done
 echo done-macos
