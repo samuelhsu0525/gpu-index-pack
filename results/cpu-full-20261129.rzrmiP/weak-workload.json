@@ -1,0 +1,32 @@
+{
+  "w1": {
+    "pack_bytes": 216006347,
+    "objects": 336745,
+    "deltas": 20,
+    "reconstructed_delta_bytes": 32077
+  },
+  "w2": {
+    "pack_bytes": 432013119,
+    "objects": 724114,
+    "deltas": 20,
+    "reconstructed_delta_bytes": 32077
+  },
+  "w4": {
+    "pack_bytes": 864026613,
+    "objects": 1459584,
+    "deltas": 20,
+    "reconstructed_delta_bytes": 32077
+  },
+  "w8": {
+    "pack_bytes": 1728052341,
+    "objects": 2456116,
+    "deltas": 642270,
+    "reconstructed_delta_bytes": 19482018231
+  },
+  "w16": {
+    "pack_bytes": 3456103398,
+    "objects": 4366125,
+    "deltas": 2423730,
+    "reconstructed_delta_bytes": 75685976657
+  }
+}

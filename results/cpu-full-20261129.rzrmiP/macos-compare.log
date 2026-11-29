@@ -1,0 +1,351 @@
+## git dc T=8 git load=8.328125
+   0.00 start Indexing objects
+   1.94 Indexing objects: 100% (425309/425309), done.
+   1.95 start Resolving deltas
+   5.15 Resolving deltas: 100% (322299/322299), done.
+   5.37 end
+TOTAL    5.37 s
+## git chacon T=8 git load=8.3818359375
+   0.00 start Indexing objects
+   1.52 Indexing objects: 100% (425309/425309), done.
+   1.54 start Resolving deltas
+   2.81 Resolving deltas: 100% (322299/322299), done.
+   3.02 end
+TOTAL    3.02 s
+## git dscho T=8 git load=8.35107421875
+   0.00 start Indexing objects
+   1.58 Indexing objects: 100% (425309/425309), done.
+   1.59 start Resolving deltas
+   2.88 Resolving deltas: 100% (322299/322299), done.
+   3.09 end
+TOTAL    3.09 s
+## git ossl T=8 git load=8.35107421875
+   0.00 start Indexing objects
+   1.52 Indexing objects: 100% (425309/425309), done.
+   1.53 start Resolving deltas
+   2.53 Resolving deltas: 100% (322299/322299), done.
+   2.71 end
+TOTAL    2.71 s
+## gix T=8 git load=7.76220703125
+TOTAL 2.358 s
+## pidx T=8 git --sha1=dc load=7.76220703125
+  pidx T=8 sha1=dc mode=tree objects=425309 deltas=322299 chunks=128 probes=1210037 fixups=0
+    map 0.011 | pass1 walk 0.343 (chunk max 0.048, sum 2.669) stitch 0.004 | tree 0.011 resolve 3.201 | packsum 0.982 (wait 0.000) | sort 0.007 write 0.017 | total 3.594 s
+## pidx T=8 git --sha1=plain load=7.94091796875
+  pidx T=8 sha1=plain mode=tree objects=425309 deltas=322299 chunks=128 probes=1210037 fixups=0
+    map 0.011 | pass1 walk 0.287 (chunk max 0.035, sum 2.187) stitch 0.003 | tree 0.009 resolve 1.855 | packsum 0.496 (wait 0.000) | sort 0.006 write 0.013 | total 2.184 s
+## pidx-rs T=8 git --sha1=dc-rs load=7.9453125
+  pidx T=8 sha1=dc-rs mode=tree objects=425309 deltas=322299 chunks=128 probes=1210037 fixups=0
+    map 0.009 | pass1 walk 0.256 (chunk max 0.032, sum 1.954) stitch 0.003 | tree 0.009 resolve 1.095 | packsum 0.220 (wait 0.000) | sort 0.007 write 0.015 | total 1.393 s
+## git dc T=8 llvm load=7.9453125
+   0.00 start Indexing objects
+  28.09 Indexing objects: 100% (7685744/7685744), done.
+  28.44 start Resolving deltas
+  97.52 Resolving deltas: 100% (6253123/6253123), done.
+ 101.05 end
+TOTAL  101.05 s
+## git chacon T=8 llvm load=7.72802734375
+   0.00 start Indexing objects
+  19.36 Indexing objects: 100% (7685744/7685744), done.
+  19.71 start Resolving deltas
+  52.38 Resolving deltas: 100% (6253123/6253123), done.
+  55.77 end
+TOTAL   55.77 s
+## git dscho T=8 llvm load=7.29931640625
+   0.00 start Indexing objects
+  19.57 Indexing objects: 100% (7685744/7685744), done.
+  19.93 start Resolving deltas
+  52.63 Resolving deltas: 100% (6253123/6253123), done.
+  55.95 end
+TOTAL   55.95 s
+## git ossl T=8 llvm load=7.2255859375
+   0.00 start Indexing objects
+  18.60 Indexing objects: 100% (7685744/7685744), done.
+  18.96 start Resolving deltas
+  42.91 Resolving deltas: 100% (6253123/6253123), done.
+  46.18 end
+TOTAL   46.18 s
+## gix T=8 llvm load=6.5517578125
+TOTAL 41.936 s
+## pidx T=8 llvm --sha1=dc load=6.94580078125
+  pidx T=8 sha1=dc mode=tree objects=7685744 deltas=6253123 chunks=128 probes=9473153 fixups=0
+    map 0.703 | pass1 walk 5.924 (chunk max 0.923, sum 45.677) stitch 0.031 | tree 0.437 resolve 67.773 | packsum 12.069 (wait 0.000) | sort 0.138 write 0.270 | total 75.275 s
+## pidx T=8 llvm --sha1=plain load=8.5439453125
+  pidx T=8 sha1=plain mode=tree objects=7685744 deltas=6253123 chunks=128 probes=9473153 fixups=0
+    map 0.150 | pass1 walk 4.371 (chunk max 0.534, sum 33.788) stitch 0.030 | tree 0.450 resolve 38.532 | packsum 6.336 (wait 0.000) | sort 0.139 write 0.262 | total 43.934 s
+## pidx-rs T=8 llvm --sha1=dc-rs load=8.48876953125
+  pidx T=8 sha1=dc-rs mode=tree objects=7685744 deltas=6253123 chunks=128 probes=9473153 fixups=0
+    map 0.154 | pass1 walk 3.930 (chunk max 0.497, sum 29.950) stitch 0.032 | tree 0.429 resolve 23.511 | packsum 3.271 (wait 0.000) | sort 0.162 write 0.288 | total 28.506 s
+## git dc T=8 linux load=7.98779296875
+   0.00 start Indexing objects
+  43.23 Indexing objects: 100% (12043218/12043218), done.
+  43.75 start Resolving deltas
+ 116.53 Resolving deltas: 100% (9826747/9826747), done.
+ 122.57 end
+TOTAL  122.57 s
+## git chacon T=8 linux load=7.16162109375
+   0.00 start Indexing objects
+  29.76 Indexing objects: 100% (12043218/12043218), done.
+  30.26 start Resolving deltas
+  68.04 Resolving deltas: 100% (9826747/9826747), done.
+  73.63 end
+TOTAL   73.63 s
+## git dscho T=8 linux load=6.5361328125
+   0.00 start Indexing objects
+  30.65 Indexing objects: 100% (12043218/12043218), done.
+  31.17 start Resolving deltas
+  68.93 Resolving deltas: 100% (9826747/9826747), done.
+  74.46 end
+TOTAL   74.46 s
+## git ossl T=8 linux load=5.859375
+   0.00 start Indexing objects
+  28.83 Indexing objects: 100% (12043218/12043218), done.
+  29.34 start Resolving deltas
+  60.83 Resolving deltas: 100% (9826747/9826747), done.
+  66.36 end
+TOTAL   66.36 s
+## gix T=8 linux load=5.51708984375
+TOTAL 57.150 s
+## pidx T=8 linux --sha1=dc load=5.8828125
+  pidx T=8 sha1=dc mode=tree objects=12043218 deltas=9826747 chunks=128 probes=2105985 fixups=0
+    map 1.498 | pass1 walk 9.670 (chunk max 1.213, sum 75.997) stitch 0.060 | tree 0.616 resolve 66.881 | packsum 20.537 (wait 0.000) | sort 0.309 write 0.747 | total 79.781 s
+## pidx T=8 linux --sha1=plain load=8.39892578125
+  pidx T=8 sha1=plain mode=tree objects=12043218 deltas=9826747 chunks=128 probes=2105985 fixups=0
+    map 0.346 | pass1 walk 7.046 (chunk max 0.827, sum 54.057) stitch 0.043 | tree 0.548 resolve 37.301 | packsum 10.222 (wait 0.000) | sort 0.256 write 0.748 | total 46.288 s
+## pidx-rs T=8 linux --sha1=dc-rs load=8.41015625
+  pidx T=8 sha1=dc-rs mode=tree objects=12043218 deltas=9826747 chunks=128 probes=2105985 fixups=0
+    map 0.359 | pass1 walk 6.073 (chunk max 0.647, sum 47.489) stitch 0.046 | tree 0.591 resolve 23.039 | packsum 5.281 (wait 0.000) | sort 0.388 write 0.594 | total 31.090 s
+## git dc T=8 git load=8.35302734375
+   0.00 start Indexing objects
+   1.99 Indexing objects: 100% (425309/425309), done.
+   2.00 start Resolving deltas
+   5.63 Resolving deltas: 100% (322299/322299), done.
+   5.85 end
+TOTAL    5.85 s
+## git chacon T=8 git load=8.40478515625
+   0.00 start Indexing objects
+   1.52 Indexing objects: 100% (425309/425309), done.
+   1.53 start Resolving deltas
+   2.90 Resolving deltas: 100% (322299/322299), done.
+   3.14 end
+TOTAL    3.14 s
+## git dscho T=8 git load=8.3720703125
+   0.00 start Indexing objects
+   1.64 Indexing objects: 100% (425309/425309), done.
+   1.65 start Resolving deltas
+   3.03 Resolving deltas: 100% (322299/322299), done.
+   3.29 end
+TOTAL    3.29 s
+## git ossl T=8 git load=8.3720703125
+   0.00 start Indexing objects
+   1.63 Indexing objects: 100% (425309/425309), done.
+   1.65 start Resolving deltas
+   2.66 Resolving deltas: 100% (322299/322299), done.
+   2.84 end
+TOTAL    2.84 s
+## gix T=8 git load=7.861328125
+TOTAL 2.459 s
+## pidx T=8 git --sha1=dc load=7.861328125
+  pidx T=8 sha1=dc mode=tree objects=425309 deltas=322299 chunks=128 probes=1210037 fixups=0
+    map 0.015 | pass1 walk 0.360 (chunk max 0.049, sum 2.802) stitch 0.004 | tree 0.010 resolve 3.398 | packsum 1.004 (wait 0.000) | sort 0.007 write 0.016 | total 3.810 s
+## pidx T=8 git --sha1=plain load=8.0322265625
+  pidx T=8 sha1=plain mode=tree objects=425309 deltas=322299 chunks=128 probes=1210037 fixups=0
+    map 0.012 | pass1 walk 0.301 (chunk max 0.038, sum 2.294) stitch 0.003 | tree 0.009 resolve 1.935 | packsum 0.520 (wait 0.000) | sort 0.006 write 0.013 | total 2.281 s
+## pidx-rs T=8 git --sha1=dc-rs load=8.029296875
+  pidx T=8 sha1=dc-rs mode=tree objects=425309 deltas=322299 chunks=128 probes=1210037 fixups=0
+    map 0.011 | pass1 walk 0.280 (chunk max 0.037, sum 2.123) stitch 0.003 | tree 0.010 resolve 1.203 | packsum 0.238 (wait 0.000) | sort 0.007 write 0.016 | total 1.530 s
+## git dc T=8 llvm load=8.029296875
+   0.00 start Indexing objects
+  28.10 Indexing objects: 100% (7685744/7685744), done.
+  28.46 start Resolving deltas
+ 102.82 Resolving deltas: 100% (6253123/6253123), done.
+ 106.59 end
+TOTAL  106.59 s
+## git chacon T=8 llvm load=7.8583984375
+   0.00 start Indexing objects
+  19.28 Indexing objects: 100% (7685744/7685744), done.
+  19.63 start Resolving deltas
+  52.86 Resolving deltas: 100% (6253123/6253123), done.
+  56.17 end
+TOTAL   56.17 s
+## git dscho T=8 llvm load=6.6162109375
+   0.00 start Indexing objects
+  19.59 Indexing objects: 100% (7685744/7685744), done.
+  19.94 start Resolving deltas
+  52.77 Resolving deltas: 100% (6253123/6253123), done.
+  56.10 end
+TOTAL   56.10 s
+## git ossl T=8 llvm load=6.61962890625
+   0.00 start Indexing objects
+  18.51 Indexing objects: 100% (7685744/7685744), done.
+  18.85 start Resolving deltas
+  44.47 Resolving deltas: 100% (6253123/6253123), done.
+  47.98 end
+TOTAL   47.98 s
+## gix T=8 llvm load=6.95458984375
+TOTAL 43.923 s
+## pidx T=8 llvm --sha1=dc load=7.17724609375
+  pidx T=8 sha1=dc mode=tree objects=7685744 deltas=6253123 chunks=128 probes=9473153 fixups=0
+    map 0.690 | pass1 walk 8.133 (chunk max 1.530, sum 63.250) stitch 0.136 | tree 0.477 resolve 79.312 | packsum 15.548 (wait 0.000) | sort 0.172 write 0.381 | total 89.302 s
+## pidx T=8 llvm --sha1=plain load=8.6982421875
+  pidx T=8 sha1=plain mode=tree objects=7685744 deltas=6253123 chunks=128 probes=9473153 fixups=0
+    map 0.147 | pass1 walk 4.960 (chunk max 0.614, sum 38.395) stitch 0.037 | tree 0.436 resolve 44.289 | packsum 7.202 (wait 0.000) | sort 0.150 write 0.294 | total 50.313 s
+## pidx-rs T=8 llvm --sha1=dc-rs load=8.97119140625
+  pidx T=8 sha1=dc-rs mode=tree objects=7685744 deltas=6253123 chunks=128 probes=9473153 fixups=0
+    map 0.159 | pass1 walk 4.383 (chunk max 0.568, sum 33.549) stitch 0.034 | tree 0.398 resolve 26.367 | packsum 3.676 (wait 0.000) | sort 0.164 write 0.301 | total 31.807 s
+## git dc T=8 linux load=8.41943359375
+   0.00 start Indexing objects
+  45.68 Indexing objects: 100% (12043218/12043218), done.
+  46.22 start Resolving deltas
+ 134.51 Resolving deltas: 100% (9826747/9826747), done.
+ 140.83 end
+TOTAL  140.83 s
+## git chacon T=8 linux load=6.853515625
+   0.00 start Indexing objects
+  32.02 Indexing objects: 100% (12043218/12043218), done.
+  32.56 start Resolving deltas
+  78.94 Resolving deltas: 100% (9826747/9826747), done.
+  85.09 end
+TOTAL   85.09 s
+## git dscho T=8 linux load=6.32080078125
+   0.00 start Indexing objects
+  32.54 Indexing objects: 100% (12043218/12043218), done.
+  33.08 start Resolving deltas
+  78.62 Resolving deltas: 100% (9826747/9826747), done.
+  84.66 end
+TOTAL   84.66 s
+## git ossl T=8 linux load=5.44384765625
+   0.00 start Indexing objects
+  30.85 Indexing objects: 100% (12043218/12043218), done.
+  31.39 start Resolving deltas
+  69.97 Resolving deltas: 100% (9826747/9826747), done.
+  76.11 end
+TOTAL   76.11 s
+## gix T=8 linux load=5.748046875
+TOTAL 63.673 s
+## pidx T=8 linux --sha1=dc load=5.23779296875
+  pidx T=8 sha1=dc mode=tree objects=12043218 deltas=9826747 chunks=128 probes=2105985 fixups=0
+    map 1.532 | pass1 walk 10.161 (chunk max 1.393, sum 79.885) stitch 0.088 | tree 0.626 resolve 71.564 | packsum 21.428 (wait 0.000) | sort 0.293 write 0.518 | total 84.782 s
+## pidx T=8 linux --sha1=plain load=8.3642578125
+  pidx T=8 sha1=plain mode=tree objects=12043218 deltas=9826747 chunks=128 probes=2105985 fixups=0
+    map 0.670 | pass1 walk 7.523 (chunk max 0.869, sum 57.649) stitch 0.066 | tree 0.574 resolve 41.492 | packsum 10.938 (wait 0.000) | sort 0.361 write 0.591 | total 51.277 s
+## pidx-rs T=8 linux --sha1=dc-rs load=9.15283203125
+  pidx T=8 sha1=dc-rs mode=tree objects=12043218 deltas=9826747 chunks=128 probes=2105985 fixups=0
+    map 1.530 | pass1 walk 6.664 (chunk max 0.821, sum 51.823) stitch 0.067 | tree 0.559 resolve 26.777 | packsum 5.847 (wait 0.000) | sort 0.461 write 0.494 | total 36.552 s
+## git dc T=8 git load=9.2587890625
+   0.00 start Indexing objects
+   2.01 Indexing objects: 100% (425309/425309), done.
+   2.02 start Resolving deltas
+   6.12 Resolving deltas: 100% (322299/322299), done.
+   6.37 end
+TOTAL    6.37 s
+## git chacon T=8 git load=8.44970703125
+   0.00 start Indexing objects
+   1.59 Indexing objects: 100% (425309/425309), done.
+   1.61 start Resolving deltas
+   3.17 Resolving deltas: 100% (322299/322299), done.
+   3.51 end
+TOTAL    3.51 s
+## git dscho T=8 git load=8.44970703125
+   0.00 start Indexing objects
+   1.74 Indexing objects: 100% (425309/425309), done.
+   1.76 start Resolving deltas
+   3.27 Resolving deltas: 100% (322299/322299), done.
+   3.58 end
+TOTAL    3.58 s
+## git ossl T=8 git load=7.85302734375
+   0.00 start Indexing objects
+   1.72 Indexing objects: 100% (425309/425309), done.
+   1.73 start Resolving deltas
+   2.90 Resolving deltas: 100% (322299/322299), done.
+   3.13 end
+TOTAL    3.13 s
+## gix T=8 git load=7.86474609375
+TOTAL 2.776 s
+## pidx T=8 git --sha1=dc load=7.86474609375
+  pidx T=8 sha1=dc mode=tree objects=425309 deltas=322299 chunks=128 probes=1210037 fixups=0
+    map 0.014 | pass1 walk 0.425 (chunk max 0.058, sum 3.269) stitch 0.006 | tree 0.014 resolve 3.707 | packsum 1.156 (wait 0.000) | sort 0.008 write 0.016 | total 4.191 s
+## pidx T=8 git --sha1=plain load=8.03564453125
+  pidx T=8 sha1=plain mode=tree objects=425309 deltas=322299 chunks=128 probes=1210037 fixups=0
+    map 0.013 | pass1 walk 0.340 (chunk max 0.043, sum 2.558) stitch 0.005 | tree 0.011 resolve 2.140 | packsum 0.584 (wait 0.000) | sort 0.007 write 0.016 | total 2.532 s
+## pidx-rs T=8 git --sha1=dc-rs load=8.11279296875
+  pidx T=8 sha1=dc-rs mode=tree objects=425309 deltas=322299 chunks=128 probes=1210037 fixups=0
+    map 0.011 | pass1 walk 0.309 (chunk max 0.041, sum 2.347) stitch 0.005 | tree 0.011 resolve 1.344 | packsum 0.265 (wait 0.000) | sort 0.009 write 0.020 | total 1.710 s
+## git dc T=8 llvm load=8.11279296875
+   0.00 start Indexing objects
+  29.61 Indexing objects: 100% (7685744/7685744), done.
+  29.96 start Resolving deltas
+ 113.26 Resolving deltas: 100% (6253123/6253123), done.
+ 117.01 end
+TOTAL  117.01 s
+## git chacon T=8 llvm load=8.04736328125
+   0.00 start Indexing objects
+  20.42 Indexing objects: 100% (7685744/7685744), done.
+  20.77 start Resolving deltas
+  58.98 Resolving deltas: 100% (6253123/6253123), done.
+  62.48 end
+TOTAL   62.48 s
+## git dscho T=8 llvm load=6.6826171875
+   0.00 start Indexing objects
+  20.49 Indexing objects: 100% (7685744/7685744), done.
+  20.87 start Resolving deltas
+  58.07 Resolving deltas: 100% (6253123/6253123), done.
+  61.83 end
+TOTAL   61.83 s
+## git ossl T=8 llvm load=7.3330078125
+   0.00 start Indexing objects
+  19.49 Indexing objects: 100% (7685744/7685744), done.
+  19.84 start Resolving deltas
+  48.57 Resolving deltas: 100% (6253123/6253123), done.
+  52.27 end
+TOTAL   52.27 s
+## gix T=8 llvm load=6.01611328125
+TOTAL 47.823 s
+## pidx T=8 llvm --sha1=dc load=6.41015625
+  pidx T=8 sha1=dc mode=tree objects=7685744 deltas=6253123 chunks=128 probes=9473153 fixups=0
+    map 0.812 | pass1 walk 6.677 (chunk max 1.241, sum 51.755) stitch 0.035 | tree 0.450 resolve 79.398 | packsum 13.834 (wait 0.000) | sort 0.164 write 0.300 | total 87.836 s
+## pidx T=8 llvm --sha1=plain load=8.97900390625
+  pidx T=8 sha1=plain mode=tree objects=7685744 deltas=6253123 chunks=128 probes=9473153 fixups=0
+    map 0.144 | pass1 walk 4.949 (chunk max 0.617, sum 38.191) stitch 0.033 | tree 0.421 resolve 43.708 | packsum 7.188 (wait 0.000) | sort 0.150 write 0.280 | total 49.685 s
+## pidx-rs T=8 llvm --sha1=dc-rs load=9.31494140625
+  pidx T=8 sha1=dc-rs mode=tree objects=7685744 deltas=6253123 chunks=128 probes=9473153 fixups=0
+    map 0.144 | pass1 walk 4.381 (chunk max 0.569, sum 33.565) stitch 0.034 | tree 0.411 resolve 26.516 | packsum 3.670 (wait 0.000) | sort 0.165 write 0.294 | total 31.946 s
+## git dc T=8 linux load=9.517578125
+   0.00 start Indexing objects
+  45.45 Indexing objects: 100% (12043218/12043218), done.
+  45.99 start Resolving deltas
+ 132.75 Resolving deltas: 100% (9826747/9826747), done.
+ 139.32 end
+TOTAL  139.32 s
+## git chacon T=8 linux load=7.5068359375
+   0.00 start Indexing objects
+  32.11 Indexing objects: 100% (12043218/12043218), done.
+  32.65 start Resolving deltas
+  77.95 Resolving deltas: 100% (9826747/9826747), done.
+  83.94 end
+TOTAL   83.94 s
+## git dscho T=8 linux load=6.458984375
+   0.00 start Indexing objects
+  32.15 Indexing objects: 100% (12043218/12043218), done.
+  32.69 start Resolving deltas
+  77.39 Resolving deltas: 100% (9826747/9826747), done.
+  83.47 end
+TOTAL   83.47 s
+## git ossl T=8 linux load=5.65966796875
+   0.00 start Indexing objects
+  30.74 Indexing objects: 100% (12043218/12043218), done.
+  31.29 start Resolving deltas
+  68.93 Resolving deltas: 100% (9826747/9826747), done.
+  75.01 end
+TOTAL   75.01 s
+## gix T=8 linux load=5.564453125
+TOTAL 63.339 s
+## pidx T=8 linux --sha1=dc load=6.14599609375
+  pidx T=8 sha1=dc mode=tree objects=12043218 deltas=9826747 chunks=128 probes=2105985 fixups=0
+    map 1.543 | pass1 walk 10.549 (chunk max 1.444, sum 82.803) stitch 0.081 | tree 0.639 resolve 72.601 | packsum 21.968 (wait 0.000) | sort 0.328 write 0.538 | total 86.279 s
+## pidx T=8 linux --sha1=plain load=8.3583984375
+  pidx T=8 sha1=plain mode=tree objects=12043218 deltas=9826747 chunks=128 probes=2105985 fixups=0
+    map 0.800 | pass1 walk 7.567 (chunk max 0.923, sum 58.154) stitch 0.072 | tree 0.566 resolve 41.540 | packsum 10.964 (wait 0.000) | sort 0.305 write 0.598 | total 51.447 s
+## pidx-rs T=8 linux --sha1=dc-rs load=8.705078125
+  pidx T=8 sha1=dc-rs mode=tree objects=12043218 deltas=9826747 chunks=128 probes=2105985 fixups=0
+    map 1.376 | pass1 walk 6.660 (chunk max 0.784, sum 51.928) stitch 0.072 | tree 0.554 resolve 27.687 | packsum 5.816 (wait 0.000) | sort 0.402 write 0.579 | total 37.330 s

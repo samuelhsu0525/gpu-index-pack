@@ -1,0 +1,117 @@
+{
+  "git": {
+    "path": "work/packs/git.pack",
+    "bytes": 327931265,
+    "sha256": "cbcba77f38f319ef1eb6952faac858dbc420ab671f0c423744d5a5a12a42f806"
+  },
+  "linux": {
+    "path": "work/packs/linux.pack",
+    "bytes": 6168896149,
+    "sha256": "b26b31c172352ecc2e065db6178ecef61b835339b7c76f4cfed122b78e15ba2d"
+  },
+  "llvm": {
+    "path": "work/packs/llvm.pack",
+    "bytes": 3979929053,
+    "sha256": "3283ea408195bf51b754394ff2dbcbcb2f75e1ce7a374601eae642724c9f1bc1"
+  },
+  "big": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/big.pack",
+    "bytes": 632080121,
+    "sha256": "74847cbccbf858278f6e49a2ec6ee90913eaff352949289a387efb0b8a16c3b8"
+  },
+  "bad_trailer": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/corrupt/bad_trailer.pack",
+    "bytes": 327931265,
+    "sha256": "930648394cb8197cea22b9e47018fb02a9ff1e578544662127ed761f0cc0dd74"
+  },
+  "flip_adler": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/corrupt/flip_adler.pack",
+    "bytes": 327931265,
+    "sha256": "abdc4320214d48e22f62632ef830883139e16a885391c085976db6a698fc7f14"
+  },
+  "flip_data_0": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/corrupt/flip_data_0.pack",
+    "bytes": 327931265,
+    "sha256": "fcc5588ee731808430939947b54657e26b5dbcadf813e232e0dc9b92ef055683"
+  },
+  "flip_data_1": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/corrupt/flip_data_1.pack",
+    "bytes": 327931265,
+    "sha256": "1162d1ca245aa32f11d41900599fd711c9359b0b428ce374c2f00e6b0759fb47"
+  },
+  "flip_data_2": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/corrupt/flip_data_2.pack",
+    "bytes": 327931265,
+    "sha256": "5d1777bab086e4c4dd3082acd0d52aefbd3a01190a96bfd8760c71bcfb480596"
+  },
+  "flip_data_3": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/corrupt/flip_data_3.pack",
+    "bytes": 327931265,
+    "sha256": "c4c1622793d30025e3358be828f93cd4b77c04130780e3b960e30d21eee10886"
+  },
+  "flip_header": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/corrupt/flip_header.pack",
+    "bytes": 327931265,
+    "sha256": "26932d83988e28acf20f86f2750f28f7b750a15380083265d9f854f8f9babf6f"
+  },
+  "truncated": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/corrupt/truncated.pack",
+    "bytes": 163965652,
+    "sha256": "56bdb5af72ef606654634b23f1b245a5dc7a0ab03db0a0c027d9ba81702aaad6"
+  },
+  "d10": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/d10.pack",
+    "bytes": 117674264,
+    "sha256": "95ed3834182b48f8f65866fd1f0e42d68061648a1966c82e70550472d42226fc"
+  },
+  "d250": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/d250.pack",
+    "bytes": 104617653,
+    "sha256": "02ebaac09acd595a03995d4b6c59948344d31817ea6df709260be0adaff7c9b8"
+  },
+  "d50": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/d50.pack",
+    "bytes": 106919134,
+    "sha256": "517c7330d23dc72e350b72d0ade26797e55a77323ea67890133af4da009dbb89"
+  },
+  "dup": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/dup.pack",
+    "bytes": 267,
+    "sha256": "7e6fe61bbaa93de7fea903bb1ccb608f4e3ad5e23da7eecbf59ce891e30bddf2"
+  },
+  "ref": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/ref.pack",
+    "bytes": 333484570,
+    "sha256": "d3a7ba27fdca6d7e6f128d56b91fefdf13d2f14e8b0e11ffc1bb906354ad94a6"
+  },
+  "stitch": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/stitch.pack",
+    "bytes": 80103,
+    "sha256": "0192a76ebff791bedcb5ba94fc12edb0836dd86fb6bd546600d323497a3ef5f3"
+  },
+  "w1": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/w1.pack",
+    "bytes": 216006347,
+    "sha256": "5b5728debb90f6b46b13b5e09ad05ff4766cbf021d6d950ce52e56ae4bc27d72"
+  },
+  "w16": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/w16.pack",
+    "bytes": 3456103398,
+    "sha256": "d5a09b58ef40c873ba991059135c1520825d4c30a0cbd2139403a072371ee16f"
+  },
+  "w2": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/w2.pack",
+    "bytes": 432013119,
+    "sha256": "0fabd26b6926e919d7f3b72491882b530683ff2bd5af9c9a9f5799c8f5656320"
+  },
+  "w4": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/w4.pack",
+    "bytes": 864026613,
+    "sha256": "f6936ffe8ebdac65e3169f1ae4d55c1a281a4219fc95e535115d1eefd58f5d44"
+  },
+  "w8": {
+    "path": "work/cpu-runs/cpu-full-20261129.rzrmiP/data/w8.pack",
+    "bytes": 1728052341,
+    "sha256": "dc539abd52fa3c220f4d233c410e6883b770b4238965cee6cf9ada252ea1b262"
+  }
+}
