@@ -23,7 +23,7 @@ MACHINES = [
     ('i9', 'i9-10900K + GTX 1660', 'i9-10900K, 10 cores', [20]),
     ('i7', 'i7-8700 + P106-100', 'i7-8700, 6 cores', [12]),
     ('m1pro', 'Apple M1 Pro', 'M1 Pro, 8P + 2E', [10]),
-    ('m5', 'Apple M5', 'M5', [8]),
+    ('m5', 'Apple M5', 'M5, 4P + 6E', [8]),
     ('m1', 'Apple M1', 'M1, 4P + 4E', [8]),
 ]
 CFG = {  # column -> list of (tool, extra) to try, first match wins
