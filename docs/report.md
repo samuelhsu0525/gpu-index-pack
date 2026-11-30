@@ -447,7 +447,7 @@ GPU 偵測到碰撞時設定旗標，程式以「SHA-1 collision attack detected
 - 各階段時間由程式內建的計時器量測（CPU 用 `clock_gettime`，GPU 用 CUDA event）。git 的各階段時間由其進度輸出的時間戳切出。
 - 實驗機器是共用機器，背景 load 約 4–6。
 
-**第二個平台（只用 CPU，3.12 節）**：Apple M1（4 個效能核心＋4 個節能核心，16 GB 記憶體），macOS 26.5.2。Apple clang＋Homebrew libomp（`-O3 -mcpu=apple-m1`），zlib、OpenSSL 3。沒有 GPU，也沒有 Rust 工具鏈，因此只比 pidx（C sha1dc）。git 2.56.1 在本機以同樣三種設定建置：原版 sha1dc、Chacon 的 SIMD/ARMv8 sha1dc patch、`OPENSSL_SHA1`（無碰撞偵測）。
+**第二個平台（只用 CPU，3.12 節）**：Apple M1（4 個效能核心＋4 個節能核心，16 GB 記憶體），macOS 26.5.2。Apple clang＋Homebrew libomp（`-O3 -mcpu=apple-m1`），zlib、OpenSSL 3。沒有 GPU。pidx 以 C 和 Rust 兩種 sha1dc 建置（Rust 1.100，Homebrew），並和 gitoxide 0.62（`max-pure`）比較。git 2.56.1 在本機以同樣三種設定建置：原版 sha1dc、Chacon 的 SIMD/ARMv8 sha1dc patch、`OPENSSL_SHA1`（無碰撞偵測）。
 
 ### 3.2 資料集
 
@@ -774,33 +774,45 @@ GPU 上單一 thread 算大物件太慢，會拖住整批。
 
 ### 3.12 第二個平台：Apple M1（只用 CPU，8 thread，3 次取中位數）
 
+2026-11-30 在筆電閒置時重測，加入 pidx-Rust 和 gitoxide（第一次測時本機還沒有 Rust 工具鏈）。
+
 | 工具 | Linux kernel | 加速 | llvm-project | 加速 | git/git | 加速 |
 |---|---:|---:|---:|---:|---:|---:|
-| git 2.56.1 | 171.0 s | 1.0× | 153.1 s | 1.0× | 7.66 s | 1.0× |
-| git + Chacon patch（ARMv8 SHA-1 指令） | 102.0 s | 1.68× | 75.5 s | 2.03× | 4.53 s | 1.69× |
-| *git，`OPENSSL_SHA1`（無碰撞偵測），參考* | *90.3 s* | *1.89×* | *60.8 s* | *2.52×* | *3.80 s* | *2.02×* |
-| **pidx（C）** | **99.0 s** | **1.73×** | **93.1 s** | **1.64×** | **4.78 s** | **1.60×** |
-| *pidx（plain），參考* | *31.3 s* | *5.46×* | *25.1 s* | *6.09×* | *1.43 s* | *5.36×* |
+| git 2.56.1 | 173.9 s | 1.0× | 141.2 s | 1.0× | 7.78 s | 1.0× |
+| git + Chacon patch（ARMv8 SHA-1 指令） | 102.7 s | 1.69× | 76.5 s | 1.85× | 4.50 s | 1.73× |
+| *git，`OPENSSL_SHA1`（無碰撞偵測），參考* | *88.5 s* | *1.96×* | *61.4 s* | *2.30×* | *3.79 s* | *2.05×* |
+| gitoxide 0.62（`max-pure`，Rust sha1dc） | 75.0 s | 2.32× | 55.0 s | 2.57× | 3.13 s | 2.49× |
+| pidx（C sha1dc） | 101.3 s | 1.72× | 98.3 s | 1.44× | 4.74 s | 1.64× |
+| **pidx（Rust sha1dc）** | **40.2 s** | **4.33×** | **36.5 s** | **3.87×** | **1.89 s** | **4.12×** |
+| *pidx（plain），參考* | *30.4 s* | *5.73×* | *26.1 s* | *5.40×* | *1.42 s* | *5.49×* |
 
-三個 repo 的 `.idx` 和 `.rev` 都和 git 逐 byte 相同（C sha1dc 與一般 SHA-1 各一組）。
+三個 repo 的 `.idx` 和 `.rev` 都和 git 逐 byte 相同（C sha1dc、一般 SHA-1、Rust sha1dc 各一組）。
 
-**pidx 各階段（Linux kernel，8 thread）**：第一階段 12.4 s（git 73.4 s），第二階段 79.3 s（git 87.8 s）。
+**pidx 各階段（Linux kernel，8 thread）**：
 
-**strong scaling**（pidx（C），相對 1 thread）：
+| | 第一階段 | 第二階段 | 整包校驗碼（獨立 thread） | 總時間 |
+|---|---:|---:|---:|---:|
+| git | 73.4 s | 91.1 s | — | 173.9 s |
+| pidx（C） | 12.8 s | 82.3 s | 26.3 s | 101.3 s |
+| pidx（Rust） | 8.7 s | 29.0 s | 7.8 s | 40.2 s |
+| pidx（plain） | 7.7 s | 20.1 s | 5.2 s | 30.4 s |
+
+**strong scaling**（相對同一程式的 1 thread）：
 
 | thread | 1 | 2 | 4 | 8 |
 |---:|---:|---:|---:|---:|
-| git/git | 20.4 s | 10.3 s（1.99×） | 6.01 s（3.40×） | 4.78 s（4.28×） |
-| llvm-project | 402.8 s | 205.4 s（1.96×） | 129.8 s（3.10×） | 93.1 s（4.33×） |
-| git（llvm-project） | 424.4 s | — | 164.4 s（2.58×） | 153.1 s（2.77×） |
+| pidx（C），git/git | 21.0 s | 10.3 s（2.04×） | 6.16 s（3.41×） | 4.72 s（4.45×） |
+| pidx（Rust），llvm-project | 149.2 s | 77.5 s（1.93×） | 48.9 s（3.05×） | 35.4 s（4.22×） |
+| git，llvm-project | 424.8 s | — | 166.4 s（2.55×） | 140.3 s（3.03×） |
 
 觀察：
 
-- **第一階段的平行化在 M1 上同樣有效**：Linux kernel 上從 73.4 s 降到 12.4 s（5.9 倍）。
-- **但瓶頸換成了 sha1dc 本身**。M1 上 git 的 C 版 sha1dc 沒有 SIMD 加速，pidx 的第二階段有 79 s 在算 sha1dc；換成一般 SHA-1 只要 20 s，總時間快 3.2–3.7 倍。
-- **硬體 SHA-1 的效果比平行化大**：Chacon 的 patch 用 ARMv8 SHA-1 指令實作 sha1dc，git 本身就快 1.7–2.0 倍，在 Linux kernel 上和 pidx 打平（102 s 對 99 s），在 llvm-project 上還比 pidx 快（75.5 s 對 93.1 s）。
-- 1 → 4 thread 時接近線性，4 → 8 thread 只再快 1.3–1.4 倍：後 4 個是節能核心，sha1dc 在上面慢很多。Linux kernel（6.6 GB pack）在 16 GB 記憶體上會用到 swap，該組數據可能略為偏慢。
-- 這和 A6000 伺服器（無 SHA-NI、AVX-512、32 核心）的結論不同，說明「平行化」和「更快的 sha1dc」在不同硬體上哪一個是主要瓶頸並不固定；兩者正交，結合起來才是完整的解法（見 4.3 節第 3 點）。
+- **第一階段的平行化在 M1 上同樣有效**：Linux kernel 上從 73.4 s 降到 12.8 s（C）或 8.7 s（Rust）。
+- **C 版 pidx 的瓶頸是 sha1dc 本身**。git 的 C 版 sha1dc 在 M1 上沒有 SIMD 加速，pidx（C）第二階段要 82 s；換成 Rust 版 sha1dc 只要 29 s，接近不做碰撞偵測的 20 s。
+- **換 Rust sha1dc 後 pidx 就領先所有工具**：Linux kernel 上比 git 快 4.3 倍、比 gitoxide 快 1.9 倍、比用 ARMv8 SHA-1 指令的 Chacon patch 快 2.6 倍。只用 C sha1dc 時，pidx 在 llvm-project 上比 Chacon patch 慢（98.3 s 對 76.5 s），也比 gitoxide 慢。
+- 1 → 4 thread 時接近線性，4 → 8 thread 只再快 1.3–1.4 倍：後 4 個是節能核心。Linux kernel（6.6 GB pack）在 16 GB 記憶體上會用到 swap，該組數據可能略為偏慢。
+- 重測時 macOS 的 load average 仍在 3–18 之間（大多來自 WindowServer、防毒軟體和 Claude app 本身），各組三次的最大最小差距在中位數的 6% 以內。
+- 這和 A6000 伺服器（無 SHA-NI、AVX-512、32 核心）的結論一致：平行化加上快的 sha1dc 實作缺一不可。只換其中一個時，在 M1 上 sha1dc 的實作是主要瓶頸（見 4.3 節第 3 點）。
 
 ---
 
@@ -826,11 +838,11 @@ GPU 上單一 thread 算大物件太慢，會拖住整批。
    - 小 pack、很深的 delta 鏈、物件很大時，優勢縮小或消失。
 6. **第二階段在 32 thread 時效率約 60–65%**：strong 和 weak scaling 都顯示，16 → 32 thread 時每 thread 吞吐量下降。原因是運算密集的 sha1dc 佔滿所有實體核心、全核心 turbo 頻率較低，以及跨 socket 的記憶體頻寬。
 7. **剩下的 Amdahl 下限是整包校驗碼**：和其他工作同時執行時，C 版約 26 s，Rust 版約 10.5–14 s（Linux kernel）。目前已和其他工作完全重疊；要再大幅加速，必須讓它更快。
-8. **在沒有 GPU、但有硬體 SHA-1 的平台上，瓶頸是 sha1dc 的實作。** Apple M1 上 pidx 只比 git 快 1.6–1.7 倍，而用 ARMv8 指令的 sha1dc patch 讓 git 自己就快 1.7–2.0 倍。平行化的收益仍在（第一階段 5.9 倍），但總時間受 C 版 sha1dc 限制。
+8. **在沒有 GPU、但有硬體 SHA-1 的平台上，瓶頸是 sha1dc 的實作。** Apple M1 上 pidx（C）只比 git 快 1.4–1.7 倍，而用 ARMv8 指令的 sha1dc patch 讓 git 自己就快 1.7–1.9 倍。平行化的收益仍在（第一階段 5.7 倍），但總時間受 C 版 sha1dc 限制；換成 Rust 版 sha1dc 後，pidx 比 git 快 3.9–4.3 倍，也比 gitoxide 快 1.5–1.9 倍。
 
 ### 4.2 Limitations
 
-- **GPU 結果只來自一台機器**（共用機器），只有一種 x86 CPU（無 SHA-NI）和一張 GPU（A6000，PCIe 3.0）。第二個平台（Apple M1）只測了 CPU 路徑，而且沒有 Rust 版 sha1dc。M1 的結果（3.12 節）已顯示：有硬體 SHA-1 時，sha1dc 的實作會成為主要瓶頸，CPU 和 GPU 的相對優劣可能改變。
+- **GPU 結果只來自一台機器**（共用機器），只有一種 x86 CPU（無 SHA-NI）和一張 GPU（A6000，PCIe 3.0）。第二個平台（Apple M1）只測了 CPU 路徑。M1 的結果（3.12 節）已顯示：有硬體 SHA-1 時，sha1dc 的實作會成為主要瓶頸，CPU 和 GPU 的相對優劣可能改變。
 - **不支援的情境**：
   - thin pack（`git fetch` 產生的、base 在本機 repo 裡的 pack，需要 `--fix-thin`）；
   - `--stdin` 邊下載邊處理；

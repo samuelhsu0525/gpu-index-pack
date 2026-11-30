@@ -15,9 +15,10 @@ repositories.
 Measured on 2× Xeon Gold 6226R (32 cores) and an RTX A6000. pidx scales to 18.4–19.2× over its own
 single-thread time at 32 threads (git: 5.1×).
 
-On an Apple M1 (8 threads, CPU only, C sha1dc) pidx is 1.6–1.7× faster than git 2.56.1. There, software
-sha1dc dominates: pidx without collision detection is 3–4× faster again, and git with the SIMD/ARMv8 sha1dc
-patch matches pidx on the Linux kernel (102 s vs 99 s) and beats it on llvm-project (75.5 s vs 93.1 s).
+On an Apple M1 (8 threads, CPU only) pidx with the Rust sha1dc is 3.9–4.3× faster than git 2.56.1 and
+1.5–1.9× faster than gitoxide. With git's C sha1dc it gains only 1.4–1.7×: software sha1dc dominates there,
+and git with the SIMD/ARMv8 sha1dc patch beats it on llvm-project (76.5 s vs 98.3 s).
+Results from six more machines are in the paper's appendix (`docs/figures/make_appendix_figures.py`).
 
 ## How it works
 
