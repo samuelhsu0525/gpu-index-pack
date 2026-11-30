@@ -34,8 +34,8 @@ TOOL = {  # entity -> (label, colour)
 REPO = {'linux': 'Linux kernel', 'llvm': 'llvm-project', 'git': 'git/git'}
 plt.rcParams.update({
     'font.family': 'sans-serif', 'font.sans-serif': ['Helvetica', 'Arial', 'DejaVu Sans'],
-    'font.size': 7.5, 'axes.titlesize': 8, 'axes.labelsize': 7.5, 'xtick.labelsize': 7, 'ytick.labelsize': 7,
-    'legend.fontsize': 6.8, 'axes.edgecolor': AXIS, 'axes.linewidth': 0.6, 'axes.labelcolor': INK2,
+    'font.size': 8, 'axes.titlesize': 8.5, 'axes.labelsize': 8, 'xtick.labelsize': 8, 'ytick.labelsize': 8,
+    'legend.fontsize': 8, 'axes.edgecolor': AXIS, 'axes.linewidth': 0.6, 'axes.labelcolor': INK2,
     'xtick.color': MUTED, 'ytick.color': MUTED, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6,
     'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True, 'grid.color': GRID,
     'grid.linewidth': 0.5, 'axes.axisbelow': True, 'axes.titleweight': 'bold', 'axes.titlecolor': INK,
@@ -50,7 +50,20 @@ def note(fig, *vals):
     DATA.append('%s: %s' % (fig, ' '.join(str(v) for v in vals)))
 
 
+WIDE = {'fig_speedup', 'fig_ablation', 'fig_platforms'}   # figure* (full text width); the rest fill one column
+
+
 def save(fig, name, out):
+    # Resize so the tight-cropped output is exactly the column (or text) width: LaTeX then includes it at
+    # 100 %, and all text stays at its set size (>= 8 pt, as the PPoPP format requires).
+    target = (COL2 if name in WIDE else COL1) - 2 * plt.rcParams['savefig.pad_inches'] - 0.01
+    for _ in range(5):
+        fig.canvas.draw()
+        w = fig.get_tightbbox(fig.canvas.get_renderer()).width
+        fw, fh = fig.get_size_inches()
+        if abs(w - target) < 0.005: break
+        if fw + (target - w) < 1.0: sys.exit('%s: cannot fit %.2f in (fixed parts too wide)' % (name, target))
+        fig.set_size_inches(fw + (target - w), fh)
     for ext in ('pdf', 'png'):
         fig.savefig(os.path.join(out, '%s.%s' % (name, ext)), dpi=220)
     plt.close(fig)
@@ -61,7 +74,7 @@ def bar_label(ax, rects, texts, inside_min=None, pad=3):
     for r, t in zip(rects, texts):
         w = r.get_width()
         ax.annotate(t, (w, r.get_y() + r.get_height() / 2), xytext=(pad, 0), textcoords='offset points',
-                    va='center', ha='left', fontsize=6.5, color=INK)
+                    va='center', ha='left', fontsize=8, color=INK)
 
 
 def med(G, tool, extra, T, repo):
@@ -76,9 +89,9 @@ def repo_key(repo):  # compare.sh uses git/linux/llvm; scaling/ablation use free
 # ---------------------------------------------------------------- figures
 def fig_motivation(C, out):
     """Where git index-pack spends its time (32 threads): the serial pass 1 dominates."""
-    fig, ax = plt.subplots(figsize=(COL1, 1.25))
+    fig, ax = plt.subplots(figsize=(COL1, 1.55))
     repos = ['linux', 'llvm', 'git']
-    segs = [('Pass 1 (serial)', BLUE), ('Pass 2 (32 threads)', ORANGE), ('Sort, write, other', GREY)]
+    segs = [('Pass 1 (serial)', BLUE), ('Pass 2 (parallel)', ORANGE), ('Other', GREY)]
     for y, r in enumerate(repos):
         m = med(C, 'git-dc', '', 32, r)
         p1, p2 = m['p1'], m['p2']; other = m['total'] - p1 - p2
@@ -87,14 +100,14 @@ def fig_motivation(C, out):
             ax.barh(y, v / m['total'] * 100, left=left, color=col, height=0.55, edgecolor='white', linewidth=1, label=lab if y == 0 else None)
             if v / m['total'] > 0.08:
                 ax.text(left + v / m['total'] * 50, y, '%.0f%%' % (v / m['total'] * 100), ha='center', va='center',
-                        color='white', fontsize=6.5, fontweight='bold')
+                        color='white', fontsize=8, fontweight='bold')
             left += v / m['total'] * 100
-        ax.text(101.5, y, '%.0f s' % m['total'] if m['total'] >= 10 else '%.1f s' % m['total'], va='center', fontsize=6.5, color=INK)
+        ax.text(101.5, y, '%.0f s' % m['total'] if m['total'] >= 10 else '%.1f s' % m['total'], va='center', fontsize=8, color=INK)
         note('motivation', r, 'total', m['total'], 'p1', p1, 'p2', p2, 'other', round(other, 2))
     ax.set_yticks(range(len(repos))); ax.set_yticklabels([REPO[r] for r in repos]); ax.invert_yaxis()
     ax.set_xlim(0, 100); ax.set_xlabel('Share of git index-pack time (%)')
     ax.grid(axis='y', visible=False)
-    ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1, columnspacing=1)
+    ax.legend(loc='lower center', bbox_to_anchor=(0.45, 1.0), ncol=3, handlelength=1, columnspacing=0.8)
     save(fig, 'fig_motivation', out)
 
 
@@ -102,7 +115,7 @@ def fig_speedup(C, out):
     """End-to-end time per tool, one panel per repository (32 threads, median of 3)."""
     rows = [('git', 'git-dc', ''), ('git-rs', 'git-dscho', ''), ('gix', 'gix', ''),
             ('pidx-c', 'pidx', '--sha1=dc'), ('pidx-rs', 'pidx-rs', '--sha1=dc-rs'), ('pidx-gpu', 'pidx-gpu-rs', '--gpu --sha1=dc-rs')]
-    fig, axes = plt.subplots(1, 3, figsize=(COL2, 1.75), gridspec_kw={'wspace': 0.08})
+    fig, axes = plt.subplots(1, 3, figsize=(COL2, 2.0), gridspec_kw={'wspace': 0.08})
     for ax, r in zip(axes, ['linux', 'llvm', 'git']):
         base = med(C, 'git-dc', '', 32, r)['total']
         vals, cols, labs, txt = [], [], [], []
@@ -120,13 +133,13 @@ def fig_speedup(C, out):
         ax.set_xlim(0, max(vals) * 1.55); ax.grid(axis='y', visible=False)
         ax.set_yticks(range(len(vals))); ax.set_yticklabels(labs if r == 'linux' else [])
         ax.set_xlabel('Time (s)')
-    fig.text(0.99, -0.13, '* packs under 1 GB automatically use the CPU path', ha='right', fontsize=6, color=MUTED)
+    fig.text(0.99, -0.13, '* packs under 1 GB automatically use the CPU path', ha='right', fontsize=8, color=MUTED)
     save(fig, 'fig_speedup', out)
 
 
 def fig_strong(S, out):
     """Strong scaling: speedup over the same program on 1 thread."""
-    fig, ax = plt.subplots(figsize=(COL1, 2.0))
+    fig, ax = plt.subplots(figsize=(COL1, 2.3))
     series = [('pidx', '--sha1=dc', 'linux', BLUE, 'o', '-', 'pidx, Linux kernel'),
               ('pidx-rs', '--sha1=dc-rs', 'llvm', ORANGE, 'o', '-', 'pidx, llvm-project'),
               ('pidx', '--sha1=dc', 'git', AQUA, 'o', '-', 'pidx, git/git'),
@@ -138,10 +151,10 @@ def fig_strong(S, out):
         xs = [p[0] for p in pts]; ys = [t1 / p[1] for p in pts]
         ax.plot(xs, ys, color=col, marker=mk, linestyle=ls, label=lab, markeredgecolor='white', markeredgewidth=0.6)
         dy = {'pidx, Linux kernel': 5, 'pidx, llvm-project': -5}.get(lab, 0)
-        ax.annotate('%.1f×' % ys[-1], (xs[-1], ys[-1]), xytext=(4, dy), textcoords='offset points', va='center', fontsize=6.5, color=INK)
+        ax.annotate('%.1f×' % ys[-1], (xs[-1], ys[-1]), xytext=(4, dy), textcoords='offset points', va='center', fontsize=8, color=INK)
         note('strong', lab, list(zip(xs, [round(p[1], 2) for p in pts], [round(y, 2) for y in ys])))
     xs = [1, 2, 4, 8, 16, 32, 64]
-    ax.plot([1, 32], [1, 32], color=AXIS, linewidth=0.9, zorder=0); ax.text(22, 26, 'ideal', color=MUTED, fontsize=6.5, rotation=0)
+    ax.plot([1, 32], [1, 32], color=AXIS, linewidth=0.9, zorder=0); ax.text(22, 26, 'ideal', color=MUTED, fontsize=8, rotation=0)
     ax.set_xscale('log', base=2); ax.set_yscale('log', base=2)
     ax.xaxis.set_major_locator(FixedLocator(xs)); ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: '%d' % v))
     ax.yaxis.set_major_locator(FixedLocator([1, 2, 4, 8, 16, 32])); ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: '%d×' % v))
@@ -157,7 +170,7 @@ WEAK_REC = {8: 12.8, 16: 62.1, 32: 161.5}
 
 def fig_weak(S, out):
     """Weak scaling with ~206 MB of pack per thread (nested prefixes of the Linux kernel pack)."""
-    fig, (a, b) = plt.subplots(1, 2, figsize=(COL1, 1.6), gridspec_kw={'wspace': 0.42})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(COL1, 1.9), gridspec_kw={'wspace': 0.42})
     for tool, extra, col, lab in (('pidx-rs', '--sha1=dc-rs', ORANGE, 'Rust sha1dc'), ('pidx', '--sha1=dc', VIOLET, 'C sha1dc')):
         pts = {}
         for k, m in S.items():
@@ -179,10 +192,10 @@ def fig_weak(S, out):
 
 def fig_breakdown(C, out):
     """pidx phase times, CPU vs GPU (Rust sha1dc), with the concurrent whole-pack checksum."""
-    fig, ax = plt.subplots(figsize=(COL2 * 0.62, 1.55))
+    fig, ax = plt.subplots(figsize=(COL1, 2.1))
     cfgs = [('linux', 'pidx-rs', '--sha1=dc-rs', 'Linux kernel, CPU'), ('linux', 'pidx-gpu-rs', '--gpu --sha1=dc-rs', 'Linux kernel, GPU'),
             ('llvm', 'pidx-rs', '--sha1=dc-rs', 'llvm-project, CPU'), ('llvm', 'pidx-gpu-rs', '--gpu --sha1=dc-rs', 'llvm-project, GPU')]
-    segs = [('Pass 1', BLUE), ('Stitch + delta tree', YELLOW), ('Pass 2 (delta resolution)', ORANGE), ('Sort + write', AQUA)]
+    segs = [('Pass 1', BLUE), ('Stitch + delta tree', YELLOW), ('Pass 2', ORANGE), ('Sort + write', AQUA)]
     labels = []
     for y, (repo, tool, extra, lab) in enumerate(cfgs):
         m = med(C, tool, extra, 32, repo)
@@ -190,9 +203,9 @@ def fig_breakdown(C, out):
         left = 0
         for (sl, col), v in zip(segs, vals):
             ax.barh(y, v, left=left, color=col, height=0.5, edgecolor='white', linewidth=1, label=sl if y == 0 else None)
-            if v > 1.6: ax.text(left + v / 2, y, '%.1f' % v, ha='center', va='center', color='white' if col != YELLOW else INK, fontsize=6.3, fontweight='bold')
+            if v > 1.6: ax.text(left + v / 2, y, '%.1f' % v, ha='center', va='center', color='white' if col != YELLOW else INK, fontsize=8, fontweight='bold')
             left += v
-        ax.text(left + 0.3, y, '%.1f s' % m['total'], va='center', fontsize=6.5, color=INK)
+        ax.text(left + 0.3, y, '%.1f s' % m['total'], va='center', fontsize=8, color=INK)
         ax.plot([0, m['packsum']], [y + 0.36, y + 0.36], color=INK2, linewidth=1.6, solid_capstyle='butt')
         labels.append(lab)
         note('breakdown', lab, 'pass1', round(vals[0], 2), 'stitch+tree', round(vals[1], 2), 'pass2', vals[2], 'sort+write', round(vals[3], 2),
@@ -201,29 +214,29 @@ def fig_breakdown(C, out):
     h, l = ax.get_legend_handles_labels(); order = [l.index(x) for x in [s[0] for s in segs] + ['Whole-pack sha1dc (concurrent)']]
     ax.set_yticks(range(len(cfgs))); ax.set_yticklabels(labels); ax.invert_yaxis(); ax.grid(axis='y', visible=False)
     ax.set_xlabel('Time (s)'); ax.set_xlim(0, 30)
-    ax.legend([h[i] for i in order], [l[i] for i in order], loc='upper center', bbox_to_anchor=(0.45, 1.32), ncol=3, handlelength=1.2, columnspacing=1)
+    ax.legend([h[i] for i in order], [l[i] for i in order], loc='lower center', bbox_to_anchor=(0.4, 1.0), ncol=2, handlelength=0.8, columnspacing=0.5, handletextpad=0.3)
     save(fig, 'fig_breakdown', out)
 
 
 def fig_gpu_pass2(C, out):
     """What the GPU pass 2 is made of (pidx GPU, Rust sha1dc)."""
-    fig, ax = plt.subplots(figsize=(COL1, 1.15))
+    fig, ax = plt.subplots(figsize=(COL1, 1.5))
     segs = [('Plan', GREY, lambda m: m['gplan']), ('Gather + H2D', YELLOW, lambda m: m['gprep'] + m['gh2d']),
-            ('Inflate (nvCOMP)', AQUA, lambda m: m['ginf']), ('Apply deltas', ORANGE, lambda m: m['gapp']),
-            ('sha1dc (GPU)', BLUE, lambda m: m['gsha']), ('Large objects, CPU', MAGENTA, lambda m: m['gout']),
-            ('Other (sync, bookkeeping)', '#d9d8d2', lambda m: max(0.0, m['p2'] - m['gplan'] - m['gprep'] - m['gh2d'] - m['ginf'] - m['gapp'] - m['gsha'] - m['gout']))]
+            ('Inflate', AQUA, lambda m: m['ginf']), ('Apply deltas', ORANGE, lambda m: m['gapp']),
+            ('sha1dc', BLUE, lambda m: m['gsha']), ('Large obj. (CPU)', MAGENTA, lambda m: m['gout']),
+            ('Other', '#d9d8d2', lambda m: max(0.0, m['p2'] - m['gplan'] - m['gprep'] - m['gh2d'] - m['ginf'] - m['gapp'] - m['gsha'] - m['gout']))]
     for y, r in enumerate(['linux', 'llvm']):
         m = med(C, 'pidx-gpu-rs', '--gpu --sha1=dc-rs', 32, r); left = 0
         for lab, col, f in segs:
             v = f(m)
             ax.barh(y, v, left=left, color=col, height=0.5, edgecolor='white', linewidth=1, label=lab if y == 0 else None)
-            if v > 0.9: ax.text(left + v / 2, y, '%.1f' % v, ha='center', va='center', color='white' if col not in (YELLOW, '#d9d8d2') else INK, fontsize=6.2, fontweight='bold')
+            if v > 0.9: ax.text(left + v / 2, y, '%.1f' % v, ha='center', va='center', color='white' if col not in (YELLOW, '#d9d8d2') else INK, fontsize=8, fontweight='bold')
             left += v
-        ax.text(left + 0.15, y, '%.1f s' % m['p2'], va='center', fontsize=6.5, color=INK)
+        ax.text(left + 0.15, y, '%.1f s' % m['p2'], va='center', fontsize=8, color=INK)
         note('gpu_pass2', r, {lab: round(f(m), 3) for lab, _, f in segs}, 'pass2', m['p2'])
     ax.set_yticks([0, 1]); ax.set_yticklabels([REPO['linux'], REPO['llvm']]); ax.invert_yaxis(); ax.grid(axis='y', visible=False)
     ax.set_xlabel('GPU pass-2 time (s)')
-    ax.legend(loc='upper center', bbox_to_anchor=(0.45, 1.75), ncol=3, handlelength=1.1, columnspacing=0.8)
+    ax.legend(loc='lower center', bbox_to_anchor=(0.4, 1.0), ncol=4, handlelength=0.8, columnspacing=0.45, handletextpad=0.3)
     save(fig, 'fig_gpu_pass2', out)
 
 
@@ -239,13 +252,12 @@ def fig_sha1dc_gpu(path, out):
     labels = ['1 KB' if s == 1024 else '%d KB' % (s // 1024) if s < 1 << 20 else '%d MB' % (s >> 20) for s in sizes]
     rects = ax.bar(range(len(sizes)), gbs, color=BLUE, width=0.55)
     for r, v in zip(rects, gbs):
-        ax.annotate('%.0f' % v, (r.get_x() + r.get_width() / 2, v), xytext=(0, 2), textcoords='offset points', ha='center', fontsize=6.5, color=INK)
+        ax.annotate('%.0f' % v, (r.get_x() + r.get_width() / 2, v), xytext=(0, 2), textcoords='offset points', ha='center', fontsize=8, color=INK)
     cpu32 = cpu1 * 32
-    ax.axhline(cpu32, color=VIOLET, linewidth=1.3)
-    ax.text(len(sizes) - 0.5, cpu32 + 2, 'CPU sha1dc × 32 cores (%.1f GB/s)' % cpu32, ha='right', fontsize=6.3, color=INK2,
-            bbox=dict(boxstyle='round,pad=0.2', facecolor='white', edgecolor='none'), zorder=5)
+    ax.axhline(cpu32, color=VIOLET, linewidth=1.3, label='CPU sha1dc, 32 cores (%.1f GB/s)' % cpu32)
+    ax.legend(loc='lower right', bbox_to_anchor=(1.0, 1.0), handlelength=1.2)
     ax.set_xticks(range(len(sizes))); ax.set_xticklabels(labels); ax.set_xlabel('Buffer size (one GPU thread per buffer)')
-    ax.set_ylabel('Throughput (GB/s)'); ax.set_ylim(0, max(gbs) * 1.18); ax.grid(axis='x', visible=False)
+    ax.set_ylabel('Throughput (GB/s)'); ax.set_ylim(0, max(gbs) * 1.15); ax.grid(axis='x', visible=False)
     note('sha1dc_gpu', list(zip(labels, gbs)), 'cpu1core GB/s', cpu1)
     save(fig, 'fig_sha1dc_gpu', out)
 
@@ -253,7 +265,7 @@ def fig_sha1dc_gpu(path, out):
 def fig_ablation(A, out):
     """(a) pass-1 chunks per thread, (b) block-per-delta threshold, (c) CPU hand-off size for sha1dc."""
     rows = A
-    fig, axes = plt.subplots(1, 3, figsize=(COL2, 1.5), gridspec_kw={'wspace': 0.38})
+    fig, axes = plt.subplots(1, 3, figsize=(COL2, 1.8), gridspec_kw={'wspace': 0.38})
     a, b, c = axes
     # (a) chunks per thread: rows tagged linux with --cpt N
     cpt = sorted((int(re.search(r'--cpt (\d+)', r['extra'])[1]), r) for r in rows if r['tool'] == 'pidx' and '--cpt' in r['extra'])
@@ -293,16 +305,18 @@ def fig_depth(A, out):
     for tool, extra, key in (('git-dc', '', 'git'), ('pidx-rs', '--sha1=dc-rs', 'pidx-rs'), ('pidx-gpu-rs', '--gpu --gpu-min 0 --sha1=dc-rs', 'pidx-gpu')):
         pts = sorted((int(r['repo'][1:]), r['total']) for r in A if r['tool'] == tool and r['extra'] == extra and re.match(r'd\d+$', r['repo']))
         lab = TOOL[key][0] + (', forced on' if key == 'pidx-gpu' else '')
-        ax.plot([p[0] for p in pts], [p[1] for p in pts], color=TOOL[key][1], marker='o', label=lab, markeredgecolor='white', markeredgewidth=0.6)
+        ax.plot([p[0] for p in pts], [p[1] for p in pts], color=TOOL[key][1], marker='o', markeredgecolor='white', markeredgewidth=0.6)
+        dy = -9 if key == 'pidx-rs' else 7   # CPU label under its line, the others above
+        ax.annotate(lab, (pts[0][0], pts[0][1]), xytext=(0, dy), textcoords='offset points', va='center', ha='left', fontsize=8, color=INK2)
         note('depth', key, pts)
     ax.set_xscale('log'); ax.set_xticks([10, 50, 250]); ax.set_xticklabels(['10', '50', '250'])
-    ax.set_xlabel('Maximum delta depth'); ax.set_ylabel('Time (s)'); ax.set_ylim(0, None); ax.legend(loc='center right')
+    ax.set_xlabel('Maximum delta depth'); ax.set_ylabel('Time (s)'); ax.set_ylim(0, 5)
     save(fig, 'fig_depth', out)
 
 
 def fig_platforms(C, M, out):
     """Speedup over git 2.56.1 on each machine (same packs)."""
-    fig, axes = plt.subplots(1, 2, figsize=(COL2 * 0.75, 1.65), gridspec_kw={'wspace': 0.1, 'width_ratios': [1.25, 1]})
+    fig, axes = plt.subplots(1, 2, figsize=(COL2, 1.9), gridspec_kw={'wspace': 0.1, 'width_ratios': [1.25, 1]})
     plans = [
         ('A6000 server: 2× Xeon 6226R, 32 threads', C, 32, [('git-simd', 'git-chacon', ''), ('git-rs', 'git-dscho', ''), ('pidx-c', 'pidx', '--sha1=dc'),
                                                            ('pidx-rs', 'pidx-rs', '--sha1=dc-rs'), ('pidx-gpu', 'pidx-gpu-rs', '--gpu --sha1=dc-rs')]),
@@ -318,11 +332,11 @@ def fig_platforms(C, M, out):
             xs = [j + (i - (len(tools) - 1) / 2) * w for j in range(len(repos))]
             rects = ax.bar(xs, ys, width=w * 0.9, color=TOOL[key][1], label=TOOL[key][0])
             for rr, v in zip(rects, ys):
-                ax.annotate('%.1f' % v, (rr.get_x() + rr.get_width() / 2, v), xytext=(0, 1.5), textcoords='offset points', ha='center', fontsize=5.6, color=INK)
+                ax.annotate('%.1f' % v, (rr.get_x() + rr.get_width() / 2, v), xytext=(0, 1.5), textcoords='offset points', ha='center', fontsize=8, color=INK)
             note('platforms', title, key, list(zip(repos, [round(y, 2) for y in ys])))
         ax.axhline(1, color=GREY, linewidth=0.9)
         ax.set_xticks(range(len(repos))); ax.set_xticklabels([REPO[r] for r in repos]); ax.grid(axis='x', visible=False)
-        ax.set_title(title, loc='left', fontsize=7.2)
+        ax.set_title(title, loc='left', fontsize=8)
     axes[0].set_ylabel('Speedup over git 2.56.1')
     ymax = max(ax.get_ylim()[1] for ax in axes)
     for ax in axes: ax.set_ylim(0, ymax * 1.08)

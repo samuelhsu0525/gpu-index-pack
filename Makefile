@@ -30,6 +30,9 @@ B        := build
 SHA1DC   := third_party/sha1dc
 NVLIBDIR := $(firstword $(wildcard $(NVCOMP)/lib64) $(NVCOMP)/lib)
 RSLIB    := rsdc/target/release/libpidx_sha1dc.a
+# The sha1dc crate's SHA-NI path is about 100x slower than its portable code (measured on a Xeon 8480+),
+# so on x86-64 keep target-cpu=native for AVX-512/AVX2 but turn the SHA extension off.
+RSFLAGS  ?= -C target-cpu=native $(if $(filter x86_64,$(shell uname -m)),-C target-feature=-sha)
 
 COMMON   := $(CFLAGS) $(CPPFLAGS) $(OMPFLAGS) -Wall -Wno-deprecated-declarations -I$(SHA1DC)
 LIBS     := $(LDFLAGS) $(OMPLIBS) -lz -lcrypto -lpthread
@@ -61,7 +64,7 @@ $(B)/sha1dc_dev.cuh: tools/gen_sha1dc_dev.py $(SHA1DC)/sha1.c $(SHA1DC)/ubc_chec
 
 # Rust sha1dc crate (static library with a C ABI)
 $(RSLIB): rsdc/Cargo.toml rsdc/src/lib.rs
-	cd rsdc && RUSTFLAGS="-C target-cpu=native" cargo build --release
+	cd rsdc && RUSTFLAGS="$(RSFLAGS)" cargo build --release
 
 # CPU-only
 $(B)/pidx: src/pidx.c src/pidx.h $(SHA1DC_O)

@@ -1,0 +1,101 @@
+e2e: a6000 T=32 linux gix 74.21 s (3 runs) x2.57
+e2e: a6000 T=32 linux pidx-c 30.52 s (3 runs) x6.26
+e2e: a6000 T=32 linux pidx-rs 24.93 s (3 runs) x7.66
+e2e: a6000 T=32 linux pidx-gpu 16.44 s (3 runs) x11.63
+e2e: a6000 T=32 linux git 191.09 s (3 runs)
+e2e: a6000 T=32 llvm gix 52.56 s (3 runs) x2.44
+e2e: a6000 T=32 llvm pidx-c 29.23 s (3 runs) x4.39
+e2e: a6000 T=32 llvm pidx-rs 21.72 s (3 runs) x5.90
+e2e: a6000 T=32 llvm pidx-gpu 18.15 s (3 runs) x7.06
+e2e: a6000 T=32 llvm git 128.19 s (3 runs)
+e2e: h100 T=12 linux gix 64.17 s (3 runs) x2.86
+e2e: h100 T=12 linux pidx-c 48.11 s (3 runs) x3.81
+e2e: h100 T=12 linux pidx-rs 26.92 s (3 runs) x6.81
+e2e: h100 T=12 linux pidx-gpu 15.67 s (3 runs) x11.70
+e2e: h100 T=12 linux git 183.40 s (3 runs)
+e2e: h100 T=12 llvm gix 46.23 s (3 runs) x2.91
+e2e: h100 T=12 llvm pidx-c 49.03 s (3 runs) x2.74
+e2e: h100 T=12 llvm pidx-rs 24.08 s (3 runs) x5.58
+e2e: h100 T=12 llvm pidx-gpu 15.58 s (3 runs) x8.63
+e2e: h100 T=12 llvm git 134.43 s (3 runs)
+e2e: h100 T=32 linux gix none
+e2e: h100 T=32 linux pidx-c 21.97 s (1 runs) x7.93
+e2e: h100 T=32 linux pidx-rs 13.91 s (3 runs) x12.52
+e2e: h100 T=32 linux pidx-gpu 9.72 s (3 runs) x17.92
+e2e: h100 T=32 linux git 174.16 s (1 runs)
+e2e: h100 T=32 llvm gix none
+e2e: h100 T=32 llvm pidx-c 20.70 s (1 runs) x5.67
+e2e: h100 T=32 llvm pidx-rs 12.06 s (3 runs) x9.73
+e2e: h100 T=32 llvm pidx-gpu 11.15 s (3 runs) x10.52
+e2e: h100 T=32 llvm git 117.35 s (1 runs)
+e2e: i9 T=20 linux gix 70.87 s (3 runs) x2.28
+e2e: i9 T=20 linux pidx-c 49.15 s (3 runs) x3.28
+e2e: i9 T=20 linux pidx-rs 32.13 s (3 runs) x5.02
+e2e: i9 T=20 linux pidx-gpu none
+e2e: i9 T=20 linux git 161.37 s (3 runs)
+e2e: i9 T=20 llvm gix 54.31 s (3 runs) x2.15
+e2e: i9 T=20 llvm pidx-c 47.82 s (3 runs) x2.45
+e2e: i9 T=20 llvm pidx-rs 30.27 s (3 runs) x3.86
+e2e: i9 T=20 llvm pidx-gpu 48.56 s (3 runs) x2.41
+e2e: i9 T=20 llvm git 116.97 s (3 runs)
+e2e: i7 T=12 linux gix 110.88 s (3 runs) x1.96
+e2e: i7 T=12 linux pidx-c 105.77 s (3 runs) x2.06
+e2e: i7 T=12 linux pidx-rs 69.53 s (3 runs) x3.13
+e2e: i7 T=12 linux pidx-gpu 64.61 s (3 runs) x3.37
+e2e: i7 T=12 linux git 217.73 s (3 runs)
+e2e: i7 T=12 llvm gix 96.82 s (3 runs) x1.87
+e2e: i7 T=12 llvm pidx-c 107.36 s (3 runs) x1.69
+e2e: i7 T=12 llvm pidx-rs 64.96 s (3 runs) x2.79
+e2e: i7 T=12 llvm pidx-gpu 85.58 s (3 runs) x2.12
+e2e: i7 T=12 llvm git 181.16 s (3 runs)
+e2e: m1pro T=10 linux gix 50.86 s (3 runs) x2.32
+e2e: m1pro T=10 linux pidx-c 58.63 s (3 runs) x2.01
+e2e: m1pro T=10 linux pidx-rs 21.56 s (3 runs) x5.47
+e2e: m1pro T=10 linux pidx-gpu none
+e2e: m1pro T=10 linux git 117.86 s (3 runs)
+e2e: m1pro T=10 llvm gix 30.61 s (3 runs) x2.81
+e2e: m1pro T=10 llvm pidx-c 55.75 s (3 runs) x1.54
+e2e: m1pro T=10 llvm pidx-rs 18.84 s (3 runs) x4.57
+e2e: m1pro T=10 llvm pidx-gpu none
+e2e: m1pro T=10 llvm git 86.09 s (3 runs)
+e2e: m5 T=8 linux gix 63.34 s (3 runs) x2.20
+e2e: m5 T=8 linux pidx-c 84.78 s (3 runs) x1.64
+e2e: m5 T=8 linux pidx-rs 36.55 s (3 runs) x3.81
+e2e: m5 T=8 linux pidx-gpu none
+e2e: m5 T=8 linux git 139.32 s (3 runs)
+e2e: m5 T=8 llvm gix 43.92 s (3 runs) x2.43
+e2e: m5 T=8 llvm pidx-c 87.84 s (3 runs) x1.21
+e2e: m5 T=8 llvm pidx-rs 31.81 s (3 runs) x3.35
+e2e: m5 T=8 llvm pidx-gpu none
+e2e: m5 T=8 llvm git 106.59 s (3 runs)
+e2e: m1 T=8 linux gix none
+e2e: m1 T=8 linux pidx-c 97.79 s (2 runs) x1.74
+e2e: m1 T=8 linux pidx-rs none
+e2e: m1 T=8 linux pidx-gpu none
+e2e: m1 T=8 linux git 170.05 s (2 runs)
+e2e: m1 T=8 llvm gix none
+e2e: m1 T=8 llvm pidx-c 91.82 s (2 runs) x1.67
+e2e: m1 T=8 llvm pidx-rs none
+e2e: m1 T=8 llvm pidx-gpu none
+e2e: m1 T=8 llvm git 153.05 s (2 runs)
+strong: a6000 pidx, llvm-project (pidx-rs) [(1, 406.41, 1.0), (8, 59.52, 6.83), (16, 32.34, 12.57), (32, 22.14, 18.36)]
+strong: a6000 pidx, git/git (pidx) [(1, 29.83, 1.0), (2, 15.1, 1.98), (4, 7.71, 3.87), (8, 3.98, 7.5), (16, 2.13, 13.99), (32, 1.55, 19.22), (64, 1.58, 18.86)]
+strong: a6000 git, llvm-project (git-dc) [(1, 640.39, 1.0), (8, 167.96, 3.81), (32, 126.59, 5.06)]
+strong: h100 pidx, llvm-project (pidx-rs) [(1, 244.9, 1.0), (2, 124.83, 1.96), (4, 65.65, 3.73), (8, 33.96, 7.21), (12, 24.36, 10.06), (32, 12.06, 20.3)]
+strong: h100 pidx, git/git (pidx) [(1, 26.61, 1.0), (2, 13.37, 1.99), (4, 6.75, 3.94), (8, 3.51, 7.59), (12, 2.47, 10.78), (16, 1.83, 14.52), (32, 1.01, 26.32)]
+strong: h100 git, llvm-project (git-dc) [(1, 559.12, 1.0), (12, 134.43, 4.16), (32, 117.35, 4.76)]
+strong: i9 pidx, llvm-project (pidx-rs) [(1, 293.04, 1.0), (8, 43.99, 6.66), (10, 37.16, 7.89), (20, 30.42, 9.63)]
+strong: i9 pidx, git/git (pidx) [(1, 22.87, 1.0), (2, 11.99, 1.91), (4, 6.15, 3.72), (8, 3.16, 7.23), (10, 2.66, 8.61), (16, 2.55, 8.97), (20, 2.43, 9.43)]
+strong: i9 git, llvm-project (git-dc) [(1, 506.54, 1.0), (10, 118.31, 4.28), (20, 116.95, 4.33)]
+strong: i7 pidx, llvm-project (pidx-rs) [(1, 351.99, 1.0), (6, 89.72, 3.92), (12, 73.66, 4.78)]
+strong: i7 pidx, git/git (pidx) [(1, 26.66, 1.0), (2, 14.08, 1.89), (4, 7.7, 3.46), (6, 5.83, 4.57), (8, 5.04, 5.29), (12, 4.53, 5.89), (24, 4.72, 5.64)]
+strong: i7 git, llvm-project (git-dc) [(1, 611.92, 1.0), (6, 212.13, 2.88), (12, 195.28, 3.13)]
+strong: m1pro pidx, llvm-project (pidx-rs) [(1, 129.8, 1.0), (2, 67.49, 1.92), (4, 35.86, 3.62), (8, 20.1, 6.46), (10, 19.32, 6.72)]
+strong: m1pro pidx, git/git (pidx) [(1, 21.71, 1.0), (2, 11.07, 1.96), (4, 5.76, 3.77), (8, 3.06, 7.08), (10, 2.91, 7.46)]
+strong: m1pro git, llvm-project (git-dc) [(1, 379.38, 1.0), (8, 86.38, 4.39), (10, 85.36, 4.44)]
+strong: m5 pidx, llvm-project (pidx) [(1, 270.07, 1.0), (2, 169.65, 1.59), (4, 126.97, 2.13), (8, 84.61, 3.19)]
+strong: m5 pidx, git/git (pidx) [(1, 13.82, 1.0), (2, 8.64, 1.6), (4, 6.04, 2.29), (8, 4.1, 3.37)]
+strong: m5 git, llvm-project (git-dc) [(1, 281.22, 1.0), (4, 157.83, 1.78), (8, 118.72, 2.37)]
+strong: m1 pidx, llvm-project (pidx) [(1, 402.79, 1.0), (2, 205.4, 1.96), (4, 129.78, 3.1), (8, 93.85, 4.29)]
+strong: m1 pidx, git/git (pidx) [(1, 20.44, 1.0), (2, 10.29, 1.99), (4, 6.01, 3.4), (8, 4.58, 4.47)]
+strong: m1 git, llvm-project (git-dc) [(1, 424.43, 1.0), (4, 164.4, 2.58), (8, 136.43, 3.11)]
