@@ -212,7 +212,7 @@ static uint64_t step(ws_t *w, uint64_t p, int full, obj_t *o) {
         if (hashing && got) h_upd(&hc, w->buf, got);
         if (full && type >= 6 && out == got && got) {   // first output block holds the delta header
             const unsigned char *d = w->buf, *e = w->buf + got; uint64_t v; int sh; unsigned c;
-            for (int k = 0; k < 2; k++) { v = 0; sh = 0; do { if (d >= e) break; c = *d++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80); rs = v; }
+            for (int k = 0; k < 2; k++) { v = 0; sh = 0; do { if (d >= e || sh > 63) { v = ~0ull; break; } c = *d++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80); rs = v; }
         }
         if (r == Z_OK && got == 0 && w->zs.avail_in == 0) goto fail;   // input ran out at the trailer
     } while (r != Z_STREAM_END);
@@ -243,9 +243,10 @@ static void *packsum_thread(void *a) {
 }
 
 // ---------------------------------------------------------------- delta application
+// delta header varint; more than 10 bytes (shift past 63) is corrupt and must not be shifted (undefined in C)
 static uint64_t dvar(const unsigned char **p, const unsigned char *e) {
     uint64_t v = 0; int sh = 0; unsigned c;
-    do { if (*p >= e) return ~0ull; c = *(*p)++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80);
+    do { if (*p >= e || sh > 63) return ~0ull; c = *(*p)++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80);
     return v;
 }
 // returns malloc'ed result or NULL on corrupt delta

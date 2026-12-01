@@ -42,9 +42,9 @@ __global__ void apply_k(int lo, int hi, const uint64_t *roff, const uint64_t *rs
     unsigned char *dst = recon + roff[w]; uint64_t n = rsz[w];
     // header (all lanes parse identically)
     uint64_t v; int sh; unsigned c;
-    v = 0; sh = 0; do { if (d >= e) { if (!lane) *err = 1; return; } c = *d++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80);
+    v = 0; sh = 0; do { if (d >= e || sh > 63) { if (!lane) *err = 1; return; } c = *d++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80);
     if (v != ssz) { if (!lane) *err = 2; return; }
-    v = 0; sh = 0; do { if (d >= e) { if (!lane) *err = 1; return; } c = *d++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80);
+    v = 0; sh = 0; do { if (d >= e || sh > 63) { if (!lane) *err = 1; return; } c = *d++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80);
     if (v != n) { if (!lane) *err = 3; return; }
     uint64_t o = 0;
     while (d < e) {
@@ -95,9 +95,9 @@ __global__ void apply_blk(int lo, int hi, const uint64_t *roff, const uint64_t *
     const unsigned char *d = ddata + doff[w], *e = d + dsz[w];
     unsigned char *dst = recon + roff[w]; uint64_t n = rsz[w];
     uint64_t v; int sh; unsigned c;
-    v = 0; sh = 0; do { if (d >= e) { if (!tid) *err = 1; return; } c = *d++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80);
+    v = 0; sh = 0; do { if (d >= e || sh > 63) { if (!tid) *err = 1; return; } c = *d++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80);
     if (v != ssz) { if (!tid) *err = 2; return; }
-    v = 0; sh = 0; do { if (d >= e) { if (!tid) *err = 1; return; } c = *d++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80);
+    v = 0; sh = 0; do { if (d >= e || sh > 63) { if (!tid) *err = 1; return; } c = *d++; v |= (uint64_t)(c & 0x7f) << sh; sh += 7; } while (c & 0x80);
     if (v != n) { if (!tid) *err = 3; return; }
     uint64_t o = 0;
     while (d < e) {
