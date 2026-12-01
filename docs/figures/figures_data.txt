@@ -19,18 +19,18 @@ speedup: git gix 3.7 x2.02 n=3 [3.66, 3.7, 3.72]
 speedup: git pidx-c 1.546 x4.84 n=3 [1.358, 1.546, 1.574]
 speedup: git pidx-rs 1.073 x6.98 n=3 [1.038, 1.073, 1.078]
 speedup: git pidx-gpu 1.062 x7.05 n=3 [1.045, 1.062, 1.114]
-breakdown: Linux kernel, CPU pass1 4.11 stitch+tree 0.97 pass2 18.321 sort+write 1.54 packsum 13.996 total 24.933
-breakdown: Linux kernel, GPU pass1 4.11 stitch+tree 1.09 pass2 9.772 sort+write 1.46 packsum 10.499 total 16.436
-breakdown: llvm-project, CPU pass1 2.75 stitch+tree 0.7 pass2 17.291 sort+write 0.97 packsum 7.675 total 21.719
-breakdown: llvm-project, GPU pass1 2.77 stitch+tree 0.8 pass2 13.619 sort+write 0.95 packsum 6.511 total 18.147
+breakdown: Linux kernel, PIDX-Rust pass1 4.11 stitch+tree 0.97 pass2 18.321 sort+write 1.54 packsum 13.996 total 24.933
+breakdown: Linux kernel, PIDX-GPU pass1 4.11 stitch+tree 1.09 pass2 9.772 sort+write 1.46 packsum 10.499 total 16.436
+breakdown: llvm-project, PIDX-Rust pass1 2.75 stitch+tree 0.7 pass2 17.291 sort+write 0.97 packsum 7.675 total 21.719
+breakdown: llvm-project, PIDX-GPU pass1 2.77 stitch+tree 0.8 pass2 13.619 sort+write 0.95 packsum 6.511 total 18.147
 gpu_pass2: linux {'Plan': 0.838, 'Gather + H2D': 1.393, 'Inflate': 1.15, 'Apply deltas': 1.786, 'sha1dc': 3.036, 'Large obj. (CPU)': 0.262, 'Other': 1.307} pass2 9.772
 gpu_pass2: llvm {'Plan': 0.642, 'Gather + H2D': 1.072, 'Inflate': 1.791, 'Apply deltas': 3.767, 'sha1dc': 3.272, 'Large obj. (CPU)': 1.975, 'Other': 1.1} pass2 13.619
-strong: pidx, Linux kernel [(1, 597.32, 1.0), (2, 304.29, 1.96), (4, 155.73, 3.84), (8, 81.38, 7.34), (16, 43.98, 13.58), (32, 31.91, 18.72)]
-strong: pidx, llvm-project [(1, 406.41, 1.0), (8, 59.52, 6.83), (16, 32.34, 12.57), (32, 22.14, 18.36)]
-strong: pidx, git/git [(1, 29.83, 1.0), (2, 15.1, 1.98), (4, 7.71, 3.87), (8, 3.98, 7.5), (16, 2.13, 13.99), (32, 1.55, 19.22), (64, 1.58, 18.86)]
+strong: PIDX-C, Linux kernel [(1, 597.32, 1.0), (2, 304.29, 1.96), (4, 155.73, 3.84), (8, 81.38, 7.34), (16, 43.98, 13.58), (32, 31.91, 18.72)]
+strong: PIDX-Rust, llvm-project [(1, 406.41, 1.0), (8, 59.52, 6.83), (16, 32.34, 12.57), (32, 22.14, 18.36)]
+strong: PIDX-C, git/git [(1, 29.83, 1.0), (2, 15.1, 1.98), (4, 7.71, 3.87), (8, 3.98, 7.5), (16, 2.13, 13.99), (32, 1.55, 19.22), (64, 1.58, 18.86)]
 strong: git, llvm-project [(1, 640.39, 1.0), (8, 167.96, 3.81), (32, 126.59, 5.06)]
-weak: Rust sha1dc pass1 [(1, 3.765), (2, 3.835), (4, 3.028), (8, 3.674), (16, 3.72), (32, 3.912)] pass2 GB/s/thread [(8, 0.445), (16, 0.424), (32, 0.274)]
-weak: C sha1dc pass1 [(1, 4.004), (2, 4.136), (4, 3.269), (8, 3.965), (16, 3.956), (32, 4.061)] pass2 GB/s/thread [(8, 0.319), (16, 0.304), (32, 0.212)]
+weak: PIDX-Rust pass1 [(1, 3.765), (2, 3.835), (4, 3.028), (8, 3.674), (16, 3.72), (32, 3.912)] pass2 GB/s/thread [(8, 0.445), (16, 0.424), (32, 0.274)]
+weak: PIDX-C pass1 [(1, 4.004), (2, 4.136), (4, 3.269), (8, 3.965), (16, 3.956), (32, 4.061)] pass2 GB/s/thread [(8, 0.319), (16, 0.304), (32, 0.212)]
 ablation_cpt: [(1, 5.983, 5.976), (4, 4.291, 2.007), (16, 4.101, 0.54), (64, 4.109, 0.367)]
 ablation_blk: Linux kernel [(4, 1.784), (8, 1.787), (16, 1.817), (64, 2.003), (256, 2.344)] warp-only [(100000000, 2.636)]
 ablation_blk: llvm-project [(4, 3.754), (8, 3.777), (16, 3.804), (64, 3.963), (256, 4.475)] warp-only [(100000000, 7.058)]

@@ -27,9 +27,9 @@ TOOL = {  # entity -> (label, colour)
     'git-rs':  ('git + Rust sha1dc patch', YELLOW),
     'git-simd': ('git + SIMD/ARMv8 sha1dc patch', MAGENTA),
     'gix':     ('gitoxide', AQUA),
-    'pidx-c':  ('pidx CPU (C sha1dc)', VIOLET),
-    'pidx-rs': ('pidx CPU (Rust sha1dc)', ORANGE),
-    'pidx-gpu': ('pidx GPU (GPU sha1dc)', BLUE),
+    'pidx-c':  ('PIDX-C', VIOLET),
+    'pidx-rs': ('PIDX-Rust', ORANGE),
+    'pidx-gpu': ('PIDX-GPU', BLUE),
 }
 REPO = {'linux': 'Linux kernel', 'llvm': 'llvm-project', 'git': 'git/git'}
 plt.rcParams.update({
@@ -140,9 +140,9 @@ def fig_speedup(C, out):
 def fig_strong(S, out):
     """Strong scaling: speedup over the same program on 1 thread."""
     fig, ax = plt.subplots(figsize=(COL1, 2.3))
-    series = [('pidx', '--sha1=dc', 'linux', BLUE, 'o', '-', 'pidx, Linux kernel'),
-              ('pidx-rs', '--sha1=dc-rs', 'llvm', ORANGE, 'o', '-', 'pidx, llvm-project'),
-              ('pidx', '--sha1=dc', 'git', AQUA, 'o', '-', 'pidx, git/git'),
+    series = [('pidx', '--sha1=dc', 'linux', BLUE, 'o', '-', 'PIDX-C, Linux kernel'),
+              ('pidx-rs', '--sha1=dc-rs', 'llvm', ORANGE, 'o', '-', 'PIDX-Rust, llvm-project'),
+              ('pidx', '--sha1=dc', 'git', AQUA, 'o', '-', 'PIDX-C, git/git'),
               ('git-dc', '', 'llvm', ORANGE, 's', '--', 'git, llvm-project')]
     for tool, extra, repo, col, mk, ls, lab in series:
         pts = sorted((k[2], m['total']) for k, m in S.items() if k[0] == tool and k[1] == extra and k[3] == repo)
@@ -150,7 +150,7 @@ def fig_strong(S, out):
         t1 = pts[0][1]
         xs = [p[0] for p in pts]; ys = [t1 / p[1] for p in pts]
         ax.plot(xs, ys, color=col, marker=mk, linestyle=ls, label=lab, markeredgecolor='white', markeredgewidth=0.6)
-        dy = {'pidx, Linux kernel': 5, 'pidx, llvm-project': -5}.get(lab, 0)
+        dy = {'PIDX-C, Linux kernel': 5, 'PIDX-Rust, llvm-project': -5}.get(lab, 0)
         ax.annotate('%.1f×' % ys[-1], (xs[-1], ys[-1]), xytext=(4, dy), textcoords='offset points', va='center', fontsize=8, color=INK)
         note('strong', lab, list(zip(xs, [round(p[1], 2) for p in pts], [round(y, 2) for y in ys])))
     xs = [1, 2, 4, 8, 16, 32, 64]
@@ -171,7 +171,7 @@ WEAK_REC = {8: 12.8, 16: 62.1, 32: 161.5}
 def fig_weak(S, out):
     """Weak scaling with ~206 MB of pack per thread (nested prefixes of the Linux kernel pack)."""
     fig, (a, b) = plt.subplots(1, 2, figsize=(COL1, 1.9), gridspec_kw={'wspace': 0.42})
-    for tool, extra, col, lab in (('pidx-rs', '--sha1=dc-rs', ORANGE, 'Rust sha1dc'), ('pidx', '--sha1=dc', VIOLET, 'C sha1dc')):
+    for tool, extra, col, lab in (('pidx-rs', '--sha1=dc-rs', ORANGE, 'PIDX-Rust'), ('pidx', '--sha1=dc', VIOLET, 'PIDX-C')):
         pts = {}
         for k, m in S.items():
             mm = re.match(r'weak(\d+)$', k[3])
@@ -193,8 +193,8 @@ def fig_weak(S, out):
 def fig_breakdown(C, out):
     """pidx phase times, CPU vs GPU (Rust sha1dc), with the concurrent whole-pack checksum."""
     fig, ax = plt.subplots(figsize=(COL1, 2.1))
-    cfgs = [('linux', 'pidx-rs', '--sha1=dc-rs', 'Linux kernel, CPU'), ('linux', 'pidx-gpu-rs', '--gpu --sha1=dc-rs', 'Linux kernel, GPU'),
-            ('llvm', 'pidx-rs', '--sha1=dc-rs', 'llvm-project, CPU'), ('llvm', 'pidx-gpu-rs', '--gpu --sha1=dc-rs', 'llvm-project, GPU')]
+    cfgs = [('linux', 'pidx-rs', '--sha1=dc-rs', 'Linux kernel, PIDX-Rust'), ('linux', 'pidx-gpu-rs', '--gpu --sha1=dc-rs', 'Linux kernel, PIDX-GPU'),
+            ('llvm', 'pidx-rs', '--sha1=dc-rs', 'llvm-project, PIDX-Rust'), ('llvm', 'pidx-gpu-rs', '--gpu --sha1=dc-rs', 'llvm-project, PIDX-GPU')]
     segs = [('Pass 1', BLUE), ('Stitch + delta tree', YELLOW), ('Pass 2', ORANGE), ('Sort + write', AQUA)]
     labels = []
     for y, (repo, tool, extra, lab) in enumerate(cfgs):

@@ -82,8 +82,8 @@ def series(S, tool_extras, repo):
 def fig_scaling(P, out):
     """Strong scaling on every machine, one panel each; same encoding as fig_strong_scaling."""
     fig, axes = plt.subplots(2, 4, figsize=(COL2, 3.4), sharey=True)
-    lines = [('pidx, llvm-project', [('pidx-rs', '--sha1=dc-rs'), ('pidx', '--sha1=dc')], 'llvm', ORANGE, 'o', '-'),
-             ('pidx, git/git', [('pidx', '--sha1=dc'), ('pidx-rs', '--sha1=dc-rs')], 'git', AQUA, 'o', '-'),
+    lines = [('PIDX-Rust, llvm-project', [('pidx-rs', '--sha1=dc-rs'), ('pidx', '--sha1=dc')], 'llvm', ORANGE, 'o', '-'),
+             ('PIDX-C, git/git', [('pidx', '--sha1=dc'), ('pidx-rs', '--sha1=dc-rs')], 'git', AQUA, 'o', '-'),
              ('git, llvm-project', [('git-dc', '')], 'llvm', ORANGE, 's', '--')]
     for ax, (key, _, title, _) in zip(axes.flat, MACHINES):
         S = load(os.path.join(P, key), 'scaling.log')
