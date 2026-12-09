@@ -50,7 +50,7 @@ if [ ! -d data/corrupt ]; then
   $PY "$HERE/mkcorrupt.py" "$(pack_of git)" data/git_tab.bin data/corrupt
 fi
 # --- hand-built edge cases: duplicate objects, a pack that forces a stitch re-walk with 2 chunks
-[ -f data/special/stitch.pack ] || { mkdir -p data/special; $PY "$HERE/mkspecial.py" data/special; }
+[ -f data/special/postfail.pack ] || { mkdir -p data/special; $PY "$HERE/mkspecial.py" data/special; }
 # --- weak scaling: the piece containing HEAD of `pack-objects --max-pack-size=206*T MB` (nested prefixes)
 mkdir -p data/weak; HEADC=$($G -C linux.git rev-parse HEAD)
 mkslice() { local t=$1 d=data/weak/tmp$1; [ -f data/weak/w$t.pack ] && return; rm -rf $d; mkdir -p $d

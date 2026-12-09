@@ -4,6 +4,12 @@
 #   stitch.pack  blob payloads containing fake pack objects, laid out so that with exactly 2 pass-1 chunks
 #                (-t 2 --cpt 1) chunk 1 syncs falsely inside one blob and its bogus walk jumps over the real
 #                start of the next blob: exercises the stitch re-walk
+#   postfail.pack     with 2 pass-1 chunks (-t 2 --cpt 1), chunk 1 accepts a false offset inside a blob (three fake
+#                objects decode), then its walk hits a fake object that does not decode: the failure after
+#                acceptance only ends that walk; the stitch discards it and the output must equal git's
+#   postfail_bad.pack 3000 small blobs; blob 2000 is corrupt (stored block with LEN != ~NLEN) behind correctly
+#                accepted chunk starts: the walk stops there, the sequential re-walk confirms the error on the
+#                verified chain, and pidx must exit 128 (corrupt pack, no output), like git
 # usage: mkspecial.py <output dir>
 import hashlib, struct, sys, zlib, os
 
@@ -114,6 +120,37 @@ def stitch_pack(path):
     finish([o1, x, y, z], path)
     assert os.path.getsize(path) - 20 == L
 
+def postfail_pack(path):
+    XN = 50000
+    O1 = b'first object\n'; o1 = objhdr(3, len(O1)) + zlib.compress(O1)
+    Z = b'tail object\n'; z = objhdr(3, len(Z)) + zlib.compress(Z)
+    xh = objhdr(3, XN); x_off = 12 + len(o1); xdata_off = x_off + len(xh) + 2 + 5
+    L = xdata_off + XN + 4 + len(z)
+    lo1 = 12 + (L - 12) // 2
+    X = bytearray(XN)
+    at = lo1 - xdata_off + 500
+    for i in range(3):   # three fake objects that decode: the probe accepts at the first
+        F = b'fake %d\n' % i; f = objhdr(3, len(F)) + stored_zlib(F)
+        X[at:at + len(f)] = f; at += len(f)
+    # fourth fake object: valid object and zlib headers, but its stored block has LEN != ~NLEN -> does not decode
+    F = b'broken fake\n'
+    bad = objhdr(3, len(F)) + b'\x78\x01' + b'\x01' + struct.pack('<HH', len(F), 0x1234) + F
+    X[at:at + len(bad)] = bad
+    finish([o1, xh + stored_zlib(bytes(X)), z], path)
+    assert os.path.getsize(path) - 20 == L
+
+def postfail_bad_pack(path):
+    objs = []
+    for i in range(3000):
+        D = b'blob number %d\n' % i
+        if i == 2000:
+            objs.append(objhdr(3, len(D)) + b'\x78\x01' + b'\x01' + struct.pack('<HH', len(D), 0x1234) + D + b'\0\0\0\0')
+        else:
+            objs.append(objhdr(3, len(D)) + stored_zlib(D))
+    finish(objs, path)
+
 out = sys.argv[1]
 dup_pack(os.path.join(out, 'dup.pack'))
 stitch_pack(os.path.join(out, 'stitch.pack'))
+postfail_pack(os.path.join(out, 'postfail.pack'))
+postfail_bad_pack(os.path.join(out, 'postfail_bad.pack'))

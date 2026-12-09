@@ -48,6 +48,8 @@ static void usage(void) {
         "  --sha1=plain       plain SHA-1 without collision detection (for comparison only)\n"
         "  --level            CPU pass 2 level by level instead of task-parallel\n"
         "  --cpt <n>          pass-1 chunks per thread (default 16)\n"
+        "  --probe-objs <n>   pass-1 probe: objects that must decode to accept an offset (default 3)\n"
+        "  --probe-accept <MB> pass-1 probe: inflated output that accepts at once (default 4, 0 = never)\n"
         "GPU builds (pidx-gpu, pidx-gpu-rs):\n"
         "  --gpu              resolve deltas on the GPU (packs smaller than --gpu-min use the CPU)\n"
         "  --gpu-min <GB>     minimum pack size for the GPU path (default 1, 0 = always)\n"
@@ -125,7 +127,9 @@ static int parse_hdr(const unsigned char *p, int *type, uint64_t *size, uint64_t
 }
 
 #define OBUF (1u << 20)
-#define PROBE_ACCEPT (4ull << 20)      // a probe that inflates this much valid output is accepted
+// pass-1 probe: a candidate offset is accepted when probe_objs consecutive objects decode, or when one of them
+// inflates probe_accept bytes of valid output (--probe-objs / --probe-accept, for the sensitivity study)
+static int probe_objs = 3; static uint64_t probe_accept = 4ull << 20;
 #define BIG (16ull << 20)              // objects above this: inflate and hash in two pipelined threads
 #define NSLOT 8
 #define SLOT (4u << 20)
@@ -154,7 +158,7 @@ static uint32_t crc_parallel(const unsigned char *p, uint64_t n) {   // for big 
     uLong c = 0; for (int k = 0; k < K; k++) { pthread_join(t[k], NULL); c = k ? crc32_combine(c, s[k].crc, (z_off_t)s[k].n) : s[k].crc; }
     return (uint32_t)c;
 }
-typedef struct { z_stream zs; unsigned char *buf; } ws_t;
+typedef struct { z_stream zs; unsigned char *buf; long infl; } ws_t;   // infl: probes whose header passed (inflate tried)
 static void ws_init(ws_t *w) { memset(w, 0, sizeof *w); if (inflateInit(&w->zs) != Z_OK) die("zlib"); w->buf = malloc(OBUF); }
 static void ws_free(ws_t *w) { inflateEnd(&w->zs); free(w->buf); }
 
@@ -169,6 +173,7 @@ static uint64_t step(ws_t *w, uint64_t p, int full, obj_t *o) {
     int type; uint64_t size, ofs = 0;
     int h = parse_hdr(pk + p, &type, &size, &ofs);
     if (!h) return 0;
+    if (!full) w->infl++;
     inflateReset(&w->zs);
     const unsigned char *in = pk + p + h;
     w->zs.next_in = (Bytef *)in; w->zs.avail_in = 0;
@@ -208,7 +213,7 @@ static uint64_t step(ws_t *w, uint64_t p, int full, obj_t *o) {
         if (r != Z_OK && r != Z_STREAM_END) goto fail;
         out += got;
         if (out > size) goto fail;
-        if (!full && out >= PROBE_ACCEPT) return UINT64_MAX;   // probe: long valid output is enough evidence
+        if (!full && out >= probe_accept) return UINT64_MAX;   // probe: long valid output is enough evidence
         if (hashing && got) h_upd(&hc, w->buf, got);
         if (full && type >= 6 && out == got && got) {   // first output block holds the delta header
             const unsigned char *d = w->buf, *e = w->buf + got; uint64_t v; int sh; unsigned c;
@@ -230,7 +235,7 @@ fail:
     return 0;
 }
 
-typedef struct { obj_t *v; size_t n, cap; uint64_t lo, hi, exit; long probes; double t; } chunk_t;
+typedef struct { obj_t *v; size_t n, cap; uint64_t lo, hi, exit; long probes, near, infl; int acc; double t, tp; } chunk_t;
 static obj_t *push(chunk_t *c) { if (c->n == c->cap) { c->cap = c->cap ? c->cap * 2 : 4096; c->v = realloc(c->v, c->cap * sizeof(obj_t)); } return &c->v[c->n++]; }
 
 // ---------------------------------------------------------------- whole-pack checksum thread
@@ -410,6 +415,8 @@ int main(int argc, char **argv) {
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "-t")) T = opt_int(argc, argv, &i, 1);
         else if (!strcmp(argv[i], "--cpt")) cpt = opt_int(argc, argv, &i, 1);
+        else if (!strcmp(argv[i], "--probe-objs")) probe_objs = opt_int(argc, argv, &i, 1);
+        else if (!strcmp(argv[i], "--probe-accept")) { double m = opt_num(argc, argv, &i); probe_accept = m > 0 ? (uint64_t)(m * 1048576) : UINT64_MAX; }
         else if (!strcmp(argv[i], "--sha1=plain")) use_dc = 0;
         else if (!strcmp(argv[i], "--sha1=dc")) use_dc = 1;
 #ifdef PIDX_RSDC
@@ -480,10 +487,11 @@ int main(int argc, char **argv) {
                 for (; p < hi; p++) {
                     W[k].probes++;
                     uint64_t q = p; int ok = 1;
-                    for (int j = 0; j < 3 && q < L; j++) { q = step(&w, q, 0, NULL); if (!q) { ok = 0; break; } if (q == UINT64_MAX) break; }
-                    if (ok) break;
+                    for (int j = 0; j < probe_objs && q < L; j++) { q = step(&w, q, 0, NULL); if (!q) { ok = 0; if (j) W[k].near++; break; } if (q == UINT64_MAX) break; }
+                    if (ok) { W[k].acc = 1; break; }
                 }
             }
+            W[k].tp = now() - ts; W[k].infl = w.infl; w.infl = 0;
             while (p < hi) { obj_t *o = push(&W[k]); uint64_t q = step(&w, p, 1, o); if (!q) { W[k].n--; break; } p = q; }
             W[k].exit = W[k].n ? W[k].v[W[k].n - 1].next : p;
             W[k].t = now() - ts;
@@ -542,6 +550,22 @@ int main(int argc, char **argv) {
         if (bad) die("stitch error");
         free(dst);
     }
+    // speculation statistics: how each chunk's guess fared, and the work spent on objects that were thrown away
+    int s_ok = 0, s_resync = 0, s_disc = 0, s_empty = 0, s_nocand = 0; long s_near = 0, s_infl = 0;
+    uint64_t s_bobj = 0, s_bbytes = 0, s_rbytes = 0; double s_tp = 0, s_waste = 0;
+    for (int k = 0; k < C; k++) {
+        chunk_t *c = &W[k]; s_near += c->near; s_infl += c->infl; s_tp += c->tp;
+        if (!c->n) { s_empty++; if (k && !c->acc) s_nocand++; continue; }
+        size_t used = to[k] - from[k];
+        if (used == c->n) { s_ok++; continue; }
+        if (used) s_resync++; else s_disc++;
+        uint64_t bb = 0, all = c->v[c->n - 1].next - c->v[0].off;
+        for (size_t i = 0; i < c->n; i++) if (i < from[k] || i >= to[k] || !used) bb += c->v[i].next - c->v[i].off;
+        s_bobj += c->n - used; s_bbytes += bb;
+        if (all) s_waste += (c->t - c->tp) * (double)bb / (double)all;
+    }
+    for (size_t i = 0; i < extra.n; i++) s_rbytes += extra.v[i].next - extra.v[i].off;
+    size_t s_robj = extra.n;
     long probes = 0; double wmax = 0, wsum = 0;
     for (int k = 0; k < C; k++) { probes += W[k].probes; free(W[k].v); if (W[k].t > wmax) wmax = W[k].t; wsum += W[k].t; }
     free(W); free(extra.v);
@@ -693,5 +717,9 @@ int main(int argc, char **argv) {
            T, use_dc ? (dc_rs ? "dc-rs" : "dc") : "plain", gpu ? "gpu" : level ? "level" : "tree", (unsigned long long)N, (unsigned long long)nd, C, probes, fixups);
     printf("  map %.3f | pass1 walk %.3f (chunk max %.3f, sum %.3f) stitch %.3f | tree %.3f resolve %.3f | packsum %.3f (wait %.3f) | sort %.3f write %.3f | total %.3f s\n",
            t_map, t_walk, wmax, wsum, t_stitch, t_tree, t_resolve, t_packsum, t_sumwait, t_sort, t_write, tot);
+    printf("  spec probe_objs=%d accept_mb=%.2f | chunks ok %d resync %d discarded %d empty %d (no candidate %d) | probes %ld inflated %ld near %ld probe_t %.3f "
+           "| bogus objs %llu MB %.2f waste_t %.3f | rewalk objs %zu MB %.2f\n",
+           probe_objs, probe_accept == UINT64_MAX ? -1.0 : probe_accept / 1048576.0, s_ok, s_resync, s_disc, s_empty, s_nocand, probes, s_infl, s_near, s_tp,
+           (unsigned long long)s_bobj, s_bbytes / 1048576.0, s_waste, s_robj, s_rbytes / 1048576.0);
     return 0;
 }
