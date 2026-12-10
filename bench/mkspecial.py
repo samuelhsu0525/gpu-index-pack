@@ -7,6 +7,8 @@
 #   postfail.pack     with 2 pass-1 chunks (-t 2 --cpt 1), chunk 1 accepts a false offset inside a blob (three fake
 #                objects decode), then its walk hits a fake object that does not decode: the failure after
 #                acceptance only ends that walk; the stitch discards it and the output must equal git's
+#   postfail4m.pack   like postfail.pack, but the false offset is accepted through the 4 MiB early accept: a fake
+#                blob inflates > 4 MiB of valid output, then hits a broken stored block
 #   postfail_bad.pack 3000 small blobs; blob 2000 is corrupt (stored block with LEN != ~NLEN) behind correctly
 #                accepted chunk starts: the walk stops there, the sequential re-walk confirms the error on the
 #                verified chain, and pidx must exit 128 (corrupt pack, no output), like git
@@ -139,6 +141,45 @@ def postfail_pack(path):
     finish([o1, xh + stored_zlib(bytes(X)), z], path)
     assert os.path.getsize(path) - 20 == L
 
+def postfail4m_pack(path, XN=10 << 20, FAKE_OK=(4 << 20) + 300000):
+    # One 10 MiB stored blob X; with 2 pass-1 chunks (-t 2 --cpt 1) chunk 1 starts inside X. 500 bytes later X's data
+    # holds a fake blob whose zlib stream is a run of stored blocks: it inflates FAKE_OK (> 4 MiB) bytes of valid output,
+    # then hits a stored block with LEN != ~NLEN. The probe accepts the offset through the 4 MiB early accept (it never
+    # reaches the broken block); the full walk then fails on its first object. Works in pack-offset space: X's own
+    # stored-block headers (every 65535 data bytes) simply become payload bytes of the fake blocks; only the fake's
+    # headers must sit on X's data bytes.
+    O1 = b'first object\n'; o1 = objhdr(3, len(O1)) + zlib.compress(O1)
+    Z = b'tail object\n'; z = objhdr(3, len(Z)) + zlib.compress(Z)
+    xh = objhdr(3, XN); BS = 65535; nb = -(-XN // BS)
+    B = 12 + len(o1) + len(xh) + 2                     # pack offset of X's first stored-block header
+    L = B + XN + 5 * nb + 4 + len(z)
+    lo1 = 12 + (L - 12) // 2
+    def data_idx(q):   # pack offset -> index into X's data, or None if q is inside one of X's block headers
+        r = q - B; j, k = divmod(r, BS + 5)
+        return None if k < 5 or j >= nb else j * BS + (k - 5)
+    X = bytearray(XN)
+    def put(q, bs):
+        for i, b in enumerate(bs):
+            d = data_idx(q + i); assert d is not None, q + i; X[d] = b
+    def fits(q, n): return all(data_idx(q + i) is not None for i in range(n))
+    q = lo1 + 500
+    head = objhdr(3, FAKE_OK + 100000) + b'\x78\x01'   # claims more than it delivers, so 'out > size' never triggers
+    while not fits(q, len(head)): q += 1
+    put(q, head); q += len(head); got = 0
+    while got < FAKE_OK:
+        while not fits(q, 5): q += 1                   # never happens after the first block, but keep it general
+        n = min(60000, FAKE_OK - got)
+        while not fits(q, 5) or not fits(q + 5 + n, 5) and got + n < FAKE_OK: n -= 1   # next header must land on data too
+        put(q, b'\x00' + struct.pack('<HH', n, n ^ 0xffff)); q += 5 + n; got += n
+    while not fits(q, 5): q += 1
+    put(q, b'\x00' + struct.pack('<HH', 100, 0x1234))   # broken block: LEN != ~NLEN
+    assert q + 5 < B + XN + 5 * nb
+    blocks = b''.join((b'\x01' if j == nb - 1 else b'\x00') + struct.pack('<HH', len(c), len(c) ^ 0xffff) + c
+                      for j, c in enumerate(bytes(X[i:i + BS]) for i in range(0, XN, BS)))
+    x = xh + b'\x78\x01' + blocks + struct.pack('>I', zlib.adler32(bytes(X)))
+    finish([o1, x, z], path)
+    assert os.path.getsize(path) - 20 == L
+
 def postfail_bad_pack(path):
     objs = []
     for i in range(3000):
@@ -153,4 +194,5 @@ out = sys.argv[1]
 dup_pack(os.path.join(out, 'dup.pack'))
 stitch_pack(os.path.join(out, 'stitch.pack'))
 postfail_pack(os.path.join(out, 'postfail.pack'))
+postfail4m_pack(os.path.join(out, 'postfail4m.pack'))
 postfail_bad_pack(os.path.join(out, 'postfail_bad.pack'))
