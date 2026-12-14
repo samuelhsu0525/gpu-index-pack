@@ -70,9 +70,14 @@ if path('network.log'):
 if path('ablation_reps.log'):
     print('\n=== E7: ablation, mean ± sd over repetitions')
     rows = pb.parse(path('ablation_reps.log')); g = defaultdict(list)
+    seen = defaultdict(int)
     for r in rows:
-        if 'total' in r: g[(r['repo'], r['tool'], r['extra'])].append(r['total'])
-    for k, v in g.items(): print('%-12s %-12s %-40s n=%d %s' % (k + (len(v), ms(v))))
+        if 'total' not in r: continue
+        tag = r['repo']
+        if re.match(r'(blk|bigh)\d', tag):   # ablation.sh runs these on the Linux pack, then the llvm pack, under one tag
+            k0 = (tag, r['tool'], r['extra']); tag += '/' + ('linux', 'llvm')[seen[k0] % 2]; seen[k0] += 1
+        g[(tag, r['tool'], r['extra'])].append(r['total'])
+    for k, v in g.items(): print('%-18s %-12s %-40s n=%d %s' % (k + (len(v), ms(v))))
 
 if path('scaling_all.log'):
     print('\n=== E5: strong scaling, every configuration on every repo (median of reps; speedup vs own T=1)')
