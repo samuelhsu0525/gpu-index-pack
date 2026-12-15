@@ -1,0 +1,60 @@
+git: 'remote-https' is not a git command. See 'git --help'.
+fatal: remote helper 'https' aborted session
+ls: cannot access '$WORK/data/extra/awesome.git/objects/pack/*.pack': No such file or directory
+ln: failed to create symbolic link 'data/extra/awesome.pack' -> '': No such file or directory
+fatal: cannot change to 'data/extra/awesome.git': No such file or directory
+stat: cannot statx 'data/extra/awesome.pack': No such file or directory
+awesome  
+git: 'remote-https' is not a git command. See 'git --help'.
+fatal: remote helper 'https' aborted session
+ls: cannot access '$WORK/data/extra/zlib.git/objects/pack/*.pack': No such file or directory
+ln: failed to create symbolic link 'data/extra/zlib.pack' -> '': No such file or directory
+fatal: cannot change to 'data/extra/zlib.git': No such file or directory
+stat: cannot statx 'data/extra/zlib.pack': No such file or directory
+zlib  
+git: 'remote-https' is not a git command. See 'git --help'.
+fatal: remote helper 'https' aborted session
+ls: cannot access '$WORK/data/extra/jq.git/objects/pack/*.pack': No such file or directory
+ln: failed to create symbolic link 'data/extra/jq.pack' -> '': No such file or directory
+fatal: cannot change to 'data/extra/jq.git': No such file or directory
+stat: cannot statx 'data/extra/jq.pack': No such file or directory
+jq  
+git: 'remote-https' is not a git command. See 'git --help'.
+fatal: remote helper 'https' aborted session
+ls: cannot access '$WORK/data/extra/libgit2.git/objects/pack/*.pack': No such file or directory
+ln: failed to create symbolic link 'data/extra/libgit2.pack' -> '': No such file or directory
+fatal: cannot change to 'data/extra/libgit2.git': No such file or directory
+stat: cannot statx 'data/extra/libgit2.pack': No such file or directory
+libgit2  
+git: 'remote-https' is not a git command. See 'git --help'.
+fatal: remote helper 'https' aborted session
+ls: cannot access '$WORK/data/extra/curl.git/objects/pack/*.pack': No such file or directory
+ln: failed to create symbolic link 'data/extra/curl.pack' -> '': No such file or directory
+fatal: cannot change to 'data/extra/curl.git': No such file or directory
+stat: cannot statx 'data/extra/curl.pack': No such file or directory
+curl  
+git: 'remote-https' is not a git command. See 'git --help'.
+fatal: remote helper 'https' aborted session
+ls: cannot access '$WORK/data/extra/redis.git/objects/pack/*.pack': No such file or directory
+ln: failed to create symbolic link 'data/extra/redis.pack' -> '': No such file or directory
+fatal: cannot change to 'data/extra/redis.git': No such file or directory
+stat: cannot statx 'data/extra/redis.pack': No such file or directory
+redis  
+git: 'remote-https' is not a git command. See 'git --help'.
+fatal: remote helper 'https' aborted session
+ls: cannot access '$WORK/data/extra/godot-demo-projects.git/objects/pack/*.pack': No such file or directory
+ln: failed to create symbolic link 'data/extra/godot-demo-projects.pack' -> '': No such file or directory
+fatal: cannot change to 'data/extra/godot-demo-projects.git': No such file or directory
+stat: cannot statx 'data/extra/godot-demo-projects.pack': No such file or directory
+godot-demo-projects  
+git: 'remote-https' is not a git command. See 'git --help'.
+fatal: remote helper 'https' aborted session
+ls: cannot access '$WORK/data/extra/twemoji.git/objects/pack/*.pack': No such file or directory
+ln: failed to create symbolic link 'data/extra/twemoji.pack' -> '': No such file or directory
+fatal: cannot change to 'data/extra/twemoji.git': No such file or directory
+stat: cannot statx 'data/extra/twemoji.pack': No such file or directory
+twemoji  
+-rw-r--r-- 1 user group  491527802 Dec  8 23:22 data/extra/inc_v7.0_v7.4-rc4.pack
+-rw-r--r-- 1 user group  163509385 Dec  8 23:22 data/extra/inc_v7.3_v7.4-rc4.pack
+-rw-r--r-- 1 user group   13001379 Dec  8 23:21 data/extra/inc_v7.4-rc3_v7.4-rc4.pack
+-rw-r--r-- 1 user group 4159985343 Dec  8 23:18 data/extra/llvm_ref.pack

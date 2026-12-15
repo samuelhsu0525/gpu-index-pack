@@ -1,0 +1,102 @@
+## net git git bw=100 load=9.58
+TOTAL 30.27 s
+## net pidx git bw=100 load=9.21
+DOWNLOAD 26.18 s
+pidx: pack is 0.33 GB < 1.00 GB, using the CPU resolver (--gpu-min 0 to force the GPU)
+GPU total 1.132 s
+RS total 1.121 s
+## net git git bw=400 load=6.25
+TOTAL 12.37 s
+## net pidx git bw=400 load=8.15
+DOWNLOAD 6.57 s
+pidx: pack is 0.33 GB < 1.00 GB, using the CPU resolver (--gpu-min 0 to force the GPU)
+GPU total 1.078 s
+RS total 1.037 s
+## net git git bw=1000 load=7.20
+TOTAL 13.45 s
+## net pidx git bw=1000 load=8.47
+DOWNLOAD 2.65 s
+pidx: pack is 0.33 GB < 1.00 GB, using the CPU resolver (--gpu-min 0 to force the GPU)
+GPU total 1.103 s
+RS total 1.115 s
+## net git git bw=0 load=10.51
+TOTAL 12.11 s
+## net pidx git bw=0 load=9.28
+DOWNLOAD 0.25 s
+pidx: pack is 0.33 GB < 1.00 GB, using the CPU resolver (--gpu-min 0 to force the GPU)
+GPU total 1.100 s
+RS total 1.036 s
+## net git linux bw=100 load=11.26
+TOTAL 585.31 s
+## net pidx linux bw=100 load=12.30
+DOWNLOAD 527.40 s
+GPU total 25.679 s
+RS total 35.968 s
+## net git linux bw=400 load=11.49
+TOTAL 200.44 s
+## net pidx linux bw=400 load=13.64
+DOWNLOAD 131.88 s
+GPU total 27.236 s
+RS total 34.365 s
+## net git linux bw=1000 load=11.24
+TOTAL 195.01 s
+## net pidx linux bw=1000 load=13.61
+DOWNLOAD 52.77 s
+GPU total 29.998 s
+RS total 36.843 s
+## net git linux bw=0 load=11.92
+TOTAL 200.92 s
+## net pidx linux bw=0 load=14.05
+DOWNLOAD 4.95 s
+GPU total 27.173 s
+RS total 33.904 s
+## net git llvm bw=100 load=9.97
+TOTAL 367.85 s
+## net pidx llvm bw=100 load=9.73
+DOWNLOAD 324.26 s
+GPU total 21.269 s
+RS total 23.801 s
+## net git llvm bw=400 load=12.48
+TOTAL 124.95 s
+## net pidx llvm bw=400 load=13.49
+DOWNLOAD 81.09 s
+GPU total 20.255 s
+RS total 24.470 s
+## net git llvm bw=1000 load=10.55
+TOTAL 125.12 s
+## net pidx llvm bw=1000 load=12.32
+DOWNLOAD 32.46 s
+GPU total 26.272 s
+RS total 23.574 s
+## net git llvm bw=0 load=13.33
+TOTAL 124.31 s
+## net pidx llvm bw=0 load=12.34
+DOWNLOAD 2.80 s
+GPU total 20.848 s
+RS total 25.063 s
+## clone git/git load=16.14
+   0.00 start Cloning into bare repository '$WORK/out/clone.git'...
+   2.18 start remote
+   2.18 remote: Enumerating objects: 425838, done.
+   2.32 remote: Counting objects: 100% (670/670), done.
+   2.43 remote: Compressing objects: 100% (167/167), done.
+   2.44 start Receiving objects
+  14.61 Receiving objects: 100% (425838/425838), 315.22 MiB | 25.90 MiB/s, done.
+  14.64 start Resolving deltas
+  26.92 Resolving deltas: 100% (322612/322612), done.
+  30.80 start TOTAL 30.82 s
+  30.80 end
+330535603	$WORK/out/clone.git/objects/pack/pack-049d94809e44d11f1da80cffa62944f97a38582c.pack
+## clone torvalds/linux load=11.28
+   0.00 start Cloning into bare repository '$WORK/out/clone.git'...
+  36.49 start remote
+  38.41 remote: Enumerating objects: 12048574, done.
+  39.27 remote: Counting objects: 100% (552055/552055), done.
+  50.90 remote: Compressing objects: 100% (29901/29901), done.
+  50.90 start Receiving objects
+ 342.76 Receiving objects: 100% (12048574/12048574), 5.74 GiB | 20.17 MiB/s, done.
+ 343.89 start Resolving deltas
+ 529.03 Resolving deltas: 100% (9830680/9830680), done.
+ 545.86 start TOTAL 545.88 s
+ 545.86 end
+6173360014	$WORK/out/clone.git/objects/pack/pack-bd11763a3e085df4f37eb60ba9eb78b765f488cf.pack

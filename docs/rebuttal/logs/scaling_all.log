@@ -1,0 +1,1326 @@
+#### rep 1
+## pidx T=1 git --sha1=dc load=13.04
+  pidx T=1 sha1=dc mode=tree objects=425012 deltas=322054 chunks=1 probes=0 fixups=0
+    map 0.029 | pass1 walk 4.196 (chunk max 4.196, sum 4.196) stitch 0.024 | tree 0.046 resolve 24.800 | packsum 0.904 (wait 0.000) | sort 0.076 write 0.051 | total 29.223 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=1 git --sha1=dc-rs load=9.70
+  pidx T=1 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=1 probes=0 fixups=0
+    map 0.032 | pass1 walk 4.012 (chunk max 4.011, sum 4.011) stitch 0.041 | tree 0.046 resolve 16.208 | packsum 0.527 (wait 0.000) | sort 0.068 write 0.049 | total 20.455 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=1 git --gpu --gpu-min 0 --sha1=dc-rs load=7.95
+    gpu-plan: foot 0.158 batch 0.070 bucket 0.008 sort 0.028 ringwait 0.189
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.185 plan 0.265 alloc 0.007 prep 0.062 h2d 0.100 (0.3 GB) [inflate 0.067 apply 0.170 sha 0.246 GPU-s] fin 0.270 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=1 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=1 probes=0 fixups=0
+    map 0.033 | pass1 walk 4.069 (chunk max 4.069, sum 4.069) stitch 0.026 | tree 0.049 resolve 1.134 | packsum 0.527 (wait 0.000) | sort 0.071 write 0.052 | total 5.433 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=1 git load=7.71
+   0.00 start Indexing objects
+   5.40 Indexing objects: 100% (425012/425012), done.
+   5.43 start Resolving deltas
+  31.78 Resolving deltas: 100% (322054/322054), done.
+  32.44 start TOTAL 32.46 s RSS 48816 KB
+  32.44 end
+## pidx T=2 git --sha1=dc load=5.85
+  pidx T=2 sha1=dc mode=tree objects=425012 deltas=322054 chunks=32 probes=348004 fixups=0
+    map 0.029 | pass1 walk 2.178 (chunk max 0.221, sum 4.232) stitch 0.019 | tree 0.035 resolve 12.696 | packsum 0.904 (wait 0.000) | sort 0.045 write 0.040 | total 15.041 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 348004 inflated 223 near 0 probe_t 0.017 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=2 git --sha1=dc-rs load=5.75
+  pidx T=2 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=32 probes=348004 fixups=0
+    map 0.027 | pass1 walk 2.105 (chunk max 0.205, sum 4.111) stitch 0.020 | tree 0.033 resolve 8.463 | packsum 0.525 (wait 0.000) | sort 0.047 write 0.039 | total 10.734 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 348004 inflated 223 near 0 probe_t 0.017 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=2 git --gpu --gpu-min 0 --sha1=dc-rs load=6.07
+    gpu-plan: foot 0.141 batch 0.088 bucket 0.107 sort 0.025 ringwait 0.088
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.146 plan 0.361 alloc 0.008 prep 0.063 h2d 0.075 (0.3 GB) [inflate 0.067 apply 0.167 sha 0.244 GPU-s] fin 0.266 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=2 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=32 probes=348004 fixups=0
+    map 0.017 | pass1 walk 2.114 (chunk max 0.212, sum 4.124) stitch 0.022 | tree 0.046 resolve 1.097 | packsum 0.527 (wait 0.000) | sort 0.049 write 0.069 | total 3.415 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 348004 inflated 223 near 0 probe_t 0.017 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=2 git load=5.99
+   0.00 start Indexing objects
+   5.41 Indexing objects: 100% (425012/425012), done.
+   5.46 start Resolving deltas
+  18.75 Resolving deltas: 100% (322054/322054), done.
+  19.29 start TOTAL 19.31 s RSS 57024 KB
+  19.29 end
+## pidx T=4 git --sha1=dc load=6.08
+  pidx T=4 sha1=dc mode=tree objects=425012 deltas=322054 chunks=64 probes=870230 fixups=0
+    map 0.029 | pass1 walk 1.101 (chunk max 0.119, sum 4.258) stitch 0.025 | tree 0.025 resolve 6.415 | packsum 0.903 (wait 0.000) | sort 0.038 write 0.039 | total 7.671 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 870230 inflated 515 near 0 probe_t 0.043 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=4 git --sha1=dc-rs load=6.15
+  pidx T=4 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=64 probes=870230 fixups=0
+    map 0.029 | pass1 walk 1.088 (chunk max 0.114, sum 4.185) stitch 0.020 | tree 0.023 resolve 4.282 | packsum 0.528 (wait 0.000) | sort 0.038 write 0.037 | total 5.518 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 870230 inflated 515 near 0 probe_t 0.043 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=4 git --gpu --gpu-min 0 --sha1=dc-rs load=6.20
+    gpu-plan: foot 0.129 batch 0.100 bucket 0.004 sort 0.014 ringwait 0.205
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.136 plan 0.247 alloc 0.007 prep 0.057 h2d 0.047 (0.3 GB) [inflate 0.067 apply 0.176 sha 0.243 GPU-s] fin 0.261 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=4 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=64 probes=870230 fixups=0
+    map 0.032 | pass1 walk 1.094 (chunk max 0.117, sum 4.232) stitch 0.014 | tree 0.024 resolve 1.071 | packsum 0.542 (wait 0.000) | sort 0.037 write 0.033 | total 2.305 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 870230 inflated 515 near 0 probe_t 0.044 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=4 git load=6.20
+   0.00 start Indexing objects
+   5.52 Indexing objects: 100% (425012/425012), done.
+   5.55 start Resolving deltas
+  12.54 Resolving deltas: 100% (322054/322054), done.
+  13.11 start TOTAL 13.13 s RSS 67360 KB
+  13.11 end
+## pidx T=8 git --sha1=dc load=6.68
+  pidx T=8 sha1=dc mode=tree objects=425012 deltas=322054 chunks=128 probes=1390960 fixups=0
+    map 0.028 | pass1 walk 0.578 (chunk max 0.070, sum 4.394) stitch 0.009 | tree 0.017 resolve 3.262 | packsum 0.905 (wait 0.000) | sort 0.029 write 0.032 | total 3.956 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1390960 inflated 903 near 0 probe_t 0.075 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=8 git --sha1=dc-rs load=6.94
+  pidx T=8 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=128 probes=1390960 fixups=0
+    map 0.033 | pass1 walk 0.577 (chunk max 0.066, sum 4.404) stitch 0.011 | tree 0.021 resolve 2.168 | packsum 0.527 (wait 0.000) | sort 0.035 write 0.034 | total 2.879 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1390960 inflated 903 near 0 probe_t 0.076 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=8 git --gpu --gpu-min 0 --sha1=dc-rs load=6.94
+    gpu-plan: foot 0.123 batch 0.106 bucket 0.003 sort 0.015 ringwait 0.202
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.144 plan 0.247 alloc 0.008 prep 0.044 h2d 0.045 (0.3 GB) [inflate 0.067 apply 0.171 sha 0.243 GPU-s] fin 0.282 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=8 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=128 probes=1390960 fixups=0
+    map 0.027 | pass1 walk 0.567 (chunk max 0.065, sum 4.309) stitch 0.009 | tree 0.025 resolve 1.072 | packsum 0.530 (wait 0.000) | sort 0.030 write 0.034 | total 1.764 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1390960 inflated 903 near 0 probe_t 0.076 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=8 git load=6.63
+   0.00 start Indexing objects
+   5.26 Indexing objects: 100% (425012/425012), done.
+   5.29 start Resolving deltas
+   8.81 Resolving deltas: 100% (322054/322054), done.
+   9.36 start TOTAL 9.38 s RSS 94264 KB
+   9.36 end
+## pidx T=16 git --sha1=dc load=6.34
+  pidx T=16 sha1=dc mode=tree objects=425012 deltas=322054 chunks=256 probes=3138714 fixups=0
+    map 0.029 | pass1 walk 0.315 (chunk max 0.043, sum 4.760) stitch 0.010 | tree 0.016 resolve 1.732 | packsum 0.913 (wait 0.000) | sort 0.028 write 0.031 | total 2.161 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 256 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3138714 inflated 1947 near 0 probe_t 0.170 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=16 git --sha1=dc-rs load=7.35
+  pidx T=16 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=256 probes=3138714 fixups=0
+    map 0.018 | pass1 walk 0.308 (chunk max 0.040, sum 4.666) stitch 0.009 | tree 0.012 resolve 1.172 | packsum 0.527 (wait 0.000) | sort 0.028 write 0.032 | total 1.578 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 256 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3138714 inflated 1947 near 0 probe_t 0.166 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=16 git --gpu --gpu-min 0 --sha1=dc-rs load=7.35
+    gpu-plan: foot 0.347 batch 0.110 bucket 0.002 sort 0.016 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.134 plan 0.476 alloc 0.006 prep 0.029 h2d 0.044 (0.3 GB) [inflate 0.067 apply 0.168 sha 0.243 GPU-s] fin 0.267 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=16 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=256 probes=3138714 fixups=0
+    map 0.026 | pass1 walk 0.311 (chunk max 0.043, sum 4.700) stitch 0.006 | tree 0.017 resolve 1.061 | packsum 0.530 (wait 0.000) | sort 0.023 write 0.038 | total 1.483 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 256 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3138714 inflated 1947 near 0 probe_t 0.166 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=16 git load=7.16
+   0.00 start Indexing objects
+   5.44 Indexing objects: 100% (425012/425012), done.
+   5.48 start Resolving deltas
+   7.41 Resolving deltas: 100% (322054/322054), done.
+   7.96 start TOTAL 7.98 s RSS 126404 KB
+   7.96 end
+## pidx T=32 git --sha1=dc load=7.39
+  pidx T=32 sha1=dc mode=tree objects=425012 deltas=322054 chunks=512 probes=5731357 fixups=0
+    map 0.029 | pass1 walk 0.179 (chunk max 0.038, sum 5.296) stitch 0.011 | tree 0.011 resolve 1.002 | packsum 0.931 (wait 0.000) | sort 0.040 write 0.031 | total 1.303 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 512 resync 0 discarded 0 empty 0 (no candidate 0) | probes 5731357 inflated 3750 near 0 probe_t 0.311 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=32 git --sha1=dc-rs load=7.39
+  pidx T=32 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=512 probes=5731357 fixups=0
+    map 0.027 | pass1 walk 0.179 (chunk max 0.033, sum 5.338) stitch 0.010 | tree 0.012 resolve 0.767 | packsum 0.694 (wait 0.000) | sort 0.019 write 0.039 | total 1.053 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 512 resync 0 discarded 0 empty 0 (no candidate 0) | probes 5731357 inflated 3750 near 0 probe_t 0.326 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=32 git --gpu --gpu-min 0 --sha1=dc-rs load=9.60
+    gpu-plan: foot 0.109 batch 0.110 bucket 0.002 sort 0.015 ringwait 0.223
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.160 plan 0.236 alloc 0.008 prep 0.032 h2d 0.046 (0.3 GB) [inflate 0.067 apply 0.175 sha 0.243 GPU-s] fin 0.267 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=32 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=512 probes=5731357 fixups=0
+    map 0.018 | pass1 walk 0.189 (chunk max 0.032, sum 5.586) stitch 0.009 | tree 0.016 resolve 1.060 | packsum 0.614 (wait 0.000) | sort 0.020 write 0.032 | total 1.343 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 512 resync 0 discarded 0 empty 0 (no candidate 0) | probes 5731357 inflated 3750 near 0 probe_t 0.324 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=32 git load=9.60
+   0.00 start Indexing objects
+   5.30 Indexing objects: 100% (425012/425012), done.
+   5.33 start Resolving deltas
+   6.76 Resolving deltas: 100% (322054/322054), done.
+   7.30 start TOTAL 7.32 s RSS 187224 KB
+   7.30 end
+## pidx T=64 git --sha1=dc load=9.15
+  pidx T=64 sha1=dc mode=tree objects=425012 deltas=322054 chunks=1024 probes=12006145 fixups=1
+    map 0.028 | pass1 walk 0.190 (chunk max 0.033, sum 10.583) stitch 0.030 | tree 0.028 resolve 0.989 | packsum 1.393 (wait 0.156) | sort 0.036 write 0.073 | total 1.529 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 1 discarded 0 empty 0 (no candidate 0) | probes 12006145 inflated 7610 near 0 probe_t 1.140 | bogus objs 1 MB 0.00 waste_t 0.000 | rewalk objs 1 MB 0.00
+## pidx-rs T=64 git --sha1=dc-rs load=13.62
+  pidx T=64 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=1024 probes=12006145 fixups=1
+    map 0.028 | pass1 walk 0.199 (chunk max 0.045, sum 10.672) stitch 0.031 | tree 0.027 resolve 0.759 | packsum 0.821 (wait 0.000) | sort 0.027 write 0.068 | total 1.138 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 1 discarded 0 empty 0 (no candidate 0) | probes 12006145 inflated 7610 near 0 probe_t 1.231 | bogus objs 1 MB 0.00 waste_t 0.000 | rewalk objs 1 MB 0.00
+## pidx-gpu-rs T=64 git --gpu --gpu-min 0 --sha1=dc-rs load=13.62
+    gpu-plan: foot 1.205 batch 0.012 bucket 0.014 sort 0.012 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.268 plan 1.242 alloc 0.006 prep 0.073 h2d 0.039 (0.3 GB) [inflate 0.068 apply 0.174 sha 0.242 GPU-s] fin 0.266 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=64 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=1024 probes=12006145 fixups=1
+    map 0.025 | pass1 walk 0.218 (chunk max 0.062, sum 12.227) stitch 0.032 | tree 0.035 resolve 1.872 | packsum 0.598 (wait 0.000) | sort 0.034 write 0.055 | total 2.271 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 1 discarded 0 empty 0 (no candidate 0) | probes 12006145 inflated 7610 near 0 probe_t 1.527 | bogus objs 1 MB 0.00 waste_t 0.000 | rewalk objs 1 MB 0.00
+## git dc T=64 git load=13.62
+   0.00 start Indexing objects
+   5.45 Indexing objects: 100% (425012/425012), done.
+   5.49 start Resolving deltas
+   6.71 Resolving deltas: 100% (322054/322054), done.
+   7.41 start TOTAL 7.43 s RSS 226508 KB
+   7.41 end
+## pidx T=1 llvm --sha1=dc load=12.76
+  pidx T=1 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=1 probes=0 fixups=0
+    map 0.325 | pass1 walk 65.074 (chunk max 65.074, sum 65.074) stitch 0.452 | tree 1.940 resolve 498.145 | packsum 11.040 (wait 0.000) | sort 1.665 write 1.265 | total 568.867 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=1 llvm --sha1=dc-rs load=3.87
+  pidx T=1 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=1 probes=0 fixups=0
+    map 0.292 | pass1 walk 57.960 (chunk max 57.960, sum 57.960) stitch 0.446 | tree 1.912 resolve 323.574 | packsum 6.246 (wait 0.000) | sort 1.694 write 1.247 | total 387.126 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=1 llvm --gpu --sha1=dc-rs load=6.13
+    gpu-plan: foot 1.230 batch 0.117 bucket 0.178 sort 0.660 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.155 plan 2.185 alloc 0.101 prep 2.063 h2d 1.613 (3.3 GB) [inflate 1.841 apply 3.760 sha 3.265 GPU-s] fin 7.068 out 16.780 (d2h 10.3 GB, cpu sha1dc 15.987, wait 0.785) | 171.0 GB reconstructed
+  pidx T=1 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=1 probes=0 fixups=0
+    map 0.288 | pass1 walk 58.667 (chunk max 58.667, sum 58.667) stitch 0.496 | tree 2.033 resolve 32.086 | packsum 6.360 (wait 0.000) | sort 1.766 write 1.245 | total 96.581 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=1 llvm load=5.68
+   0.00 start Indexing objects
+  80.73 Indexing objects: 100% (7672362/7672362), done.
+  81.50 start Resolving deltas
+ 621.11 Resolving deltas: 100% (6234208/6234208), done.
+ 636.31 start TOTAL 636.33 s RSS 713060 KB
+ 636.31 end
+## pidx T=2 llvm --sha1=dc load=9.34
+  pidx T=2 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=32 probes=11222952 fixups=0
+    map 0.292 | pass1 walk 33.273 (chunk max 3.776, sum 65.546) stitch 0.305 | tree 1.118 resolve 263.326 | packsum 11.053 (wait 0.000) | sort 1.053 write 0.918 | total 300.285 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 11222952 inflated 4251 near 0 probe_t 0.196 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=2 llvm --sha1=dc-rs load=9.29
+  pidx T=2 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=32 probes=11222952 fixups=0
+    map 0.294 | pass1 walk 30.432 (chunk max 3.160, sum 60.114) stitch 0.303 | tree 1.138 resolve 171.546 | packsum 6.402 (wait 0.000) | sort 1.059 write 0.918 | total 205.690 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 11222952 inflated 4251 near 0 probe_t 0.199 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=2 llvm --gpu --sha1=dc-rs load=14.04
+    gpu-plan: foot 0.897 batch 0.124 bucket 0.125 sort 0.343 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.159 plan 1.490 alloc 0.060 prep 1.811 h2d 0.762 (3.3 GB) [inflate 1.856 apply 3.792 sha 3.252 GPU-s] fin 7.065 out 9.285 (d2h 10.3 GB, cpu sha1dc 8.492, wait 0.784) | 171.0 GB reconstructed
+  pidx T=2 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=32 probes=11222952 fixups=0
+    map 0.293 | pass1 walk 31.587 (chunk max 3.276, sum 62.409) stitch 0.317 | tree 1.230 resolve 22.759 | packsum 6.376 (wait 0.000) | sort 1.005 write 0.944 | total 58.135 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 11222952 inflated 4251 near 0 probe_t 0.196 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=2 llvm load=11.28
+   0.00 start Indexing objects
+  81.91 Indexing objects: 100% (7672362/7672362), done.
+  82.68 start Resolving deltas
+ 357.53 Resolving deltas: 100% (6234208/6234208), done.
+ 372.89 start TOTAL 372.92 s RSS 834680 KB
+ 372.89 end
+## pidx T=4 llvm --sha1=dc load=7.77
+  pidx T=4 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=64 probes=17141102 fixups=0
+    map 0.292 | pass1 walk 17.068 (chunk max 2.019, sum 65.591) stitch 0.193 | tree 1.028 resolve 138.606 | packsum 11.023 (wait 0.000) | sort 0.703 write 0.770 | total 158.661 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 17141102 inflated 6420 near 0 probe_t 0.313 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=4 llvm --sha1=dc-rs load=8.90
+  pidx T=4 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=64 probes=17141102 fixups=0
+    map 0.291 | pass1 walk 15.648 (chunk max 1.667, sum 60.266) stitch 0.215 | tree 1.046 resolve 90.638 | packsum 6.329 (wait 0.000) | sort 0.710 write 0.741 | total 109.288 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 17141102 inflated 6420 near 0 probe_t 0.317 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=4 llvm --gpu --sha1=dc-rs load=9.02
+    gpu-plan: foot 0.689 batch 0.160 bucket 0.080 sort 0.180 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.155 plan 1.110 alloc 0.071 prep 1.590 h2d 0.593 (3.3 GB) [inflate 1.830 apply 3.787 sha 3.272 GPU-s] fin 7.332 out 5.200 (d2h 10.3 GB, cpu sha1dc 4.407, wait 0.784) | 171.0 GB reconstructed
+  pidx T=4 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=64 probes=17141102 fixups=0
+    map 0.306 | pass1 walk 15.803 (chunk max 1.651, sum 60.800) stitch 0.226 | tree 1.175 resolve 18.178 | packsum 6.370 (wait 0.000) | sort 0.679 write 0.850 | total 37.218 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 17141102 inflated 6420 near 0 probe_t 0.315 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=4 llvm load=8.41
+   0.00 start Indexing objects
+  84.46 Indexing objects: 100% (7672362/7672362), done.
+  85.23 start Resolving deltas
+ 227.05 Resolving deltas: 100% (6234208/6234208), done.
+ 241.31 start TOTAL 241.33 s RSS 909208 KB
+ 241.31 end
+## pidx T=8 llvm --sha1=dc load=8.75
+  pidx T=8 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=128 probes=19373166 fixups=0
+    map 0.295 | pass1 walk 8.792 (chunk max 1.045, sum 66.218) stitch 0.152 | tree 0.634 resolve 74.158 | packsum 11.048 (wait 0.000) | sort 0.557 write 0.807 | total 85.395 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 19373166 inflated 7400 near 0 probe_t 0.373 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=8 llvm --sha1=dc-rs load=11.51
+  pidx T=8 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=128 probes=19373166 fixups=0
+    map 0.291 | pass1 walk 8.109 (chunk max 0.866, sum 61.250) stitch 0.151 | tree 0.670 resolve 47.024 | packsum 6.347 (wait 0.000) | sort 0.489 write 0.676 | total 57.409 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 19373166 inflated 7400 near 0 probe_t 0.379 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=8 llvm --gpu --sha1=dc-rs load=11.71
+    gpu-plan: foot 0.503 batch 0.158 bucket 0.057 sort 0.095 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.161 plan 0.813 alloc 0.081 prep 1.111 h2d 0.439 (3.3 GB) [inflate 1.819 apply 3.780 sha 3.264 GPU-s] fin 7.233 out 3.240 (d2h 10.3 GB, cpu sha1dc 2.446, wait 0.784) | 171.0 GB reconstructed
+  pidx T=8 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=128 probes=19373166 fixups=0
+    map 0.293 | pass1 walk 8.137 (chunk max 0.882, sum 61.578) stitch 0.145 | tree 0.805 resolve 15.198 | packsum 6.381 (wait 0.000) | sort 0.470 write 0.667 | total 25.715 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 19373166 inflated 7400 near 0 probe_t 0.384 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=8 llvm load=10.58
+   0.00 start Indexing objects
+  81.64 Indexing objects: 100% (7672362/7672362), done.
+  82.58 start Resolving deltas
+ 156.84 Resolving deltas: 100% (6234208/6234208), done.
+ 171.64 start TOTAL 171.67 s RSS 1045120 KB
+ 171.64 end
+## pidx T=16 llvm --sha1=dc load=11.61
+  pidx T=16 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=256 probes=30218192 fixups=1
+    map 0.296 | pass1 walk 4.434 (chunk max 0.544, sum 66.164) stitch 0.380 | tree 0.404 resolve 37.539 | packsum 11.104 (wait 0.000) | sort 0.519 write 0.790 | total 44.362 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 30218192 inflated 11577 near 0 probe_t 0.619 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 6244 MB 13.69
+## pidx-rs T=16 llvm --sha1=dc-rs load=15.98
+  pidx T=16 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=256 probes=30218192 fixups=1
+    map 0.236 | pass1 walk 4.207 (chunk max 0.476, sum 63.459) stitch 0.361 | tree 0.408 resolve 29.148 | packsum 6.355 (wait 0.000) | sort 0.508 write 0.941 | total 35.810 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 30218192 inflated 11577 near 0 probe_t 0.626 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 6244 MB 13.69
+## pidx-gpu-rs T=16 llvm --gpu --sha1=dc-rs load=28.37
+    gpu-plan: foot 0.392 batch 0.178 bucket 0.034 sort 0.084 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.193 plan 0.687 alloc 0.078 prep 0.890 h2d 0.406 (3.3 GB) [inflate 1.824 apply 3.786 sha 3.278 GPU-s] fin 7.251 out 2.340 (d2h 10.3 GB, cpu sha1dc 1.547, wait 0.784) | 171.0 GB reconstructed
+  pidx T=16 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=256 probes=30218192 fixups=1
+    map 0.425 | pass1 walk 4.984 (chunk max 0.739, sum 75.809) stitch 0.365 | tree 0.491 resolve 13.937 | packsum 7.944 (wait 0.000) | sort 0.405 write 0.681 | total 21.289 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 30218192 inflated 11577 near 0 probe_t 0.777 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 6244 MB 13.69
+## git dc T=16 llvm load=23.94
+   0.00 start Indexing objects
+  81.02 Indexing objects: 100% (7672362/7672362), done.
+  81.75 start Resolving deltas
+ 123.55 Resolving deltas: 100% (6234208/6234208), done.
+ 139.63 start TOTAL 139.65 s RSS 1318536 KB
+ 139.65 end
+## pidx T=32 llvm --sha1=dc load=14.21
+  pidx T=32 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=512 probes=48738853 fixups=2
+    map 0.239 | pass1 walk 2.503 (chunk max 0.438, sum 74.503) stitch 0.395 | tree 0.286 resolve 23.161 | packsum 13.478 (wait 0.000) | sort 0.355 write 0.640 | total 27.580 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 509 resync 0 discarded 0 empty 3 (no candidate 1) | probes 48738853 inflated 18730 near 0 probe_t 1.101 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-rs T=32 llvm --sha1=dc-rs load=20.68
+  pidx T=32 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=512 probes=48738853 fixups=2
+    map 0.237 | pass1 walk 2.379 (chunk max 0.420, sum 71.709) stitch 0.419 | tree 0.316 resolve 17.124 | packsum 7.384 (wait 0.000) | sort 0.359 write 0.616 | total 21.451 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 509 resync 0 discarded 0 empty 3 (no candidate 1) | probes 48738853 inflated 18730 near 0 probe_t 1.237 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-gpu-rs T=32 llvm --gpu --sha1=dc-rs load=24.62
+    gpu-plan: foot 0.327 batch 0.201 bucket 0.027 sort 0.080 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.180 plan 0.634 alloc 0.084 prep 0.573 h2d 0.465 (3.3 GB) [inflate 1.820 apply 3.787 sha 3.268 GPU-s] fin 7.324 out 1.913 (d2h 10.3 GB, cpu sha1dc 1.120, wait 0.785) | 171.0 GB reconstructed
+  pidx T=32 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=512 probes=48738853 fixups=2
+    map 0.230 | pass1 walk 2.415 (chunk max 0.409, sum 73.218) stitch 0.391 | tree 0.376 resolve 13.263 | packsum 6.430 (wait 0.000) | sort 0.335 write 0.627 | total 17.637 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 509 resync 0 discarded 0 empty 3 (no candidate 1) | probes 48738853 inflated 18730 near 0 probe_t 1.270 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## git dc T=32 llvm load=21.62
+   0.00 start Indexing objects
+  80.96 Indexing objects: 100% (7672362/7672362), done.
+  81.72 start Resolving deltas
+ 111.22 Resolving deltas: 100% (6234208/6234208), done.
+ 127.16 start TOTAL 127.18 s RSS 1666336 KB
+ 127.16 end
+## pidx T=64 llvm --sha1=dc load=16.10
+  pidx T=64 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=1024 probes=81156467 fixups=2
+    map 0.255 | pass1 walk 2.053 (chunk max 0.562, sum 124.057) stitch 0.478 | tree 0.246 resolve 22.469 | packsum 19.907 (wait 0.000) | sort 0.398 write 0.662 | total 26.562 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1014 resync 0 discarded 0 empty 10 (no candidate 8) | probes 81156467 inflated 31953 near 0 probe_t 2.835 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-rs T=64 llvm --sha1=dc-rs load=32.27
+  pidx T=64 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=1024 probes=81156467 fixups=2
+    map 0.241 | pass1 walk 1.925 (chunk max 0.747, sum 114.633) stitch 0.436 | tree 0.250 resolve 18.615 | packsum 10.966 (wait 0.000) | sort 0.417 write 0.647 | total 22.531 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1014 resync 0 discarded 0 empty 10 (no candidate 8) | probes 81156467 inflated 31953 near 0 probe_t 2.955 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-gpu-rs T=64 llvm --gpu --sha1=dc-rs load=41.10
+    gpu-plan: foot 1.221 batch 0.149 bucket 0.036 sort 0.072 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.725 plan 1.478 alloc 0.083 prep 0.737 h2d 0.474 (3.3 GB) [inflate 1.821 apply 3.787 sha 3.264 GPU-s] fin 7.575 out 1.957 (d2h 10.3 GB, cpu sha1dc 1.163, wait 0.784) | 171.0 GB reconstructed
+  pidx T=64 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=1024 probes=81156467 fixups=2
+    map 0.231 | pass1 walk 1.948 (chunk max 0.984, sum 117.546) stitch 0.402 | tree 0.337 resolve 14.598 | packsum 7.874 (wait 0.000) | sort 0.345 write 0.644 | total 18.505 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1014 resync 0 discarded 0 empty 10 (no candidate 8) | probes 81156467 inflated 31953 near 0 probe_t 2.954 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## git dc T=64 llvm load=31.12
+   0.00 start Indexing objects
+  81.52 Indexing objects: 100% (7672362/7672362), done.
+  82.25 start Resolving deltas
+ 110.40 Resolving deltas: 100% (6234208/6234208), done.
+ 125.14 start TOTAL 125.16 s RSS 2193516 KB
+ 125.14 end
+## pidx T=1 linux --sha1=dc load=25.30
+  pidx T=1 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=1 probes=0 fixups=0
+    map 0.389 | pass1 walk 108.366 (chunk max 108.366, sum 108.366) stitch 0.688 | tree 3.042 resolve 485.083 | packsum 17.969 (wait 0.000) | sort 2.828 write 2.004 | total 602.400 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=1 linux --sha1=dc-rs load=6.00
+  pidx T=1 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=1 probes=0 fixups=0
+    map 0.387 | pass1 walk 95.940 (chunk max 95.940, sum 95.940) stitch 0.649 | tree 3.087 resolve 320.186 | packsum 10.324 (wait 0.000) | sort 2.812 write 2.024 | total 425.085 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=1 linux --gpu --sha1=dc-rs load=6.25
+    gpu-plan: foot 1.651 batch 0.186 bucket 0.270 sort 1.242 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.158 plan 3.349 alloc 0.124 prep 1.848 h2d 2.171 (5.0 GB) [inflate 1.164 apply 1.795 sha 3.068 GPU-s] fin 5.627 out 1.348 (d2h 0.8 GB, cpu sha1dc 1.286, wait 0.062) | 161.5 GB reconstructed
+  pidx T=1 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=1 probes=0 fixups=0
+    map 0.391 | pass1 walk 96.144 (chunk max 96.143, sum 96.143) stitch 0.799 | tree 3.241 resolve 15.504 | packsum 10.330 (wait 0.000) | sort 2.828 write 2.063 | total 120.970 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=1 linux load=5.81
+   0.00 start Indexing objects
+ 132.14 Indexing objects: 100% (12036660/12036660), done.
+ 133.32 start Resolving deltas
+ 650.52 Resolving deltas: 100% (9764021/9764021), done.
+ 674.43 start TOTAL 674.46 s RSS 1021340 KB
+ 674.43 end
+## pidx T=2 linux --sha1=dc load=7.64
+  pidx T=2 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=32 probes=102427 fixups=0
+    map 0.397 | pass1 walk 53.023 (chunk max 5.182, sum 105.469) stitch 0.409 | tree 1.834 resolve 243.106 | packsum 17.926 (wait 0.000) | sort 1.718 write 1.472 | total 301.960 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 102427 inflated 141 near 0 probe_t 0.005 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=2 linux --sha1=dc-rs load=8.65
+  pidx T=2 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=32 probes=102427 fixups=0
+    map 0.389 | pass1 walk 48.472 (chunk max 4.401, sum 96.463) stitch 0.417 | tree 1.908 resolve 162.299 | packsum 10.319 (wait 0.000) | sort 1.675 write 1.422 | total 216.582 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 102427 inflated 141 near 0 probe_t 0.005 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=2 linux --gpu --sha1=dc-rs load=9.34
+    gpu-plan: foot 0.924 batch 0.186 bucket 0.156 sort 0.627 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.168 plan 1.893 alloc 0.089 prep 1.413 h2d 1.244 (5.0 GB) [inflate 1.155 apply 1.788 sha 3.067 GPU-s] fin 5.593 out 0.749 (d2h 0.8 GB, cpu sha1dc 0.687, wait 0.062) | 161.5 GB reconstructed
+  pidx T=2 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=32 probes=102427 fixups=0
+    map 0.389 | pass1 walk 48.195 (chunk max 4.371, sum 95.855) stitch 0.404 | tree 1.972 resolve 12.015 | packsum 10.322 (wait 0.000) | sort 1.580 write 1.461 | total 66.016 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 102427 inflated 141 near 0 probe_t 0.005 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=2 linux load=8.75
+   0.00 start Indexing objects
+ 132.33 Indexing objects: 100% (12036660/12036660), done.
+ 133.51 start Resolving deltas
+ 399.01 Resolving deltas: 100% (9764021/9764021), done.
+ 420.11 start TOTAL 420.14 s RSS 1026336 KB
+ 420.11 end
+## pidx T=4 linux --sha1=dc load=6.78
+  pidx T=4 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=64 probes=1196064 fixups=0
+    map 0.398 | pass1 walk 26.971 (chunk max 2.870, sum 106.626) stitch 0.243 | tree 1.170 resolve 125.704 | packsum 17.984 (wait 0.000) | sort 1.067 write 1.174 | total 156.727 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1196064 inflated 652 near 0 probe_t 0.025 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=4 linux --sha1=dc-rs load=8.75
+  pidx T=4 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=64 probes=1196064 fixups=0
+    map 0.383 | pass1 walk 24.673 (chunk max 2.346, sum 97.244) stitch 0.320 | tree 1.442 resolve 82.995 | packsum 10.271 (wait 0.000) | sort 1.077 write 1.145 | total 112.036 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1196064 inflated 652 near 0 probe_t 0.025 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=4 linux --gpu --sha1=dc-rs load=8.79
+    gpu-plan: foot 0.646 batch 0.179 bucket 0.097 sort 0.327 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.142 plan 1.249 alloc 0.084 prep 1.064 h2d 0.782 (5.0 GB) [inflate 1.158 apply 1.790 sha 3.067 GPU-s] fin 5.620 out 0.455 (d2h 0.8 GB, cpu sha1dc 0.393, wait 0.062) | 161.5 GB reconstructed
+  pidx T=4 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=64 probes=1196064 fixups=0
+    map 0.383 | pass1 walk 24.752 (chunk max 2.373, sum 97.019) stitch 0.269 | tree 1.291 resolve 10.291 | packsum 10.337 (wait 0.000) | sort 0.958 write 1.123 | total 39.067 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1196064 inflated 652 near 0 probe_t 0.026 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=4 linux load=9.07
+   0.00 start Indexing objects
+ 132.23 Indexing objects: 100% (12036660/12036660), done.
+ 133.51 start Resolving deltas
+ 272.65 Resolving deltas: 100% (9764021/9764021), done.
+ 295.20 start TOTAL 295.23 s RSS 1086712 KB
+ 295.20 end
+## pidx T=8 linux --sha1=dc load=7.56
+  pidx T=8 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=128 probes=3415757 fixups=0
+    map 0.397 | pass1 walk 13.561 (chunk max 1.568, sum 106.520) stitch 0.211 | tree 0.932 resolve 64.316 | packsum 18.107 (wait 0.000) | sort 0.862 write 1.106 | total 81.385 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3415757 inflated 1643 near 0 probe_t 0.087 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=8 linux --sha1=dc-rs load=9.92
+  pidx T=8 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=128 probes=3415757 fixups=0
+    map 0.388 | pass1 walk 12.455 (chunk max 1.255, sum 97.673) stitch 0.223 | tree 0.936 resolve 42.830 | packsum 10.301 (wait 0.000) | sort 0.874 write 1.048 | total 58.754 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3415757 inflated 1643 near 0 probe_t 0.087 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=8 linux --gpu --sha1=dc-rs load=10.76
+    gpu-plan: foot 0.550 batch 0.227 bucket 0.077 sort 0.232 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.181 plan 1.086 alloc 0.118 prep 1.087 h2d 0.651 (5.0 GB) [inflate 1.163 apply 1.788 sha 3.067 GPU-s] fin 6.564 out 0.310 (d2h 0.8 GB, cpu sha1dc 0.247, wait 0.062) | 161.5 GB reconstructed
+  pidx T=8 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=128 probes=3415757 fixups=0
+    map 0.383 | pass1 walk 12.425 (chunk max 1.256, sum 97.733) stitch 0.242 | tree 1.046 resolve 10.867 | packsum 10.346 (wait 0.000) | sort 0.784 write 1.184 | total 26.932 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3415757 inflated 1643 near 0 probe_t 0.087 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=8 linux load=9.65
+   0.00 start Indexing objects
+ 129.19 Indexing objects: 100% (12036660/12036660), done.
+ 130.40 start Resolving deltas
+ 203.08 Resolving deltas: 100% (9764021/9764021), done.
+ 224.21 start TOTAL 224.25 s RSS 1183064 KB
+ 224.21 end
+## pidx T=16 linux --sha1=dc load=7.06
+  pidx T=16 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=256 probes=4519778 fixups=1
+    map 0.391 | pass1 walk 6.735 (chunk max 0.904, sum 105.746) stitch 0.913 | tree 0.645 resolve 32.891 | packsum 17.995 (wait 0.000) | sort 0.637 write 0.978 | total 43.191 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 4519778 inflated 2521 near 0 probe_t 0.131 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 7309 MB 24.51
+## pidx-rs T=16 linux --sha1=dc-rs load=13.52
+  pidx T=16 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=256 probes=4519778 fixups=1
+    map 0.386 | pass1 walk 6.353 (chunk max 0.716, sum 99.528) stitch 0.790 | tree 0.608 resolve 22.627 | packsum 10.287 (wait 0.000) | sort 0.633 write 0.980 | total 32.377 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 4519778 inflated 2521 near 0 probe_t 0.132 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 7309 MB 24.51
+## pidx-gpu-rs T=16 linux --gpu --sha1=dc-rs load=16.49
+    gpu-plan: foot 0.431 batch 0.240 bucket 0.050 sort 0.203 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.165 plan 0.924 alloc 0.126 prep 0.803 h2d 0.615 (5.0 GB) [inflate 1.152 apply 1.779 sha 3.065 GPU-s] fin 6.187 out 0.257 (d2h 0.8 GB, cpu sha1dc 0.194, wait 0.062) | 161.5 GB reconstructed
+  pidx T=16 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=256 probes=4519778 fixups=1
+    map 0.384 | pass1 walk 6.357 (chunk max 0.721, sum 99.855) stitch 0.760 | tree 0.725 resolve 9.938 | packsum 10.329 (wait 0.000) | sort 0.564 write 0.937 | total 19.664 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 4519778 inflated 2521 near 0 probe_t 0.133 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 7309 MB 24.51
+## git dc T=16 linux load=15.63
+   0.00 start Indexing objects
+ 130.74 Indexing objects: 100% (12036660/12036660), done.
+ 131.97 start Resolving deltas
+ 175.75 Resolving deltas: 100% (9764021/9764021), done.
+ 197.16 start TOTAL 197.18 s RSS 1324396 KB
+ 197.16 end
+## pidx T=32 linux --sha1=dc load=10.99
+  pidx T=32 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=512 probes=6907477 fixups=1
+    map 0.396 | pass1 walk 3.706 (chunk max 0.702, sum 116.378) stitch 0.571 | tree 0.473 resolve 22.565 | packsum 19.403 (wait 0.000) | sort 0.556 write 1.002 | total 29.268 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 511 resync 0 discarded 0 empty 1 (no candidate 0) | probes 6907477 inflated 4277 near 0 probe_t 0.217 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 3230 MB 12.23
+## pidx-rs T=32 linux --sha1=dc-rs load=19.38
+  pidx T=32 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=512 probes=6907477 fixups=1
+    map 0.386 | pass1 walk 3.604 (chunk max 0.472, sum 112.228) stitch 0.486 | tree 0.584 resolve 18.064 | packsum 12.178 (wait 0.000) | sort 0.706 write 0.964 | total 24.794 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 511 resync 0 discarded 0 empty 1 (no candidate 0) | probes 6907477 inflated 4277 near 0 probe_t 0.215 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 3230 MB 12.23
+## pidx-gpu-rs T=32 linux --gpu --sha1=dc-rs load=24.99
+    gpu-plan: foot 0.367 batch 0.245 bucket 0.043 sort 0.218 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.175 plan 0.873 alloc 0.127 prep 0.766 h2d 0.621 (5.0 GB) [inflate 1.152 apply 1.780 sha 3.068 GPU-s] fin 6.318 out 0.288 (d2h 0.8 GB, cpu sha1dc 0.224, wait 0.063) | 161.5 GB reconstructed
+  pidx T=32 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=512 probes=6907477 fixups=1
+    map 0.385 | pass1 walk 3.647 (chunk max 0.539, sum 113.843) stitch 0.482 | tree 0.568 resolve 10.028 | packsum 11.426 (wait 0.000) | sort 0.526 write 1.043 | total 16.679 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 511 resync 0 discarded 0 empty 1 (no candidate 0) | probes 6907477 inflated 4277 near 0 probe_t 0.222 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 3230 MB 12.23
+## git dc T=32 linux load=21.55
+   0.00 start Indexing objects
+ 131.09 Indexing objects: 100% (12036660/12036660), done.
+ 132.27 start Resolving deltas
+ 164.87 Resolving deltas: 100% (9764021/9764021), done.
+ 189.84 start TOTAL 189.86 s RSS 1505016 KB
+ 189.84 end
+## pidx T=64 linux --sha1=dc load=14.92
+  pidx T=64 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=1024 probes=11187603 fixups=1
+    map 0.390 | pass1 walk 3.060 (chunk max 0.581, sum 190.548) stitch 0.501 | tree 0.347 resolve 24.276 | packsum 29.454 (wait 1.270) | sort 0.636 write 0.957 | total 31.437 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 0 discarded 0 empty 1 (no candidate 0) | probes 11187603 inflated 7625 near 0 probe_t 0.555 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 728 MB 6.09
+## pidx-rs T=64 linux --sha1=dc-rs load=30.56
+  pidx T=64 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=1024 probes=11187603 fixups=1
+    map 0.457 | pass1 walk 2.786 (chunk max 0.479, sum 174.278) stitch 0.422 | tree 0.393 resolve 21.854 | packsum 17.130 (wait 0.000) | sort 0.544 write 0.983 | total 27.439 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 0 discarded 0 empty 1 (no candidate 0) | probes 11187603 inflated 7625 near 0 probe_t 0.590 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 728 MB 6.09
+## pidx-gpu-rs T=64 linux --gpu --sha1=dc-rs load=40.37
+    gpu-plan: foot 1.290 batch 0.222 bucket 0.051 sort 0.207 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.776 plan 1.770 alloc 0.118 prep 0.880 h2d 0.650 (5.0 GB) [inflate 1.157 apply 1.776 sha 3.065 GPU-s] fin 6.088 out 0.302 (d2h 0.8 GB, cpu sha1dc 0.239, wait 0.062) | 161.5 GB reconstructed
+  pidx T=64 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=1024 probes=11187603 fixups=1
+    map 0.385 | pass1 walk 2.926 (chunk max 0.467, sum 183.397) stitch 0.421 | tree 0.665 resolve 10.862 | packsum 11.967 (wait 0.000) | sort 0.577 write 0.999 | total 16.836 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 0 discarded 0 empty 1 (no candidate 0) | probes 11187603 inflated 7625 near 0 probe_t 0.812 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 728 MB 6.09
+## git dc T=64 linux load=32.38
+   0.00 start Indexing objects
+ 132.07 Indexing objects: 100% (12036660/12036660), done.
+ 133.34 start Resolving deltas
+ 165.59 Resolving deltas: 100% (9764021/9764021), done.
+ 187.82 start TOTAL 187.85 s RSS 1711740 KB
+ 187.82 end
+#### rep 2
+## pidx T=1 git --sha1=dc load=22.00
+  pidx T=1 sha1=dc mode=tree objects=425012 deltas=322054 chunks=1 probes=0 fixups=0
+    map 0.033 | pass1 walk 4.094 (chunk max 4.094, sum 4.094) stitch 0.025 | tree 0.046 resolve 25.395 | packsum 0.894 (wait 0.000) | sort 0.077 write 0.051 | total 29.720 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=1 git --sha1=dc-rs load=15.07
+  pidx T=1 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=1 probes=0 fixups=0
+    map 0.029 | pass1 walk 4.116 (chunk max 4.116, sum 4.116) stitch 0.028 | tree 0.047 resolve 16.849 | packsum 0.523 (wait 0.000) | sort 0.070 write 0.051 | total 21.191 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=1 git --gpu --gpu-min 0 --sha1=dc-rs load=12.01
+    gpu-plan: foot 0.157 batch 0.071 bucket 0.107 sort 0.038 ringwait 0.075
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.149 plan 0.374 alloc 0.005 prep 0.056 h2d 0.114 (0.3 GB) [inflate 0.067 apply 0.174 sha 0.243 GPU-s] fin 0.265 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=1 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=1 probes=0 fixups=0
+    map 0.053 | pass1 walk 3.970 (chunk max 3.970, sum 3.970) stitch 0.027 | tree 0.050 resolve 1.134 | packsum 0.527 (wait 0.000) | sort 0.070 write 0.050 | total 5.353 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=1 git load=11.37
+   0.00 start Indexing objects
+   5.40 Indexing objects: 100% (425012/425012), done.
+   5.44 start Resolving deltas
+  32.43 Resolving deltas: 100% (322054/322054), done.
+  33.03 start TOTAL 33.05 s RSS 49068 KB
+  33.03 end
+## pidx T=2 git --sha1=dc load=8.11
+  pidx T=2 sha1=dc mode=tree objects=425012 deltas=322054 chunks=32 probes=348004 fixups=0
+    map 0.029 | pass1 walk 2.187 (chunk max 0.223, sum 4.249) stitch 0.019 | tree 0.035 resolve 12.748 | packsum 0.908 (wait 0.000) | sort 0.046 write 0.040 | total 15.104 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 348004 inflated 223 near 0 probe_t 0.017 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=2 git --sha1=dc-rs load=7.79
+  pidx T=2 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=32 probes=348004 fixups=0
+    map 0.024 | pass1 walk 2.110 (chunk max 0.204, sum 4.117) stitch 0.017 | tree 0.032 resolve 8.476 | packsum 0.524 (wait 0.000) | sort 0.045 write 0.040 | total 10.744 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 348004 inflated 223 near 0 probe_t 0.017 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=2 git --gpu --gpu-min 0 --sha1=dc-rs load=7.37
+    gpu-plan: foot 0.140 batch 0.086 bucket 0.006 sort 0.021 ringwait 0.193
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.147 plan 0.254 alloc 0.007 prep 0.062 h2d 0.065 (0.3 GB) [inflate 0.067 apply 0.171 sha 0.242 GPU-s] fin 0.257 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=2 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=32 probes=348004 fixups=0
+    map 0.027 | pass1 walk 2.134 (chunk max 0.211, sum 4.137) stitch 0.018 | tree 0.035 resolve 1.078 | packsum 0.529 (wait 0.000) | sort 0.049 write 0.037 | total 3.379 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 348004 inflated 223 near 0 probe_t 0.017 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=2 git load=7.10
+   0.00 start Indexing objects
+   5.38 Indexing objects: 100% (425012/425012), done.
+   5.42 start Resolving deltas
+  19.18 Resolving deltas: 100% (322054/322054), done.
+  19.78 start TOTAL 19.80 s RSS 55776 KB
+  19.78 end
+## pidx T=4 git --sha1=dc load=7.32
+  pidx T=4 sha1=dc mode=tree objects=425012 deltas=322054 chunks=64 probes=870230 fixups=0
+    map 0.029 | pass1 walk 1.117 (chunk max 0.119, sum 4.293) stitch 0.014 | tree 0.020 resolve 6.418 | packsum 0.902 (wait 0.000) | sort 0.038 write 0.037 | total 7.673 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 870230 inflated 515 near 0 probe_t 0.043 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=4 git --sha1=dc-rs load=7.19
+  pidx T=4 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=64 probes=870230 fixups=0
+    map 0.029 | pass1 walk 1.088 (chunk max 0.115, sum 4.212) stitch 0.013 | tree 0.022 resolve 4.334 | packsum 0.527 (wait 0.000) | sort 0.034 write 0.033 | total 5.553 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 870230 inflated 515 near 0 probe_t 0.044 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=4 git --gpu --gpu-min 0 --sha1=dc-rs load=7.10
+    gpu-plan: foot 0.127 batch 0.101 bucket 0.004 sort 0.014 ringwait 0.206
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.139 plan 0.246 alloc 0.007 prep 0.058 h2d 0.047 (0.3 GB) [inflate 0.067 apply 0.176 sha 0.246 GPU-s] fin 0.264 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=4 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=64 probes=870230 fixups=0
+    map 0.027 | pass1 walk 1.091 (chunk max 0.115, sum 4.212) stitch 0.015 | tree 0.025 resolve 1.074 | packsum 0.531 (wait 0.000) | sort 0.036 write 0.033 | total 2.301 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 870230 inflated 515 near 0 probe_t 0.044 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=4 git load=6.85
+   0.00 start Indexing objects
+   5.37 Indexing objects: 100% (425012/425012), done.
+   5.41 start Resolving deltas
+  12.36 Resolving deltas: 100% (322054/322054), done.
+  12.91 start TOTAL 12.93 s RSS 67484 KB
+  12.91 end
+## pidx T=8 git --sha1=dc load=6.50
+  pidx T=8 sha1=dc mode=tree objects=425012 deltas=322054 chunks=128 probes=1390960 fixups=0
+    map 0.031 | pass1 walk 0.577 (chunk max 0.068, sum 4.386) stitch 0.009 | tree 0.018 resolve 3.347 | packsum 0.923 (wait 0.000) | sort 0.028 write 0.031 | total 4.041 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1390960 inflated 903 near 0 probe_t 0.074 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=8 git --sha1=dc-rs load=6.86
+  pidx T=8 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=128 probes=1390960 fixups=0
+    map 0.028 | pass1 walk 0.566 (chunk max 0.065, sum 4.330) stitch 0.008 | tree 0.017 resolve 2.174 | packsum 0.526 (wait 0.000) | sort 0.028 write 0.033 | total 2.855 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1390960 inflated 903 near 0 probe_t 0.075 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=8 git --gpu --gpu-min 0 --sha1=dc-rs load=7.19
+    gpu-plan: foot 0.124 batch 0.105 bucket 0.003 sort 0.015 ringwait 0.201
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.140 plan 0.247 alloc 0.008 prep 0.045 h2d 0.041 (0.3 GB) [inflate 0.068 apply 0.167 sha 0.243 GPU-s] fin 0.277 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=8 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=128 probes=1390960 fixups=0
+    map 0.027 | pass1 walk 0.573 (chunk max 0.066, sum 4.362) stitch 0.008 | tree 0.022 resolve 1.058 | packsum 0.527 (wait 0.000) | sort 0.029 write 0.033 | total 1.752 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1390960 inflated 903 near 0 probe_t 0.078 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=8 git load=7.19
+   0.00 start Indexing objects
+   5.39 Indexing objects: 100% (425012/425012), done.
+   5.42 start Resolving deltas
+   9.07 Resolving deltas: 100% (322054/322054), done.
+   9.64 start TOTAL 9.66 s RSS 94888 KB
+   9.64 end
+## pidx T=16 git --sha1=dc load=7.49
+  pidx T=16 sha1=dc mode=tree objects=425012 deltas=322054 chunks=256 probes=3138714 fixups=0
+    map 0.032 | pass1 walk 0.309 (chunk max 0.042, sum 4.643) stitch 0.010 | tree 0.013 resolve 1.738 | packsum 0.917 (wait 0.000) | sort 0.035 write 0.031 | total 2.168 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 256 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3138714 inflated 1947 near 0 probe_t 0.163 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=16 git --sha1=dc-rs load=7.49
+  pidx T=16 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=256 probes=3138714 fixups=0
+    map 0.019 | pass1 walk 0.307 (chunk max 0.039, sum 4.662) stitch 0.008 | tree 0.012 resolve 1.171 | packsum 0.531 (wait 0.000) | sort 0.026 write 0.031 | total 1.574 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 256 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3138714 inflated 1947 near 0 probe_t 0.170 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=16 git --gpu --gpu-min 0 --sha1=dc-rs load=8.42
+    gpu-plan: foot 0.118 batch 0.103 bucket 0.002 sort 0.013 ringwait 0.189
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.144 plan 0.236 alloc 0.008 prep 0.035 h2d 0.038 (0.3 GB) [inflate 0.067 apply 0.175 sha 0.244 GPU-s] fin 0.267 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=16 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=256 probes=3138714 fixups=0
+    map 0.025 | pass1 walk 0.306 (chunk max 0.042, sum 4.608) stitch 0.006 | tree 0.019 resolve 1.018 | packsum 0.528 (wait 0.000) | sort 0.023 write 0.037 | total 1.434 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 256 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3138714 inflated 1947 near 0 probe_t 0.166 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=16 git load=8.42
+   0.00 start Indexing objects
+   5.31 Indexing objects: 100% (425012/425012), done.
+   5.34 start Resolving deltas
+   7.31 Resolving deltas: 100% (322054/322054), done.
+   7.93 start TOTAL 7.95 s RSS 127820 KB
+   7.93 end
+## pidx T=32 git --sha1=dc load=8.86
+  pidx T=32 sha1=dc mode=tree objects=425012 deltas=322054 chunks=512 probes=5731357 fixups=0
+    map 0.032 | pass1 walk 0.180 (chunk max 0.035, sum 5.310) stitch 0.011 | tree 0.009 resolve 1.013 | packsum 0.929 (wait 0.000) | sort 0.036 write 0.031 | total 1.312 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 512 resync 0 discarded 0 empty 0 (no candidate 0) | probes 5731357 inflated 3750 near 0 probe_t 0.314 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=32 git --sha1=dc-rs load=8.86
+  pidx T=32 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=512 probes=5731357 fixups=0
+    map 0.019 | pass1 walk 0.181 (chunk max 0.032, sum 5.397) stitch 0.011 | tree 0.010 resolve 0.753 | packsum 0.967 (wait 0.011) | sort 0.022 write 0.033 | total 1.041 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 512 resync 0 discarded 0 empty 0 (no candidate 0) | probes 5731357 inflated 3750 near 0 probe_t 0.319 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=32 git --gpu --gpu-min 0 --sha1=dc-rs load=8.86
+    gpu-plan: foot 0.438 batch 0.008 bucket 0.002 sort 0.008 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.160 plan 0.456 alloc 0.004 prep 0.022 h2d 0.038 (0.3 GB) [inflate 0.067 apply 0.175 sha 0.245 GPU-s] fin 0.270 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=32 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=512 probes=5731357 fixups=0
+    map 0.029 | pass1 walk 0.193 (chunk max 0.034, sum 5.680) stitch 0.009 | tree 0.016 resolve 1.036 | packsum 0.529 (wait 0.000) | sort 0.019 write 0.030 | total 1.333 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 512 resync 0 discarded 0 empty 0 (no candidate 0) | probes 5731357 inflated 3750 near 0 probe_t 0.332 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=32 git load=8.86
+   0.00 start Indexing objects
+   5.38 Indexing objects: 100% (425012/425012), done.
+   5.41 start Resolving deltas
+   6.83 Resolving deltas: 100% (322054/322054), done.
+   7.36 start TOTAL 7.38 s RSS 181228 KB
+   7.36 end
+## pidx T=64 git --sha1=dc load=8.47
+  pidx T=64 sha1=dc mode=tree objects=425012 deltas=322054 chunks=1024 probes=12006145 fixups=1
+    map 0.032 | pass1 walk 0.191 (chunk max 0.036, sum 10.719) stitch 0.031 | tree 0.029 resolve 1.035 | packsum 1.418 (wait 0.133) | sort 0.053 write 0.063 | total 1.567 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 1 discarded 0 empty 0 (no candidate 0) | probes 12006145 inflated 7610 near 0 probe_t 1.191 | bogus objs 1 MB 0.00 waste_t 0.000 | rewalk objs 1 MB 0.00
+## pidx-rs T=64 git --sha1=dc-rs load=8.47
+  pidx T=64 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=1024 probes=12006145 fixups=1
+    map 0.023 | pass1 walk 0.208 (chunk max 0.046, sum 11.438) stitch 0.031 | tree 0.029 resolve 0.754 | packsum 0.800 (wait 0.000) | sort 0.031 write 0.060 | total 1.137 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 1 discarded 0 empty 0 (no candidate 0) | probes 12006145 inflated 7610 near 0 probe_t 1.370 | bogus objs 1 MB 0.00 waste_t 0.000 | rewalk objs 1 MB 0.00
+## pidx-gpu-rs T=64 git --gpu --gpu-min 0 --sha1=dc-rs load=8.47
+    gpu-plan: foot 1.021 batch 0.009 bucket 0.013 sort 0.014 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.296 plan 1.057 alloc 0.005 prep 0.070 h2d 0.042 (0.3 GB) [inflate 0.068 apply 0.170 sha 0.241 GPU-s] fin 0.275 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=64 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=1024 probes=12006145 fixups=1
+    map 0.029 | pass1 walk 0.213 (chunk max 0.039, sum 11.830) stitch 0.034 | tree 0.034 resolve 1.706 | packsum 0.622 (wait 0.000) | sort 0.030 write 0.076 | total 2.122 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 1 discarded 0 empty 0 (no candidate 0) | probes 12006145 inflated 7610 near 0 probe_t 1.434 | bogus objs 1 MB 0.00 waste_t 0.000 | rewalk objs 1 MB 0.00
+## git dc T=64 git load=8.03
+   0.00 start Indexing objects
+   5.30 Indexing objects: 100% (425012/425012), done.
+   5.33 start Resolving deltas
+   6.54 Resolving deltas: 100% (322054/322054), done.
+   7.13 start TOTAL 7.15 s RSS 226972 KB
+   7.13 end
+## pidx T=1 llvm --sha1=dc load=7.33
+  pidx T=1 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=1 probes=0 fixups=0
+    map 0.228 | pass1 walk 63.659 (chunk max 63.659, sum 63.659) stitch 0.415 | tree 1.908 resolve 497.064 | packsum 10.945 (wait 0.000) | sort 1.656 write 1.232 | total 566.163 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=1 llvm --sha1=dc-rs load=4.47
+  pidx T=1 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=1 probes=0 fixups=0
+    map 0.228 | pass1 walk 57.238 (chunk max 57.238, sum 57.238) stitch 0.425 | tree 1.909 resolve 320.059 | packsum 6.184 (wait 0.000) | sort 1.708 write 1.230 | total 382.797 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=1 llvm --gpu --sha1=dc-rs load=6.42
+    gpu-plan: foot 1.534 batch 0.115 bucket 0.180 sort 0.649 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.143 plan 2.478 alloc 0.064 prep 2.026 h2d 1.421 (3.3 GB) [inflate 1.834 apply 3.766 sha 3.230 GPU-s] fin 6.998 out 17.104 (d2h 10.3 GB, cpu sha1dc 16.310, wait 0.784) | 171.0 GB reconstructed
+  pidx T=1 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=1 probes=0 fixups=0
+    map 0.231 | pass1 walk 59.321 (chunk max 59.321, sum 59.321) stitch 0.468 | tree 1.994 resolve 32.337 | packsum 6.394 (wait 0.000) | sort 1.765 write 1.235 | total 97.350 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=1 llvm load=6.61
+   0.00 start Indexing objects
+  82.09 Indexing objects: 100% (7672362/7672362), done.
+  82.86 start Resolving deltas
+ 622.27 Resolving deltas: 100% (6234208/6234208), done.
+ 635.18 start TOTAL 635.20 s RSS 712944 KB
+ 635.18 end
+## pidx T=2 llvm --sha1=dc load=7.57
+  pidx T=2 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=32 probes=11222952 fixups=0
+    map 0.239 | pass1 walk 33.335 (chunk max 3.800, sum 65.545) stitch 0.320 | tree 1.129 resolve 264.111 | packsum 11.061 (wait 0.000) | sort 1.058 write 0.925 | total 301.117 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 11222952 inflated 4251 near 0 probe_t 0.194 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=2 llvm --sha1=dc-rs load=8.38
+  pidx T=2 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=32 probes=11222952 fixups=0
+    map 0.283 | pass1 walk 30.335 (chunk max 3.121, sum 59.916) stitch 0.277 | tree 1.149 resolve 168.871 | packsum 6.328 (wait 0.000) | sort 1.063 write 0.911 | total 202.889 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 11222952 inflated 4251 near 0 probe_t 0.196 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=2 llvm --gpu --sha1=dc-rs load=7.40
+    gpu-plan: foot 0.770 batch 0.117 bucket 0.101 sort 0.333 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.142 plan 1.320 alloc 0.059 prep 1.731 h2d 0.894 (3.3 GB) [inflate 1.859 apply 3.797 sha 3.235 GPU-s] fin 7.071 out 9.160 (d2h 10.3 GB, cpu sha1dc 8.367, wait 0.785) | 171.0 GB reconstructed
+  pidx T=2 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=32 probes=11222952 fixups=0
+    map 0.291 | pass1 walk 30.452 (chunk max 3.183, sum 60.157) stitch 0.279 | tree 1.216 resolve 22.519 | packsum 6.393 (wait 0.000) | sort 0.998 write 0.899 | total 56.654 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 11222952 inflated 4251 near 0 probe_t 0.196 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=2 llvm load=7.97
+   0.00 start Indexing objects
+  81.97 Indexing objects: 100% (7672362/7672362), done.
+  82.70 start Resolving deltas
+ 357.39 Resolving deltas: 100% (6234208/6234208), done.
+ 372.47 start TOTAL 372.49 s RSS 828812 KB
+ 372.47 end
+## pidx T=4 llvm --sha1=dc load=7.53
+  pidx T=4 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=64 probes=17141102 fixups=0
+    map 0.294 | pass1 walk 17.071 (chunk max 2.014, sum 65.570) stitch 0.181 | tree 0.883 resolve 137.768 | packsum 11.023 (wait 0.000) | sort 0.698 write 0.731 | total 157.627 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 17141102 inflated 6420 near 0 probe_t 0.313 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=4 llvm --sha1=dc-rs load=8.50
+  pidx T=4 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=64 probes=17141102 fixups=0
+    map 0.293 | pass1 walk 15.742 (chunk max 1.671, sum 60.686) stitch 0.173 | tree 0.892 resolve 90.652 | packsum 6.339 (wait 0.000) | sort 0.647 write 0.730 | total 109.129 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 17141102 inflated 6420 near 0 probe_t 0.316 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=4 llvm --gpu --sha1=dc-rs load=12.42
+    gpu-plan: foot 0.759 batch 0.157 bucket 0.092 sort 0.180 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.147 plan 1.189 alloc 0.121 prep 1.572 h2d 0.555 (3.3 GB) [inflate 1.819 apply 3.770 sha 3.250 GPU-s] fin 7.211 out 5.211 (d2h 10.3 GB, cpu sha1dc 4.417, wait 0.784) | 171.0 GB reconstructed
+  pidx T=4 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=64 probes=17141102 fixups=0
+    map 0.230 | pass1 walk 15.679 (chunk max 1.682, sum 60.412) stitch 0.201 | tree 1.122 resolve 18.138 | packsum 6.371 (wait 0.000) | sort 0.685 write 0.822 | total 36.877 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 17141102 inflated 6420 near 0 probe_t 0.315 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=4 llvm load=10.53
+   0.00 start Indexing objects
+  81.02 Indexing objects: 100% (7672362/7672362), done.
+  81.75 start Resolving deltas
+ 220.30 Resolving deltas: 100% (6234208/6234208), done.
+ 233.63 start TOTAL 233.66 s RSS 917200 KB
+ 233.63 end
+## pidx T=8 llvm --sha1=dc load=8.60
+  pidx T=8 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=128 probes=19373166 fixups=0
+    map 0.242 | pass1 walk 8.770 (chunk max 1.045, sum 65.985) stitch 0.174 | tree 0.668 resolve 71.230 | packsum 10.981 (wait 0.000) | sort 0.564 write 0.690 | total 82.338 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 19373166 inflated 7400 near 0 probe_t 0.374 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=8 llvm --sha1=dc-rs load=8.97
+  pidx T=8 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=128 probes=19373166 fixups=0
+    map 0.227 | pass1 walk 8.065 (chunk max 0.860, sum 61.003) stitch 0.155 | tree 0.613 resolve 47.719 | packsum 6.426 (wait 0.000) | sort 0.524 write 0.702 | total 58.005 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 19373166 inflated 7400 near 0 probe_t 0.385 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=8 llvm --gpu --sha1=dc-rs load=9.26
+    gpu-plan: foot 0.450 batch 0.134 bucket 0.054 sort 0.095 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.142 plan 0.734 alloc 0.069 prep 0.963 h2d 0.455 (3.3 GB) [inflate 1.795 apply 3.763 sha 3.235 GPU-s] fin 7.038 out 3.209 (d2h 10.3 GB, cpu sha1dc 2.416, wait 0.785) | 171.0 GB reconstructed
+  pidx T=8 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=128 probes=19373166 fixups=0
+    map 0.227 | pass1 walk 7.960 (chunk max 0.859, sum 60.360) stitch 0.177 | tree 0.727 resolve 14.723 | packsum 6.359 (wait 0.000) | sort 0.459 write 0.654 | total 24.927 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 19373166 inflated 7400 near 0 probe_t 0.374 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=8 llvm load=9.01
+   0.00 start Indexing objects
+  78.65 Indexing objects: 100% (7672362/7672362), done.
+  79.38 start Resolving deltas
+ 152.52 Resolving deltas: 100% (6234208/6234208), done.
+ 167.33 start TOTAL 167.35 s RSS 1080768 KB
+ 167.33 end
+## pidx T=16 llvm --sha1=dc load=8.65
+  pidx T=16 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=256 probes=30218192 fixups=1
+    map 0.241 | pass1 walk 4.444 (chunk max 0.545, sum 66.245) stitch 0.377 | tree 0.414 resolve 37.336 | packsum 11.046 (wait 0.000) | sort 0.407 write 0.608 | total 43.827 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 30218192 inflated 11577 near 0 probe_t 0.619 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 6244 MB 13.69
+## pidx-rs T=16 llvm --sha1=dc-rs load=12.49
+  pidx T=16 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=256 probes=30218192 fixups=1
+    map 0.228 | pass1 walk 4.141 (chunk max 0.459, sum 62.177) stitch 0.389 | tree 0.416 resolve 25.338 | packsum 6.353 (wait 0.000) | sort 0.439 write 0.618 | total 31.569 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 30218192 inflated 11577 near 0 probe_t 0.623 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 6244 MB 13.69
+## pidx-gpu-rs T=16 llvm --gpu --sha1=dc-rs load=13.50
+    gpu-plan: foot 0.365 batch 0.149 bucket 0.030 sort 0.077 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.160 plan 0.622 alloc 0.077 prep 0.701 h2d 0.450 (3.3 GB) [inflate 1.800 apply 3.763 sha 3.232 GPU-s] fin 7.292 out 2.283 (d2h 10.3 GB, cpu sha1dc 1.490, wait 0.785) | 171.0 GB reconstructed
+  pidx T=16 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=256 probes=30218192 fixups=1
+    map 0.231 | pass1 walk 4.127 (chunk max 0.453, sum 62.177) stitch 0.358 | tree 0.522 resolve 13.685 | packsum 6.330 (wait 0.000) | sort 0.411 write 0.671 | total 20.002 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 30218192 inflated 11577 near 0 probe_t 0.621 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 6244 MB 13.69
+## git dc T=16 llvm load=13.01
+   0.00 start Indexing objects
+  78.06 Indexing objects: 100% (7672362/7672362), done.
+  78.76 start Resolving deltas
+ 120.76 Resolving deltas: 100% (6234208/6234208), done.
+ 137.43 start TOTAL 137.45 s RSS 1275348 KB
+ 137.43 end
+## pidx T=32 llvm --sha1=dc load=10.61
+  pidx T=32 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=512 probes=48738853 fixups=2
+    map 0.233 | pass1 walk 2.406 (chunk max 0.447, sum 71.857) stitch 0.388 | tree 0.276 resolve 22.493 | packsum 11.349 (wait 0.000) | sort 0.444 write 0.606 | total 26.846 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 509 resync 0 discarded 0 empty 3 (no candidate 1) | probes 48738853 inflated 18730 near 0 probe_t 1.083 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-rs T=32 llvm --sha1=dc-rs load=16.43
+  pidx T=32 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=512 probes=48738853 fixups=2
+    map 0.229 | pass1 walk 2.354 (chunk max 0.387, sum 70.524) stitch 0.395 | tree 0.286 resolve 16.394 | packsum 7.948 (wait 0.000) | sort 0.411 write 0.627 | total 20.695 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 509 resync 0 discarded 0 empty 3 (no candidate 1) | probes 48738853 inflated 18730 near 0 probe_t 1.176 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-gpu-rs T=32 llvm --gpu --sha1=dc-rs load=18.50
+    gpu-plan: foot 0.344 batch 0.201 bucket 0.026 sort 0.068 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.178 plan 0.638 alloc 0.078 prep 0.594 h2d 0.473 (3.3 GB) [inflate 1.789 apply 3.754 sha 3.231 GPU-s] fin 7.451 out 1.947 (d2h 10.3 GB, cpu sha1dc 1.154, wait 0.785) | 171.0 GB reconstructed
+  pidx T=32 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=512 probes=48738853 fixups=2
+    map 0.237 | pass1 walk 2.354 (chunk max 0.442, sum 71.281) stitch 0.402 | tree 0.383 resolve 13.422 | packsum 6.602 (wait 0.000) | sort 0.328 write 0.595 | total 17.722 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 509 resync 0 discarded 0 empty 3 (no candidate 1) | probes 48738853 inflated 18730 near 0 probe_t 1.234 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## git dc T=32 llvm load=16.95
+   0.00 start Indexing objects
+  80.03 Indexing objects: 100% (7672362/7672362), done.
+  80.91 start Resolving deltas
+ 109.58 Resolving deltas: 100% (6234208/6234208), done.
+ 124.20 start TOTAL 124.22 s RSS 1696324 KB
+ 124.20 end
+## pidx T=64 llvm --sha1=dc load=15.79
+  pidx T=64 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=1024 probes=81156467 fixups=2
+    map 0.243 | pass1 walk 2.002 (chunk max 0.662, sum 117.654) stitch 0.403 | tree 0.232 resolve 22.264 | packsum 19.137 (wait 0.000) | sort 0.355 write 0.678 | total 26.179 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1014 resync 0 discarded 0 empty 10 (no candidate 8) | probes 81156467 inflated 31953 near 0 probe_t 2.724 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-rs T=64 llvm --sha1=dc-rs load=28.96
+  pidx T=64 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=1024 probes=81156467 fixups=2
+    map 0.239 | pass1 walk 1.832 (chunk max 0.647, sum 110.474) stitch 0.401 | tree 0.280 resolve 19.086 | packsum 11.161 (wait 0.000) | sort 0.359 write 0.608 | total 22.805 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1014 resync 0 discarded 0 empty 10 (no candidate 8) | probes 81156467 inflated 31953 near 0 probe_t 2.897 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-gpu-rs T=64 llvm --gpu --sha1=dc-rs load=35.94
+    gpu-plan: foot 1.234 batch 0.180 bucket 0.048 sort 0.079 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.623 plan 1.541 alloc 0.080 prep 0.758 h2d 0.502 (3.3 GB) [inflate 1.784 apply 3.755 sha 3.262 GPU-s] fin 7.458 out 1.964 (d2h 10.3 GB, cpu sha1dc 1.168, wait 0.785) | 171.0 GB reconstructed
+  pidx T=64 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=1024 probes=81156467 fixups=2
+    map 0.219 | pass1 walk 1.894 (chunk max 0.833, sum 114.450) stitch 0.427 | tree 0.349 resolve 14.570 | packsum 7.248 (wait 0.000) | sort 0.348 write 0.649 | total 18.457 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1014 resync 0 discarded 0 empty 10 (no candidate 8) | probes 81156467 inflated 31953 near 0 probe_t 2.953 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## git dc T=64 llvm load=29.40
+   0.00 start Indexing objects
+  79.62 Indexing objects: 100% (7672362/7672362), done.
+  80.31 start Resolving deltas
+ 107.77 Resolving deltas: 100% (6234208/6234208), done.
+ 123.11 start TOTAL 123.13 s RSS 2272412 KB
+ 123.13 end
+## pidx T=1 linux --sha1=dc load=23.34
+  pidx T=1 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=1 probes=0 fixups=0
+    map 0.384 | pass1 walk 103.378 (chunk max 103.378, sum 103.378) stitch 0.683 | tree 3.063 resolve 468.495 | packsum 17.622 (wait 0.000) | sort 2.775 write 1.983 | total 580.761 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=1 linux --sha1=dc-rs load=7.51
+  pidx T=1 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=1 probes=0 fixups=0
+    map 0.385 | pass1 walk 95.209 (chunk max 95.209, sum 95.209) stitch 0.659 | tree 3.041 resolve 316.036 | packsum 10.245 (wait 0.000) | sort 2.797 write 2.022 | total 420.150 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=1 linux --gpu --sha1=dc-rs load=3.81
+    gpu-plan: foot 1.862 batch 0.181 bucket 0.261 sort 1.222 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.138 plan 3.527 alloc 0.086 prep 1.810 h2d 2.198 (5.0 GB) [inflate 1.156 apply 1.782 sha 3.069 GPU-s] fin 5.611 out 1.340 (d2h 0.8 GB, cpu sha1dc 1.278, wait 0.062) | 161.5 GB reconstructed
+  pidx T=1 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=1 probes=0 fixups=0
+    map 0.390 | pass1 walk 95.118 (chunk max 95.117, sum 95.117) stitch 0.799 | tree 3.180 resolve 15.607 | packsum 10.281 (wait 0.000) | sort 2.799 write 2.103 | total 119.995 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=1 linux load=3.85
+   0.00 start Indexing objects
+ 131.15 Indexing objects: 100% (12036660/12036660), done.
+ 132.35 start Resolving deltas
+ 649.46 Resolving deltas: 100% (9764021/9764021), done.
+ 671.18 start TOTAL 671.21 s RSS 1021448 KB
+ 671.18 end
+## pidx T=2 linux --sha1=dc load=5.67
+  pidx T=2 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=32 probes=102427 fixups=0
+    map 0.457 | pass1 walk 53.232 (chunk max 5.187, sum 105.893) stitch 0.455 | tree 1.844 resolve 244.337 | packsum 17.956 (wait 0.000) | sort 1.705 write 1.440 | total 303.469 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 102427 inflated 141 near 0 probe_t 0.005 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=2 linux --sha1=dc-rs load=6.80
+  pidx T=2 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=32 probes=102427 fixups=0
+    map 0.450 | pass1 walk 48.375 (chunk max 4.362, sum 96.220) stitch 0.476 | tree 1.890 resolve 161.788 | packsum 10.340 (wait 0.000) | sort 1.716 write 1.463 | total 216.159 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 102427 inflated 141 near 0 probe_t 0.005 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=2 linux --gpu --sha1=dc-rs load=7.15
+    gpu-plan: foot 1.226 batch 0.179 bucket 0.156 sort 0.623 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.144 plan 2.183 alloc 0.086 prep 1.436 h2d 1.284 (5.0 GB) [inflate 1.157 apply 1.791 sha 3.066 GPU-s] fin 5.684 out 0.752 (d2h 0.8 GB, cpu sha1dc 0.689, wait 0.062) | 161.5 GB reconstructed
+  pidx T=2 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=32 probes=102427 fixups=0
+    map 0.451 | pass1 walk 48.728 (chunk max 4.387, sum 96.880) stitch 0.456 | tree 1.932 resolve 12.460 | packsum 10.357 (wait 0.000) | sort 1.598 write 1.427 | total 67.053 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 102427 inflated 141 near 0 probe_t 0.005 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=2 linux load=6.58
+   0.00 start Indexing objects
+ 132.34 Indexing objects: 100% (12036660/12036660), done.
+ 133.60 start Resolving deltas
+ 398.08 Resolving deltas: 100% (9764021/9764021), done.
+ 421.74 start TOTAL 421.76 s RSS 1038456 KB
+ 421.74 end
+## pidx T=4 linux --sha1=dc load=6.31
+  pidx T=4 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=64 probes=1196064 fixups=0
+    map 0.456 | pass1 walk 26.818 (chunk max 2.858, sum 106.168) stitch 0.309 | tree 1.404 resolve 125.996 | packsum 17.938 (wait 0.000) | sort 1.217 write 1.151 | total 157.351 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1196064 inflated 652 near 0 probe_t 0.025 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=4 linux --sha1=dc-rs load=8.28
+  pidx T=4 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=64 probes=1196064 fixups=0
+    map 0.455 | pass1 walk 24.421 (chunk max 2.373, sum 96.310) stitch 0.364 | tree 1.514 resolve 83.033 | packsum 10.293 (wait 0.000) | sort 1.155 write 1.289 | total 112.231 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1196064 inflated 652 near 0 probe_t 0.025 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=4 linux --gpu --sha1=dc-rs load=8.54
+    gpu-plan: foot 0.753 batch 0.247 bucket 0.126 sort 0.349 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.145 plan 1.475 alloc 0.126 prep 1.225 h2d 0.833 (5.0 GB) [inflate 1.157 apply 1.791 sha 3.066 GPU-s] fin 5.847 out 0.457 (d2h 0.8 GB, cpu sha1dc 0.395, wait 0.062) | 161.5 GB reconstructed
+  pidx T=4 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=64 probes=1196064 fixups=0
+    map 0.482 | pass1 walk 24.673 (chunk max 2.342, sum 96.677) stitch 0.312 | tree 1.628 resolve 11.003 | packsum 10.351 (wait 0.000) | sort 1.070 write 1.261 | total 40.429 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1196064 inflated 652 near 0 probe_t 0.026 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=4 linux load=7.72
+   0.00 start Indexing objects
+ 131.50 Indexing objects: 100% (12036660/12036660), done.
+ 132.68 start Resolving deltas
+ 271.09 Resolving deltas: 100% (9764021/9764021), done.
+ 293.54 start TOTAL 293.56 s RSS 1065892 KB
+ 293.54 end
+## pidx T=8 linux --sha1=dc load=7.40
+  pidx T=8 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=128 probes=3415757 fixups=0
+    map 0.455 | pass1 walk 13.490 (chunk max 1.529, sum 106.148) stitch 0.217 | tree 0.931 resolve 64.006 | packsum 17.985 (wait 0.000) | sort 0.921 write 1.315 | total 81.335 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3415757 inflated 1643 near 0 probe_t 0.087 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=8 linux --sha1=dc-rs load=10.76
+  pidx T=8 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=128 probes=3415757 fixups=0
+    map 0.472 | pass1 walk 12.458 (chunk max 1.255, sum 97.680) stitch 0.236 | tree 0.903 resolve 43.114 | packsum 10.298 (wait 0.000) | sort 0.770 write 1.089 | total 59.044 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3415757 inflated 1643 near 0 probe_t 0.087 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=8 linux --gpu --sha1=dc-rs load=11.13
+    gpu-plan: foot 0.567 batch 0.316 bucket 0.092 sort 0.244 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.164 plan 1.219 alloc 0.122 prep 0.973 h2d 0.655 (5.0 GB) [inflate 1.165 apply 1.792 sha 3.067 GPU-s] fin 5.984 out 0.304 (d2h 0.8 GB, cpu sha1dc 0.242, wait 0.062) | 161.5 GB reconstructed
+  pidx T=8 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=128 probes=3415757 fixups=0
+    map 0.455 | pass1 walk 12.471 (chunk max 1.246, sum 97.884) stitch 0.299 | tree 1.163 resolve 10.302 | packsum 10.348 (wait 0.000) | sort 0.706 write 0.999 | total 26.394 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3415757 inflated 1643 near 0 probe_t 0.087 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=8 linux load=9.99
+   0.00 start Indexing objects
+ 131.73 Indexing objects: 100% (12036660/12036660), done.
+ 132.90 start Resolving deltas
+ 207.56 Resolving deltas: 100% (9764021/9764021), done.
+ 229.77 start TOTAL 229.79 s RSS 1188284 KB
+ 229.77 end
+## pidx T=16 linux --sha1=dc load=8.86
+  pidx T=16 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=256 probes=4519778 fixups=1
+    map 0.477 | pass1 walk 6.731 (chunk max 0.904, sum 105.674) stitch 0.893 | tree 0.593 resolve 32.653 | packsum 18.019 (wait 0.000) | sort 0.602 write 0.992 | total 42.941 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 4519778 inflated 2521 near 0 probe_t 0.131 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 7309 MB 24.51
+## pidx-rs T=16 linux --sha1=dc-rs load=12.99
+  pidx T=16 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=256 probes=4519778 fixups=1
+    map 0.453 | pass1 walk 6.451 (chunk max 0.720, sum 101.165) stitch 0.794 | tree 0.708 resolve 22.716 | packsum 10.303 (wait 0.000) | sort 0.606 write 0.994 | total 32.722 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 4519778 inflated 2521 near 0 probe_t 0.133 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 7309 MB 24.51
+## pidx-gpu-rs T=16 linux --gpu --sha1=dc-rs load=16.07
+    gpu-plan: foot 0.412 batch 0.237 bucket 0.051 sort 0.192 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.146 plan 0.892 alloc 0.124 prep 0.821 h2d 0.606 (5.0 GB) [inflate 1.163 apply 1.794 sha 3.067 GPU-s] fin 5.984 out 0.250 (d2h 0.8 GB, cpu sha1dc 0.187, wait 0.062) | 161.5 GB reconstructed
+  pidx T=16 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=256 probes=4519778 fixups=1
+    map 0.454 | pass1 walk 6.420 (chunk max 0.723, sum 100.836) stitch 0.847 | tree 0.751 resolve 9.722 | packsum 10.365 (wait 0.000) | sort 0.731 write 0.990 | total 19.913 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 4519778 inflated 2521 near 0 probe_t 0.133 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 7309 MB 24.51
+## git dc T=16 linux load=16.36
+   0.00 start Indexing objects
+ 132.04 Indexing objects: 100% (12036660/12036660), done.
+ 133.20 start Resolving deltas
+ 177.64 Resolving deltas: 100% (9764021/9764021), done.
+ 200.36 start TOTAL 200.38 s RSS 1336924 KB
+ 200.36 end
+## pidx T=32 linux --sha1=dc load=11.13
+  pidx T=32 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=512 probes=6907477 fixups=1
+    map 0.458 | pass1 walk 3.913 (chunk max 0.629, sum 121.904) stitch 0.588 | tree 0.437 resolve 23.696 | packsum 18.819 (wait 0.000) | sort 0.551 write 0.973 | total 30.615 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 511 resync 0 discarded 0 empty 1 (no candidate 0) | probes 6907477 inflated 4277 near 0 probe_t 0.223 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 3230 MB 12.23
+## pidx-rs T=32 linux --sha1=dc-rs load=16.96
+  pidx T=32 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=512 probes=6907477 fixups=1
+    map 0.453 | pass1 walk 3.722 (chunk max 0.468, sum 115.402) stitch 0.595 | tree 0.414 resolve 18.501 | packsum 12.226 (wait 0.000) | sort 0.557 write 0.978 | total 25.220 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 511 resync 0 discarded 0 empty 1 (no candidate 0) | probes 6907477 inflated 4277 near 0 probe_t 0.228 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 3230 MB 12.23
+## pidx-gpu-rs T=32 linux --gpu --sha1=dc-rs load=20.96
+    gpu-plan: foot 0.348 batch 0.236 bucket 0.040 sort 0.177 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.206 plan 0.801 alloc 0.121 prep 0.720 h2d 0.610 (5.0 GB) [inflate 1.157 apply 1.791 sha 3.066 GPU-s] fin 5.962 out 0.263 (d2h 0.8 GB, cpu sha1dc 0.201, wait 0.062) | 161.5 GB reconstructed
+  pidx T=32 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=512 probes=6907477 fixups=1
+    map 0.457 | pass1 walk 3.688 (chunk max 0.472, sum 115.713) stitch 0.476 | tree 0.639 resolve 9.530 | packsum 12.334 (wait 0.000) | sort 0.621 write 1.062 | total 16.474 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 511 resync 0 discarded 0 empty 1 (no candidate 0) | probes 6907477 inflated 4277 near 0 probe_t 0.235 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 3230 MB 12.23
+## git dc T=32 linux load=19.81
+   0.00 start Indexing objects
+ 131.96 Indexing objects: 100% (12036660/12036660), done.
+ 133.11 start Resolving deltas
+ 165.86 Resolving deltas: 100% (9764021/9764021), done.
+ 189.40 start TOTAL 189.42 s RSS 1518680 KB
+ 189.40 end
+## pidx T=64 linux --sha1=dc load=12.98
+  pidx T=64 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=1024 probes=11187603 fixups=1
+    map 0.455 | pass1 walk 3.171 (chunk max 0.571, sum 197.998) stitch 0.454 | tree 0.362 resolve 24.882 | packsum 30.469 (wait 1.601) | sort 0.676 write 1.035 | total 32.634 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 0 discarded 0 empty 1 (no candidate 0) | probes 11187603 inflated 7625 near 0 probe_t 0.629 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 728 MB 6.09
+## pidx-rs T=64 linux --sha1=dc-rs load=32.10
+  pidx T=64 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=1024 probes=11187603 fixups=1
+    map 0.453 | pass1 walk 2.904 (chunk max 0.470, sum 180.987) stitch 0.406 | tree 0.367 resolve 21.347 | packsum 17.014 (wait 0.000) | sort 0.634 write 1.000 | total 27.111 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 0 discarded 0 empty 1 (no candidate 0) | probes 11187603 inflated 7625 near 0 probe_t 0.701 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 728 MB 6.09
+## pidx-gpu-rs T=64 linux --gpu --sha1=dc-rs load=39.81
+    gpu-plan: foot 1.262 batch 0.229 bucket 0.085 sort 0.238 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.874 plan 1.815 alloc 0.171 prep 0.956 h2d 0.626 (5.0 GB) [inflate 1.162 apply 1.792 sha 3.067 GPU-s] fin 6.122 out 0.312 (d2h 0.8 GB, cpu sha1dc 0.249, wait 0.062) | 161.5 GB reconstructed
+  pidx T=64 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=1024 probes=11187603 fixups=1
+    map 0.457 | pass1 walk 3.019 (chunk max 0.487, sum 188.237) stitch 0.420 | tree 0.729 resolve 11.070 | packsum 12.098 (wait 0.000) | sort 0.580 write 1.150 | total 17.426 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 0 discarded 0 empty 1 (no candidate 0) | probes 11187603 inflated 7625 near 0 probe_t 0.865 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 728 MB 6.09
+## git dc T=64 linux load=38.82
+   0.00 start Indexing objects
+ 132.01 Indexing objects: 100% (12036660/12036660), done.
+ 133.18 start Resolving deltas
+ 165.96 Resolving deltas: 100% (9764021/9764021), done.
+ 189.53 start TOTAL 189.55 s RSS 1737248 KB
+ 189.53 end
+#### rep 3
+## pidx T=1 git --sha1=dc load=22.48
+  pidx T=1 sha1=dc mode=tree objects=425012 deltas=322054 chunks=1 probes=0 fixups=0
+    map 0.028 | pass1 walk 4.194 (chunk max 4.194, sum 4.194) stitch 0.025 | tree 0.047 resolve 25.275 | packsum 0.900 (wait 0.000) | sort 0.070 write 0.051 | total 29.689 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=1 git --sha1=dc-rs load=15.80
+  pidx T=1 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=1 probes=0 fixups=0
+    map 0.032 | pass1 walk 4.035 (chunk max 4.035, sum 4.035) stitch 0.025 | tree 0.049 resolve 16.795 | packsum 0.526 (wait 0.000) | sort 0.071 write 0.052 | total 21.059 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=1 git --gpu --gpu-min 0 --sha1=dc-rs load=12.73
+    gpu-plan: foot 0.163 batch 0.071 bucket 0.007 sort 0.026 ringwait 0.192
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.143 plan 0.268 alloc 0.008 prep 0.060 h2d 0.114 (0.3 GB) [inflate 0.067 apply 0.175 sha 0.244 GPU-s] fin 0.267 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=1 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=1 probes=0 fixups=0
+    map 0.026 | pass1 walk 4.049 (chunk max 4.048, sum 4.048) stitch 0.026 | tree 0.050 resolve 1.153 | packsum 0.529 (wait 0.000) | sort 0.070 write 0.050 | total 5.425 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=1 git load=12.20
+   0.00 start Indexing objects
+   5.40 Indexing objects: 100% (425012/425012), done.
+   5.43 start Resolving deltas
+  32.40 Resolving deltas: 100% (322054/322054), done.
+  33.05 start TOTAL 33.07 s RSS 49012 KB
+  33.05 end
+## pidx T=2 git --sha1=dc load=9.28
+  pidx T=2 sha1=dc mode=tree objects=425012 deltas=322054 chunks=32 probes=348004 fixups=0
+    map 0.031 | pass1 walk 2.181 (chunk max 0.222, sum 4.243) stitch 0.020 | tree 0.037 resolve 12.730 | packsum 0.906 (wait 0.000) | sort 0.045 write 0.041 | total 15.085 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 348004 inflated 223 near 0 probe_t 0.017 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=2 git --sha1=dc-rs load=8.78
+  pidx T=2 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=32 probes=348004 fixups=0
+    map 0.030 | pass1 walk 2.104 (chunk max 0.214, sum 4.108) stitch 0.020 | tree 0.035 resolve 8.382 | packsum 0.526 (wait 0.000) | sort 0.044 write 0.040 | total 10.656 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 348004 inflated 223 near 0 probe_t 0.017 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=2 git --gpu --gpu-min 0 --sha1=dc-rs load=8.35
+    gpu-plan: foot 0.477 batch 0.006 bucket 0.004 sort 0.012 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.138 plan 0.499 alloc 0.004 prep 0.045 h2d 0.071 (0.3 GB) [inflate 0.067 apply 0.174 sha 0.243 GPU-s] fin 0.258 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=2 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=32 probes=348004 fixups=0
+    map 0.028 | pass1 walk 2.098 (chunk max 0.207, sum 4.097) stitch 0.017 | tree 0.035 resolve 1.122 | packsum 0.528 (wait 0.000) | sort 0.049 write 0.037 | total 3.385 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 348004 inflated 223 near 0 probe_t 0.017 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=2 git load=8.08
+   0.00 start Indexing objects
+   5.41 Indexing objects: 100% (425012/425012), done.
+   5.44 start Resolving deltas
+  19.40 Resolving deltas: 100% (322054/322054), done.
+  19.97 start TOTAL 19.99 s RSS 58304 KB
+  19.97 end
+## pidx T=4 git --sha1=dc load=7.57
+  pidx T=4 sha1=dc mode=tree objects=425012 deltas=322054 chunks=64 probes=870230 fixups=0
+    map 0.031 | pass1 walk 1.116 (chunk max 0.118, sum 4.287) stitch 0.013 | tree 0.020 resolve 6.391 | packsum 0.902 (wait 0.000) | sort 0.033 write 0.033 | total 7.637 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 870230 inflated 515 near 0 probe_t 0.043 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=4 git --sha1=dc-rs load=7.60
+  pidx T=4 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=64 probes=870230 fixups=0
+    map 0.019 | pass1 walk 1.084 (chunk max 0.111, sum 4.176) stitch 0.022 | tree 0.024 resolve 4.245 | packsum 0.526 (wait 0.000) | sort 0.038 write 0.038 | total 5.471 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 870230 inflated 515 near 0 probe_t 0.044 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=4 git --gpu --gpu-min 0 --sha1=dc-rs load=7.64
+    gpu-plan: foot 0.131 batch 0.101 bucket 0.005 sort 0.016 ringwait 0.220
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.137 plan 0.253 alloc 0.008 prep 0.059 h2d 0.052 (0.3 GB) [inflate 0.067 apply 0.171 sha 0.247 GPU-s] fin 0.269 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=4 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=64 probes=870230 fixups=0
+    map 0.029 | pass1 walk 1.108 (chunk max 0.112, sum 4.282) stitch 0.016 | tree 0.029 resolve 1.103 | packsum 0.527 (wait 0.000) | sort 0.037 write 0.036 | total 2.359 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 870230 inflated 515 near 0 probe_t 0.054 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=4 git load=7.58
+   0.00 start Indexing objects
+   5.42 Indexing objects: 100% (425012/425012), done.
+   5.45 start Resolving deltas
+  12.49 Resolving deltas: 100% (322054/322054), done.
+  13.05 start TOTAL 13.07 s RSS 67956 KB
+  13.05 end
+## pidx T=8 git --sha1=dc load=7.43
+  pidx T=8 sha1=dc mode=tree objects=425012 deltas=322054 chunks=128 probes=1390960 fixups=0
+    map 0.032 | pass1 walk 0.585 (chunk max 0.078, sum 4.444) stitch 0.010 | tree 0.018 resolve 3.257 | packsum 0.905 (wait 0.000) | sort 0.033 write 0.033 | total 3.968 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1390960 inflated 903 near 0 probe_t 0.075 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=8 git --sha1=dc-rs load=7.87
+  pidx T=8 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=128 probes=1390960 fixups=0
+    map 0.019 | pass1 walk 0.563 (chunk max 0.065, sum 4.297) stitch 0.009 | tree 0.016 resolve 2.201 | packsum 0.528 (wait 0.000) | sort 0.028 write 0.033 | total 2.870 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1390960 inflated 903 near 0 probe_t 0.075 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=8 git --gpu --gpu-min 0 --sha1=dc-rs load=8.20
+    gpu-plan: foot 0.122 batch 0.109 bucket 0.003 sort 0.015 ringwait 0.200
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.143 plan 0.249 alloc 0.008 prep 0.045 h2d 0.041 (0.3 GB) [inflate 0.067 apply 0.170 sha 0.243 GPU-s] fin 0.281 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=8 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=128 probes=1390960 fixups=0
+    map 0.020 | pass1 walk 0.569 (chunk max 0.065, sum 4.334) stitch 0.009 | tree 0.025 resolve 1.066 | packsum 0.531 (wait 0.000) | sort 0.029 write 0.033 | total 1.750 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1390960 inflated 903 near 0 probe_t 0.076 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=8 git load=8.20
+   0.00 start Indexing objects
+   5.40 Indexing objects: 100% (425012/425012), done.
+   5.43 start Resolving deltas
+   9.08 Resolving deltas: 100% (322054/322054), done.
+   9.67 start TOTAL 9.69 s RSS 92212 KB
+   9.67 end
+## pidx T=16 git --sha1=dc load=8.35
+  pidx T=16 sha1=dc mode=tree objects=425012 deltas=322054 chunks=256 probes=3138714 fixups=0
+    map 0.032 | pass1 walk 0.305 (chunk max 0.042, sum 4.592) stitch 0.009 | tree 0.012 resolve 1.697 | packsum 0.914 (wait 0.000) | sort 0.024 write 0.031 | total 2.110 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 256 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3138714 inflated 1947 near 0 probe_t 0.161 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=16 git --sha1=dc-rs load=9.29
+  pidx T=16 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=256 probes=3138714 fixups=0
+    map 0.029 | pass1 walk 0.304 (chunk max 0.042, sum 4.620) stitch 0.008 | tree 0.013 resolve 1.187 | packsum 0.526 (wait 0.000) | sort 0.031 write 0.031 | total 1.603 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 256 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3138714 inflated 1947 near 0 probe_t 0.165 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=16 git --gpu --gpu-min 0 --sha1=dc-rs load=9.29
+    gpu-plan: foot 0.461 batch 0.009 bucket 0.002 sort 0.008 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.137 plan 0.479 alloc 0.004 prep 0.025 h2d 0.038 (0.3 GB) [inflate 0.067 apply 0.176 sha 0.244 GPU-s] fin 0.268 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=16 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=256 probes=3138714 fixups=0
+    map 0.020 | pass1 walk 0.306 (chunk max 0.040, sum 4.628) stitch 0.007 | tree 0.018 resolve 1.061 | packsum 0.533 (wait 0.000) | sort 0.023 write 0.031 | total 1.465 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 256 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3138714 inflated 1947 near 0 probe_t 0.166 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=16 git load=9.29
+   0.00 start Indexing objects
+   5.42 Indexing objects: 100% (425012/425012), done.
+   5.46 start Resolving deltas
+   7.43 Resolving deltas: 100% (322054/322054), done.
+   8.04 start TOTAL 8.06 s RSS 129180 KB
+   8.04 end
+## pidx T=32 git --sha1=dc load=9.83
+  pidx T=32 sha1=dc mode=tree objects=425012 deltas=322054 chunks=512 probes=5731357 fixups=0
+    map 0.033 | pass1 walk 0.183 (chunk max 0.036, sum 5.382) stitch 0.011 | tree 0.010 resolve 1.077 | packsum 0.925 (wait 0.000) | sort 0.027 write 0.030 | total 1.371 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 512 resync 0 discarded 0 empty 0 (no candidate 0) | probes 5731357 inflated 3750 near 0 probe_t 0.316 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=32 git --sha1=dc-rs load=9.83
+  pidx T=32 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=512 probes=5731357 fixups=0
+    map 0.028 | pass1 walk 0.190 (chunk max 0.033, sum 5.671) stitch 0.010 | tree 0.010 resolve 0.761 | packsum 0.530 (wait 0.000) | sort 0.019 write 0.040 | total 1.057 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 512 resync 0 discarded 0 empty 0 (no candidate 0) | probes 5731357 inflated 3750 near 0 probe_t 0.334 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=32 git --gpu --gpu-min 0 --sha1=dc-rs load=9.83
+    gpu-plan: foot 0.453 batch 0.010 bucket 0.001 sort 0.008 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.158 plan 0.473 alloc 0.005 prep 0.023 h2d 0.041 (0.3 GB) [inflate 0.068 apply 0.175 sha 0.242 GPU-s] fin 0.266 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=32 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=512 probes=5731357 fixups=0
+    map 0.027 | pass1 walk 0.190 (chunk max 0.035, sum 5.615) stitch 0.009 | tree 0.015 resolve 1.054 | packsum 0.611 (wait 0.000) | sort 0.019 write 0.031 | total 1.345 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 512 resync 0 discarded 0 empty 0 (no candidate 0) | probes 5731357 inflated 3750 near 0 probe_t 0.324 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=32 git load=9.60
+   0.00 start Indexing objects
+   5.41 Indexing objects: 100% (425012/425012), done.
+   5.44 start Resolving deltas
+   6.75 Resolving deltas: 100% (322054/322054), done.
+   7.32 start TOTAL 7.33 s RSS 180676 KB
+   7.32 end
+## pidx T=64 git --sha1=dc load=9.23
+  pidx T=64 sha1=dc mode=tree objects=425012 deltas=322054 chunks=1024 probes=12006145 fixups=1
+    map 0.029 | pass1 walk 0.219 (chunk max 0.058, sum 12.133) stitch 0.032 | tree 0.034 resolve 1.021 | packsum 1.403 (wait 0.097) | sort 0.043 write 0.062 | total 1.536 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 1 discarded 0 empty 0 (no candidate 0) | probes 12006145 inflated 7610 near 0 probe_t 1.363 | bogus objs 1 MB 0.00 waste_t 0.000 | rewalk objs 1 MB 0.00
+## pidx-rs T=64 git --sha1=dc-rs load=9.23
+  pidx T=64 sha1=dc-rs mode=tree objects=425012 deltas=322054 chunks=1024 probes=12006145 fixups=1
+    map 0.030 | pass1 walk 0.214 (chunk max 0.046, sum 11.851) stitch 0.032 | tree 0.035 resolve 0.802 | packsum 0.792 (wait 0.000) | sort 0.039 write 0.065 | total 1.216 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 1 discarded 0 empty 0 (no candidate 0) | probes 12006145 inflated 7610 near 0 probe_t 1.423 | bogus objs 1 MB 0.00 waste_t 0.000 | rewalk objs 1 MB 0.00
+## pidx-gpu-rs T=64 git --gpu --gpu-min 0 --sha1=dc-rs load=14.10
+    gpu-plan: foot 1.019 batch 0.009 bucket 0.013 sort 0.012 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 1 (budget 42.8 GB, max 9.05 GB) prewarm 0.307 plan 1.054 alloc 0.006 prep 0.068 h2d 0.043 (0.3 GB) [inflate 0.067 apply 0.168 sha 0.244 GPU-s] fin 0.277 out 0.000 (d2h 0.0 GB, cpu sha1dc 0.000, wait 0.000) | 8.3 GB reconstructed
+  pidx T=64 sha1=dc-rs mode=gpu objects=425012 deltas=322054 chunks=1024 probes=12006145 fixups=1
+    map 0.026 | pass1 walk 0.224 (chunk max 0.049, sum 12.543) stitch 0.032 | tree 0.039 resolve 1.700 | packsum 0.619 (wait 0.000) | sort 0.034 write 0.056 | total 2.111 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 1 discarded 0 empty 0 (no candidate 0) | probes 12006145 inflated 7610 near 0 probe_t 1.524 | bogus objs 1 MB 0.00 waste_t 0.000 | rewalk objs 1 MB 0.00
+## git dc T=64 git load=14.10
+   0.00 start Indexing objects
+   5.38 Indexing objects: 100% (425012/425012), done.
+   5.41 start Resolving deltas
+   6.63 Resolving deltas: 100% (322054/322054), done.
+   7.24 start TOTAL 7.27 s RSS 233880 KB
+   7.24 end
+## pidx T=1 llvm --sha1=dc load=17.82
+  pidx T=1 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=1 probes=0 fixups=0
+    map 0.301 | pass1 walk 64.713 (chunk max 64.713, sum 64.713) stitch 0.436 | tree 1.936 resolve 503.775 | packsum 11.012 (wait 0.000) | sort 1.698 write 1.244 | total 574.103 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=1 llvm --sha1=dc-rs load=5.29
+  pidx T=1 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=1 probes=0 fixups=0
+    map 0.310 | pass1 walk 58.871 (chunk max 58.871, sum 58.871) stitch 0.420 | tree 1.961 resolve 324.773 | packsum 6.331 (wait 0.000) | sort 1.705 write 1.245 | total 389.284 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=1 llvm --gpu --sha1=dc-rs load=5.54
+    gpu-plan: foot 1.252 batch 0.116 bucket 0.175 sort 0.640 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.136 plan 2.184 alloc 0.057 prep 2.141 h2d 1.558 (3.3 GB) [inflate 1.841 apply 3.781 sha 3.267 GPU-s] fin 7.051 out 17.063 (d2h 10.3 GB, cpu sha1dc 16.270, wait 0.785) | 171.0 GB reconstructed
+  pidx T=1 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=1 probes=0 fixups=0
+    map 0.290 | pass1 walk 58.844 (chunk max 58.844, sum 58.844) stitch 0.502 | tree 2.001 resolve 32.323 | packsum 6.378 (wait 0.000) | sort 1.779 write 1.238 | total 96.979 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=1 llvm load=5.47
+   0.00 start Indexing objects
+  81.32 Indexing objects: 100% (7672362/7672362), done.
+  82.21 start Resolving deltas
+ 619.39 Resolving deltas: 100% (6234208/6234208), done.
+ 632.09 start TOTAL 632.11 s RSS 713152 KB
+ 632.09 end
+## pidx T=2 llvm --sha1=dc load=5.22
+  pidx T=2 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=32 probes=11222952 fixups=0
+    map 0.318 | pass1 walk 33.190 (chunk max 3.767, sum 65.350) stitch 0.289 | tree 1.136 resolve 261.839 | packsum 11.031 (wait 0.000) | sort 1.054 write 0.914 | total 298.739 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 11222952 inflated 4251 near 0 probe_t 0.195 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=2 llvm --sha1=dc-rs load=6.21
+  pidx T=2 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=32 probes=11222952 fixups=0
+    map 0.293 | pass1 walk 30.139 (chunk max 3.101, sum 59.519) stitch 0.258 | tree 1.153 resolve 169.305 | packsum 6.380 (wait 0.000) | sort 1.051 write 0.889 | total 203.088 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 11222952 inflated 4251 near 0 probe_t 0.196 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=2 llvm --gpu --sha1=dc-rs load=6.32
+    gpu-plan: foot 1.031 batch 0.122 bucket 0.109 sort 0.330 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.143 plan 1.592 alloc 0.057 prep 1.738 h2d 0.893 (3.3 GB) [inflate 1.843 apply 3.781 sha 3.274 GPU-s] fin 7.048 out 9.158 (d2h 10.3 GB, cpu sha1dc 8.366, wait 0.785) | 171.0 GB reconstructed
+  pidx T=2 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=32 probes=11222952 fixups=0
+    map 0.291 | pass1 walk 30.135 (chunk max 3.104, sum 59.511) stitch 0.274 | tree 1.173 resolve 22.742 | packsum 6.372 (wait 0.000) | sort 1.043 write 0.904 | total 56.561 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 11222952 inflated 4251 near 0 probe_t 0.196 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=2 llvm load=6.18
+   0.00 start Indexing objects
+  81.26 Indexing objects: 100% (7672362/7672362), done.
+  82.00 start Resolving deltas
+ 354.91 Resolving deltas: 100% (6234208/6234208), done.
+ 367.36 start TOTAL 367.39 s RSS 833632 KB
+ 367.36 end
+## pidx T=4 llvm --sha1=dc load=6.56
+  pidx T=4 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=64 probes=17141102 fixups=0
+    map 0.321 | pass1 walk 17.044 (chunk max 2.014, sum 65.471) stitch 0.159 | tree 0.879 resolve 135.708 | packsum 11.018 (wait 0.000) | sort 0.665 write 0.729 | total 155.506 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 17141102 inflated 6420 near 0 probe_t 0.312 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=4 llvm --sha1=dc-rs load=7.85
+  pidx T=4 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=64 probes=17141102 fixups=0
+    map 0.294 | pass1 walk 15.610 (chunk max 1.659, sum 60.169) stitch 0.150 | tree 0.904 resolve 87.961 | packsum 6.446 (wait 0.000) | sort 0.665 write 0.716 | total 106.300 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 17141102 inflated 6420 near 0 probe_t 0.317 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=4 llvm --gpu --sha1=dc-rs load=8.08
+    gpu-plan: foot 0.623 batch 0.137 bucket 0.075 sort 0.179 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.154 plan 1.014 alloc 0.072 prep 1.819 h2d 0.605 (3.3 GB) [inflate 1.825 apply 3.783 sha 3.237 GPU-s] fin 7.181 out 5.175 (d2h 10.3 GB, cpu sha1dc 4.382, wait 0.785) | 171.0 GB reconstructed
+  pidx T=4 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=64 probes=17141102 fixups=0
+    map 0.289 | pass1 walk 15.511 (chunk max 1.645, sum 59.906) stitch 0.180 | tree 1.102 resolve 18.131 | packsum 6.358 (wait 0.000) | sort 0.759 write 0.806 | total 36.776 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 17141102 inflated 6420 near 0 probe_t 0.316 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=4 llvm load=7.97
+   0.00 start Indexing objects
+  81.31 Indexing objects: 100% (7672362/7672362), done.
+  82.10 start Resolving deltas
+ 222.88 Resolving deltas: 100% (6234208/6234208), done.
+ 236.92 start TOTAL 236.94 s RSS 869716 KB
+ 236.92 end
+## pidx T=8 llvm --sha1=dc load=7.78
+  pidx T=8 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=128 probes=19373166 fixups=0
+    map 0.295 | pass1 walk 8.725 (chunk max 1.043, sum 65.646) stitch 0.166 | tree 0.617 resolve 72.540 | packsum 11.050 (wait 0.000) | sort 0.463 write 0.677 | total 83.483 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 19373166 inflated 7400 near 0 probe_t 0.372 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=8 llvm --sha1=dc-rs load=10.67
+  pidx T=8 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=128 probes=19373166 fixups=0
+    map 0.292 | pass1 walk 8.029 (chunk max 0.865, sum 60.686) stitch 0.149 | tree 0.651 resolve 46.472 | packsum 6.336 (wait 0.000) | sort 0.527 write 0.687 | total 56.807 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 19373166 inflated 7400 near 0 probe_t 0.378 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=8 llvm --gpu --sha1=dc-rs load=11.59
+    gpu-plan: foot 0.470 batch 0.134 bucket 0.055 sort 0.094 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.143 plan 0.753 alloc 0.070 prep 0.920 h2d 0.454 (3.3 GB) [inflate 1.828 apply 3.784 sha 3.228 GPU-s] fin 7.202 out 3.226 (d2h 10.3 GB, cpu sha1dc 2.434, wait 0.784) | 171.0 GB reconstructed
+  pidx T=8 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=128 probes=19373166 fixups=0
+    map 0.288 | pass1 walk 7.991 (chunk max 0.860, sum 60.497) stitch 0.174 | tree 0.805 resolve 14.903 | packsum 6.358 (wait 0.000) | sort 0.515 write 0.622 | total 25.298 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 19373166 inflated 7400 near 0 probe_t 0.374 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=8 llvm load=10.09
+   0.00 start Indexing objects
+  79.49 Indexing objects: 100% (7672362/7672362), done.
+  80.20 start Resolving deltas
+ 152.51 Resolving deltas: 100% (6234208/6234208), done.
+ 164.92 start TOTAL 164.94 s RSS 1045288 KB
+ 164.92 end
+## pidx T=16 llvm --sha1=dc load=8.45
+  pidx T=16 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=256 probes=30218192 fixups=1
+    map 0.291 | pass1 walk 4.428 (chunk max 0.546, sum 66.034) stitch 0.379 | tree 0.417 resolve 37.770 | packsum 11.057 (wait 0.000) | sort 0.369 write 0.609 | total 44.262 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 30218192 inflated 11577 near 0 probe_t 0.617 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 6244 MB 13.69
+## pidx-rs T=16 llvm --sha1=dc-rs load=13.44
+  pidx T=16 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=256 probes=30218192 fixups=1
+    map 0.293 | pass1 walk 4.149 (chunk max 0.467, sum 62.586) stitch 0.339 | tree 0.414 resolve 25.268 | packsum 6.339 (wait 0.000) | sort 0.401 write 0.611 | total 31.475 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 30218192 inflated 11577 near 0 probe_t 0.624 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 6244 MB 13.69
+## pidx-gpu-rs T=16 llvm --gpu --sha1=dc-rs load=14.96
+    gpu-plan: foot 0.369 batch 0.140 bucket 0.039 sort 0.076 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.149 plan 0.625 alloc 0.074 prep 0.798 h2d 0.440 (3.3 GB) [inflate 1.815 apply 3.768 sha 3.256 GPU-s] fin 7.315 out 2.230 (d2h 10.3 GB, cpu sha1dc 1.438, wait 0.784) | 171.0 GB reconstructed
+  pidx T=16 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=256 probes=30218192 fixups=1
+    map 0.290 | pass1 walk 4.153 (chunk max 0.458, sum 62.542) stitch 0.405 | tree 0.637 resolve 13.759 | packsum 6.363 (wait 0.000) | sort 0.356 write 0.594 | total 20.194 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 30218192 inflated 11577 near 0 probe_t 0.622 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 6244 MB 13.69
+## git dc T=16 llvm load=12.91
+   0.00 start Indexing objects
+  79.38 Indexing objects: 100% (7672362/7672362), done.
+  80.08 start Resolving deltas
+ 121.34 Resolving deltas: 100% (6234208/6234208), done.
+ 134.63 start TOTAL 134.65 s RSS 1235920 KB
+ 134.63 end
+## pidx T=32 llvm --sha1=dc load=11.86
+  pidx T=32 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=512 probes=48738853 fixups=2
+    map 0.302 | pass1 walk 2.473 (chunk max 0.479, sum 74.055) stitch 0.419 | tree 0.284 resolve 22.228 | packsum 11.397 (wait 0.000) | sort 0.450 write 0.622 | total 26.779 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 509 resync 0 discarded 0 empty 3 (no candidate 1) | probes 48738853 inflated 18730 near 0 probe_t 1.120 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-rs T=32 llvm --sha1=dc-rs load=19.83
+  pidx T=32 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=512 probes=48738853 fixups=2
+    map 0.288 | pass1 walk 2.361 (chunk max 0.410, sum 71.471) stitch 0.396 | tree 0.304 resolve 16.582 | packsum 6.356 (wait 0.000) | sort 0.379 write 0.609 | total 20.919 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 509 resync 0 discarded 0 empty 3 (no candidate 1) | probes 48738853 inflated 18730 near 0 probe_t 1.273 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-gpu-rs T=32 llvm --gpu --sha1=dc-rs load=23.33
+    gpu-plan: foot 0.333 batch 0.210 bucket 0.028 sort 0.069 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.164 plan 0.639 alloc 0.076 prep 0.581 h2d 0.437 (3.3 GB) [inflate 1.804 apply 3.777 sha 3.264 GPU-s] fin 7.379 out 1.910 (d2h 10.3 GB, cpu sha1dc 1.118, wait 0.782) | 171.0 GB reconstructed
+  pidx T=32 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=512 probes=48738853 fixups=2
+    map 0.289 | pass1 walk 2.347 (chunk max 0.413, sum 71.076) stitch 0.379 | tree 0.409 resolve 13.300 | packsum 6.324 (wait 0.000) | sort 0.344 write 0.587 | total 17.657 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 509 resync 0 discarded 0 empty 3 (no candidate 1) | probes 48738853 inflated 18730 near 0 probe_t 1.246 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## git dc T=32 llvm load=21.51
+   0.00 start Indexing objects
+  79.56 Indexing objects: 100% (7672362/7672362), done.
+  80.26 start Resolving deltas
+ 108.63 Resolving deltas: 100% (6234208/6234208), done.
+ 122.35 start TOTAL 122.37 s RSS 1693216 KB
+ 122.35 end
+## pidx T=64 llvm --sha1=dc load=14.76
+  pidx T=64 sha1=dc mode=tree objects=7672362 deltas=6234208 chunks=1024 probes=81156467 fixups=2
+    map 0.291 | pass1 walk 2.014 (chunk max 0.704, sum 119.994) stitch 0.458 | tree 0.260 resolve 22.544 | packsum 19.654 (wait 0.000) | sort 0.441 write 0.710 | total 26.718 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1014 resync 0 discarded 0 empty 10 (no candidate 8) | probes 81156467 inflated 31953 near 0 probe_t 2.792 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-rs T=64 llvm --sha1=dc-rs load=28.33
+  pidx T=64 sha1=dc-rs mode=tree objects=7672362 deltas=6234208 chunks=1024 probes=81156467 fixups=2
+    map 0.290 | pass1 walk 1.865 (chunk max 0.695, sum 111.773) stitch 0.413 | tree 0.276 resolve 18.612 | packsum 11.110 (wait 0.000) | sort 0.402 write 0.663 | total 22.520 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1014 resync 0 discarded 0 empty 10 (no candidate 8) | probes 81156467 inflated 31953 near 0 probe_t 2.940 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## pidx-gpu-rs T=64 llvm --gpu --sha1=dc-rs load=38.31
+    gpu-plan: foot 1.269 batch 0.152 bucket 0.039 sort 0.082 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.565 plan 1.542 alloc 0.084 prep 0.712 h2d 0.445 (3.3 GB) [inflate 1.812 apply 3.786 sha 3.223 GPU-s] fin 7.237 out 1.931 (d2h 10.3 GB, cpu sha1dc 1.138, wait 0.781) | 171.0 GB reconstructed
+  pidx T=64 sha1=dc-rs mode=gpu objects=7672362 deltas=6234208 chunks=1024 probes=81156467 fixups=2
+    map 0.293 | pass1 walk 1.950 (chunk max 0.756, sum 116.537) stitch 0.412 | tree 0.380 resolve 14.238 | packsum 7.365 (wait 0.000) | sort 0.327 write 0.621 | total 18.219 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1014 resync 0 discarded 0 empty 10 (no candidate 8) | probes 81156467 inflated 31953 near 0 probe_t 2.925 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 2 MB 18.62
+## git dc T=64 llvm load=32.69
+   0.00 start Indexing objects
+  79.33 Indexing objects: 100% (7672362/7672362), done.
+  80.04 start Resolving deltas
+ 107.49 Resolving deltas: 100% (6234208/6234208), done.
+ 120.81 start TOTAL 120.83 s RSS 2293364 KB
+ 120.81 end
+## pidx T=1 linux --sha1=dc load=23.90
+  pidx T=1 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=1 probes=0 fixups=0
+    map 0.454 | pass1 walk 103.303 (chunk max 103.302, sum 103.302) stitch 0.679 | tree 2.934 resolve 470.917 | packsum 17.584 (wait 0.000) | sort 2.742 write 2.003 | total 583.032 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=1 linux --sha1=dc-rs load=4.30
+  pidx T=1 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=1 probes=0 fixups=0
+    map 0.452 | pass1 walk 92.931 (chunk max 92.931, sum 92.931) stitch 0.666 | tree 2.960 resolve 309.346 | packsum 10.215 (wait 0.000) | sort 2.757 write 2.000 | total 411.111 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=1 linux --gpu --sha1=dc-rs load=4.54
+    gpu-plan: foot 1.501 batch 0.178 bucket 0.259 sort 1.192 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.142 plan 3.129 alloc 0.087 prep 1.779 h2d 2.260 (5.0 GB) [inflate 1.168 apply 1.792 sha 3.069 GPU-s] fin 5.624 out 1.321 (d2h 0.8 GB, cpu sha1dc 1.259, wait 0.062) | 161.5 GB reconstructed
+  pidx T=1 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=1 probes=0 fixups=0
+    map 0.460 | pass1 walk 92.792 (chunk max 92.792, sum 92.792) stitch 0.746 | tree 3.040 resolve 15.249 | packsum 10.217 (wait 0.000) | sort 2.785 write 2.106 | total 117.177 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=1 linux load=4.41
+   0.00 start Indexing objects
+ 129.51 Indexing objects: 100% (12036660/12036660), done.
+ 130.65 start Resolving deltas
+ 637.45 Resolving deltas: 100% (9764021/9764021), done.
+ 657.41 start TOTAL 657.43 s RSS 1021292 KB
+ 657.41 end
+## pidx T=2 linux --sha1=dc load=4.54
+  pidx T=2 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=32 probes=102427 fixups=0
+    map 0.449 | pass1 walk 52.666 (chunk max 5.174, sum 104.736) stitch 0.450 | tree 1.833 resolve 241.230 | packsum 17.827 (wait 0.000) | sort 1.730 write 1.452 | total 299.810 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 102427 inflated 141 near 0 probe_t 0.004 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=2 linux --sha1=dc-rs load=5.16
+  pidx T=2 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=32 probes=102427 fixups=0
+    map 0.453 | pass1 walk 47.443 (chunk max 4.333, sum 94.359) stitch 0.438 | tree 1.856 resolve 158.437 | packsum 10.269 (wait 0.000) | sort 1.695 write 1.432 | total 211.754 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 102427 inflated 141 near 0 probe_t 0.005 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=2 linux --gpu --sha1=dc-rs load=5.26
+    gpu-plan: foot 0.907 batch 0.179 bucket 0.156 sort 0.608 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.149 plan 1.850 alloc 0.089 prep 1.391 h2d 1.290 (5.0 GB) [inflate 1.158 apply 1.793 sha 3.067 GPU-s] fin 5.641 out 0.743 (d2h 0.8 GB, cpu sha1dc 0.681, wait 0.062) | 161.5 GB reconstructed
+  pidx T=2 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=32 probes=102427 fixups=0
+    map 0.451 | pass1 walk 47.672 (chunk max 4.331, sum 94.758) stitch 0.447 | tree 1.895 resolve 12.044 | packsum 10.388 (wait 0.000) | sort 1.561 write 1.418 | total 65.489 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 32 resync 0 discarded 0 empty 0 (no candidate 0) | probes 102427 inflated 141 near 0 probe_t 0.005 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=2 linux load=5.03
+   0.00 start Indexing objects
+ 129.52 Indexing objects: 100% (12036660/12036660), done.
+ 130.65 start Resolving deltas
+ 390.69 Resolving deltas: 100% (9764021/9764021), done.
+ 412.01 start TOTAL 412.03 s RSS 1031472 KB
+ 412.01 end
+## pidx T=4 linux --sha1=dc load=5.16
+  pidx T=4 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=64 probes=1196064 fixups=0
+    map 0.455 | pass1 walk 26.711 (chunk max 2.856, sum 105.710) stitch 0.262 | tree 1.165 resolve 123.447 | packsum 17.912 (wait 0.000) | sort 1.085 write 1.148 | total 154.274 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1196064 inflated 652 near 0 probe_t 0.025 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=4 linux --sha1=dc-rs load=6.90
+  pidx T=4 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=64 probes=1196064 fixups=0
+    map 0.453 | pass1 walk 24.376 (chunk max 2.358, sum 95.960) stitch 0.258 | tree 1.199 resolve 81.395 | packsum 10.315 (wait 0.000) | sort 1.005 write 1.135 | total 109.821 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1196064 inflated 652 near 0 probe_t 0.025 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=4 linux --gpu --sha1=dc-rs load=6.88
+    gpu-plan: foot 0.642 batch 0.175 bucket 0.098 sort 0.320 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.153 plan 1.236 alloc 0.084 prep 1.038 h2d 0.806 (5.0 GB) [inflate 1.159 apply 1.791 sha 3.067 GPU-s] fin 5.572 out 0.453 (d2h 0.8 GB, cpu sha1dc 0.391, wait 0.062) | 161.5 GB reconstructed
+  pidx T=4 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=64 probes=1196064 fixups=0
+    map 0.451 | pass1 walk 24.452 (chunk max 2.354, sum 96.176) stitch 0.247 | tree 1.231 resolve 10.229 | packsum 10.336 (wait 0.000) | sort 0.958 write 1.107 | total 38.676 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 64 resync 0 discarded 0 empty 0 (no candidate 0) | probes 1196064 inflated 652 near 0 probe_t 0.025 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=4 linux load=6.89
+   0.00 start Indexing objects
+ 128.91 Indexing objects: 100% (12036660/12036660), done.
+ 130.05 start Resolving deltas
+ 263.28 Resolving deltas: 100% (9764021/9764021), done.
+ 283.51 start TOTAL 283.53 s RSS 1087544 KB
+ 283.51 end
+## pidx T=8 linux --sha1=dc load=6.10
+  pidx T=8 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=128 probes=3415757 fixups=0
+    map 0.451 | pass1 walk 13.483 (chunk max 1.527, sum 106.069) stitch 0.207 | tree 0.861 resolve 64.235 | packsum 17.946 (wait 0.000) | sort 0.810 write 1.069 | total 81.117 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3415757 inflated 1643 near 0 probe_t 0.087 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=8 linux --sha1=dc-rs load=9.95
+  pidx T=8 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=128 probes=3415757 fixups=0
+    map 0.447 | pass1 walk 12.463 (chunk max 1.242, sum 97.606) stitch 0.192 | tree 0.823 resolve 42.732 | packsum 10.289 (wait 0.000) | sort 0.733 write 1.084 | total 58.474 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3415757 inflated 1643 near 0 probe_t 0.087 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-gpu-rs T=8 linux --gpu --sha1=dc-rs load=10.75
+    gpu-plan: foot 0.605 batch 0.226 bucket 0.081 sort 0.275 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.148 plan 1.187 alloc 0.120 prep 0.938 h2d 0.639 (5.0 GB) [inflate 1.163 apply 1.794 sha 3.066 GPU-s] fin 5.776 out 0.309 (d2h 0.8 GB, cpu sha1dc 0.246, wait 0.062) | 161.5 GB reconstructed
+  pidx T=8 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=128 probes=3415757 fixups=0
+    map 0.452 | pass1 walk 12.413 (chunk max 1.254, sum 97.384) stitch 0.244 | tree 1.066 resolve 10.014 | packsum 10.335 (wait 0.000) | sort 0.705 write 0.976 | total 25.870 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 128 resync 0 discarded 0 empty 0 (no candidate 0) | probes 3415757 inflated 1643 near 0 probe_t 0.087 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=8 linux load=9.54
+   0.00 start Indexing objects
+ 128.78 Indexing objects: 100% (12036660/12036660), done.
+ 129.92 start Resolving deltas
+ 201.89 Resolving deltas: 100% (9764021/9764021), done.
+ 223.77 start TOTAL 223.80 s RSS 1195156 KB
+ 223.77 end
+## pidx T=16 linux --sha1=dc load=7.80
+  pidx T=16 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=256 probes=4519778 fixups=1
+    map 0.484 | pass1 walk 6.736 (chunk max 0.904, sum 105.700) stitch 0.977 | tree 0.592 resolve 32.772 | packsum 18.012 (wait 0.000) | sort 0.653 write 1.034 | total 43.246 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 4519778 inflated 2521 near 0 probe_t 0.130 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 7309 MB 24.51
+## pidx-rs T=16 linux --sha1=dc-rs load=13.51
+  pidx T=16 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=256 probes=4519778 fixups=1
+    map 0.454 | pass1 walk 6.395 (chunk max 0.724, sum 100.295) stitch 0.826 | tree 0.582 resolve 22.648 | packsum 10.301 (wait 0.000) | sort 0.666 write 0.993 | total 32.565 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 4519778 inflated 2521 near 0 probe_t 0.133 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 7309 MB 24.51
+## pidx-gpu-rs T=16 linux --gpu --sha1=dc-rs load=16.15
+    gpu-plan: foot 0.405 batch 0.236 bucket 0.048 sort 0.194 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.146 plan 0.883 alloc 0.121 prep 0.777 h2d 0.606 (5.0 GB) [inflate 1.169 apply 1.794 sha 3.068 GPU-s] fin 5.894 out 0.248 (d2h 0.8 GB, cpu sha1dc 0.186, wait 0.062) | 161.5 GB reconstructed
+  pidx T=16 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=256 probes=4519778 fixups=1
+    map 0.475 | pass1 walk 6.410 (chunk max 0.771, sum 100.490) stitch 0.773 | tree 0.770 resolve 9.576 | packsum 10.345 (wait 0.000) | sort 0.700 write 1.080 | total 19.785 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 255 resync 0 discarded 0 empty 1 (no candidate 0) | probes 4519778 inflated 2521 near 0 probe_t 0.132 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 7309 MB 24.51
+## git dc T=16 linux load=14.84
+   0.00 start Indexing objects
+ 129.27 Indexing objects: 100% (12036660/12036660), done.
+ 130.41 start Resolving deltas
+ 174.10 Resolving deltas: 100% (9764021/9764021), done.
+ 196.68 start TOTAL 196.71 s RSS 1307488 KB
+ 196.68 end
+## pidx T=32 linux --sha1=dc load=10.30
+  pidx T=32 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=512 probes=6907477 fixups=1
+    map 0.453 | pass1 walk 3.744 (chunk max 0.511, sum 116.884) stitch 0.573 | tree 0.402 resolve 22.559 | packsum 20.017 (wait 0.000) | sort 0.623 write 1.008 | total 29.363 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 511 resync 0 discarded 0 empty 1 (no candidate 0) | probes 6907477 inflated 4277 near 0 probe_t 0.215 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 3230 MB 12.23
+## pidx-rs T=32 linux --sha1=dc-rs load=18.44
+  pidx T=32 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=512 probes=6907477 fixups=1
+    map 0.453 | pass1 walk 3.636 (chunk max 0.520, sum 113.799) stitch 0.523 | tree 0.448 resolve 17.700 | packsum 12.225 (wait 0.000) | sort 0.573 write 0.957 | total 24.290 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 511 resync 0 discarded 0 empty 1 (no candidate 0) | probes 6907477 inflated 4277 near 0 probe_t 0.229 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 3230 MB 12.23
+## pidx-gpu-rs T=32 linux --gpu --sha1=dc-rs load=24.27
+    gpu-plan: foot 0.366 batch 0.232 bucket 0.042 sort 0.182 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.170 plan 0.823 alloc 0.124 prep 0.723 h2d 0.607 (5.0 GB) [inflate 1.156 apply 1.793 sha 3.067 GPU-s] fin 6.141 out 0.253 (d2h 0.8 GB, cpu sha1dc 0.190, wait 0.062) | 161.5 GB reconstructed
+  pidx T=32 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=512 probes=6907477 fixups=1
+    map 0.446 | pass1 walk 3.668 (chunk max 0.468, sum 114.999) stitch 0.479 | tree 0.621 resolve 9.713 | packsum 10.475 (wait 0.000) | sort 0.586 write 1.036 | total 16.549 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 511 resync 0 discarded 0 empty 1 (no candidate 0) | probes 6907477 inflated 4277 near 0 probe_t 0.229 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 3230 MB 12.23
+## git dc T=32 linux load=23.07
+   0.00 start Indexing objects
+ 128.65 Indexing objects: 100% (12036660/12036660), done.
+ 129.79 start Resolving deltas
+ 162.07 Resolving deltas: 100% (9764021/9764021), done.
+ 184.66 start TOTAL 184.68 s RSS 1459836 KB
+ 184.66 end
+## pidx T=64 linux --sha1=dc load=13.09
+  pidx T=64 sha1=dc mode=tree objects=12036660 deltas=9764021 chunks=1024 probes=11187603 fixups=1
+    map 0.454 | pass1 walk 3.096 (chunk max 0.745, sum 194.078) stitch 0.479 | tree 0.355 resolve 24.114 | packsum 29.227 (wait 1.184) | sort 0.552 write 0.954 | total 31.188 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 0 discarded 0 empty 1 (no candidate 0) | probes 11187603 inflated 7625 near 0 probe_t 0.548 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 728 MB 6.09
+## pidx-rs T=64 linux --sha1=dc-rs load=26.15
+  pidx T=64 sha1=dc-rs mode=tree objects=12036660 deltas=9764021 chunks=1024 probes=11187603 fixups=1
+    map 0.450 | pass1 walk 2.885 (chunk max 0.453, sum 180.870) stitch 0.445 | tree 0.367 resolve 21.630 | packsum 17.108 (wait 0.000) | sort 0.595 write 1.023 | total 27.396 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 0 discarded 0 empty 1 (no candidate 0) | probes 11187603 inflated 7625 near 0 probe_t 0.667 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 728 MB 6.09
+## pidx-gpu-rs T=64 linux --gpu --sha1=dc-rs load=37.53
+    gpu-plan: foot 1.294 batch 0.240 bucket 0.080 sort 0.265 ringwait 0.000
+    gpu: sha1 sha1dc-GPU(hybrid) | gpu: batches 5 (budget 42.8 GB, max 42.76 GB) prewarm 0.790 plan 1.879 alloc 0.153 prep 0.907 h2d 0.712 (5.0 GB) [inflate 1.158 apply 1.793 sha 3.067 GPU-s] fin 6.027 out 0.308 (d2h 0.8 GB, cpu sha1dc 0.246, wait 0.062) | 161.5 GB reconstructed
+  pidx T=64 sha1=dc-rs mode=gpu objects=12036660 deltas=9764021 chunks=1024 probes=11187603 fixups=1
+    map 0.475 | pass1 walk 2.962 (chunk max 0.456, sum 184.925) stitch 0.397 | tree 0.669 resolve 11.039 | packsum 11.952 (wait 0.000) | sort 0.561 write 1.006 | total 17.108 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1023 resync 0 discarded 0 empty 1 (no candidate 0) | probes 11187603 inflated 7625 near 0 probe_t 0.791 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 728 MB 6.09
+## git dc T=64 linux load=30.32
+   0.00 start Indexing objects
+ 128.99 Indexing objects: 100% (12036660/12036660), done.
+ 130.13 start Resolving deltas
+ 161.62 Resolving deltas: 100% (9764021/9764021), done.
+ 184.04 start TOTAL 184.06 s RSS 1716648 KB
+ 184.04 end

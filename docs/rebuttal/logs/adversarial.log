@@ -1,0 +1,186 @@
+## git dc T=32 fakechain load=11.71
+   0.01 start Indexing objects
+   7.09 Indexing objects: 100% (17891/17891), done.
+   7.21 start TOTAL 7.21 s RSS 5696 KB
+   7.21 end
+## pidx T=1 fakechain --sha1=dc load=10.92
+  pidx T=1 sha1=dc mode=tree objects=17891 deltas=0 chunks=1 probes=0 fixups=0
+    map 0.067 | pass1 walk 3.971 (chunk max 3.971, sum 3.971) stitch 0.001 | tree 0.000 resolve 0.000 | packsum 2.800 (wait 0.000) | sort 0.002 write 0.003 | total 4.044 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx T=32 fakechain --sha1=dc load=10.92
+  pidx T=32 sha1=dc mode=tree objects=17891 deltas=0 chunks=512 probes=1020511 fixups=499
+    map 0.081 | pass1 walk 0.169 (chunk max 0.029, sum 5.032) stitch 4.010 | tree 0.000 resolve 0.000 | packsum 2.852 (wait 0.000) | sort 0.001 write 0.004 | total 4.265 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 12 discarded 499 empty 0 (no candidate 0) | probes 1020511 inflated 1544 near 0 probe_t 0.013 | bogus objs 260714 MB 998.67 waste_t 4.897 | rewalk objs 17448 MB 998.62
+## pidx-rs T=32 fakechain --sha1=dc-rs load=10.52
+  pidx T=32 sha1=dc-rs mode=tree objects=17891 deltas=0 chunks=512 probes=1020511 fixups=499
+    map 0.083 | pass1 walk 0.139 (chunk max 0.022, sum 4.251) stitch 2.969 | tree 0.000 resolve 0.000 | packsum 1.572 (wait 0.000) | sort 0.001 write 0.004 | total 3.196 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 12 discarded 499 empty 0 (no candidate 0) | probes 1020511 inflated 1544 near 0 probe_t 0.015 | bogus objs 260714 MB 998.67 waste_t 4.137 | rewalk objs 17448 MB 998.62
+## git dc T=32 oneblob_rand load=10.08
+   7.47 start Indexing objects
+   7.47 Indexing objects: 100% (1/1), done.
+   7.67 start TOTAL 7.70 s RSS 4720 KB
+   7.67 end
+## pidx T=1 oneblob_rand --sha1=dc load=9.37
+  pidx T=1 sha1=dc mode=tree objects=1 deltas=0 chunks=1 probes=0 fixups=0
+    map 0.091 | pass1 walk 3.068 (chunk max 3.068, sum 3.068) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 2.924 (wait 0.000) | sort 0.000 write 0.093 | total 3.252 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx T=32 oneblob_rand --sha1=dc load=9.37
+  pidx T=32 sha1=dc mode=tree objects=1 deltas=0 chunks=512 probes=1069498347 fixups=0
+    map 0.115 | pass1 walk 3.139 (chunk max 3.134, sum 25.439) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 2.949 (wait 0.000) | sort 0.000 write 0.004 | total 3.259 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 509) | probes 1069498347 inflated 385817 near 0 probe_t 20.408 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=32 oneblob_rand --sha1=dc-rs load=9.42
+  pidx T=32 sha1=dc-rs mode=tree objects=1 deltas=0 chunks=512 probes=1069498347 fixups=0
+    map 0.101 | pass1 walk 1.964 (chunk max 1.961, sum 24.611) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 1.958 (wait 0.000) | sort 0.000 write 0.004 | total 2.070 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 509) | probes 1069498347 inflated 385817 near 0 probe_t 21.291 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=32 oneblob_text load=9.42
+   7.22 start Indexing objects
+   7.22 Indexing objects: 100% (1/1), done.
+   7.51 start TOTAL 7.53 s RSS 4608 KB
+   7.51 end
+## pidx T=1 oneblob_text --sha1=dc load=9.13
+  pidx T=1 sha1=dc mode=tree objects=1 deltas=0 chunks=1 probes=0 fixups=0
+    map 0.028 | pass1 walk 3.201 (chunk max 3.201, sum 3.201) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 0.658 (wait 0.000) | sort 0.000 write 0.004 | total 3.233 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx T=32 oneblob_text --sha1=dc load=9.13
+  pidx T=32 sha1=dc mode=tree objects=1 deltas=0 chunks=512 probes=234743161 fixups=0
+    map 0.024 | pass1 walk 3.259 (chunk max 3.256, sum 7.852) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 0.717 (wait 0.000) | sort 0.000 write 0.002 | total 3.284 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 511) | probes 234743161 inflated 86434 near 0 probe_t 4.596 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=32 oneblob_text --sha1=dc-rs load=12.48
+  pidx T=32 sha1=dc-rs mode=tree objects=1 deltas=0 chunks=512 probes=234743161 fixups=0
+    map 0.017 | pass1 walk 3.292 (chunk max 3.290, sum 7.937) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 0.460 (wait 0.000) | sort 0.000 write 0.004 | total 3.314 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 511) | probes 234743161 inflated 86434 near 0 probe_t 4.647 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=32 fakechain load=12.20
+   0.00 start Indexing objects
+   7.08 Indexing objects: 100% (17891/17891), done.
+   7.33 start TOTAL 7.35 s RSS 5736 KB
+   7.33 end
+## pidx T=1 fakechain --sha1=dc load=12.35
+  pidx T=1 sha1=dc mode=tree objects=17891 deltas=0 chunks=1 probes=0 fixups=0
+    map 0.082 | pass1 walk 4.043 (chunk max 4.043, sum 4.043) stitch 0.001 | tree 0.000 resolve 0.000 | packsum 2.867 (wait 0.000) | sort 0.002 write 0.003 | total 4.132 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx T=32 fakechain --sha1=dc load=12.08
+  pidx T=32 sha1=dc mode=tree objects=17891 deltas=0 chunks=512 probes=1020511 fixups=499
+    map 0.081 | pass1 walk 0.171 (chunk max 0.029, sum 5.097) stitch 4.011 | tree 0.000 resolve 0.000 | packsum 2.832 (wait 0.000) | sort 0.001 write 0.004 | total 4.269 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 12 discarded 499 empty 0 (no candidate 0) | probes 1020511 inflated 1544 near 0 probe_t 0.013 | bogus objs 260714 MB 998.67 waste_t 4.952 | rewalk objs 17448 MB 998.62
+## pidx-rs T=32 fakechain --sha1=dc-rs load=11.67
+  pidx T=32 sha1=dc-rs mode=tree objects=17891 deltas=0 chunks=512 probes=1020511 fixups=499
+    map 0.080 | pass1 walk 0.137 (chunk max 0.021, sum 4.148) stitch 2.893 | tree 0.000 resolve 0.000 | packsum 1.651 (wait 0.000) | sort 0.001 write 0.004 | total 3.115 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 12 discarded 499 empty 0 (no candidate 0) | probes 1020511 inflated 1544 near 0 probe_t 0.015 | bogus objs 260714 MB 998.67 waste_t 4.037 | rewalk objs 17448 MB 998.62
+## git dc T=32 oneblob_rand load=11.14
+   7.54 start Indexing objects
+   7.54 Indexing objects: 100% (1/1), done.
+   7.88 start TOTAL 7.90 s RSS 4696 KB
+   7.88 end
+## pidx T=1 oneblob_rand --sha1=dc load=10.65
+  pidx T=1 sha1=dc mode=tree objects=1 deltas=0 chunks=1 probes=0 fixups=0
+    map 0.106 | pass1 walk 3.090 (chunk max 3.090, sum 3.090) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 2.949 (wait 0.000) | sort 0.000 write 0.002 | total 3.198 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx T=32 oneblob_rand --sha1=dc load=10.83
+  pidx T=32 sha1=dc mode=tree objects=1 deltas=0 chunks=512 probes=1069498347 fixups=0
+    map 0.112 | pass1 walk 3.088 (chunk max 3.083, sum 25.361) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 3.021 (wait 0.000) | sort 0.000 write 0.004 | total 3.204 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 509) | probes 1069498347 inflated 385817 near 0 probe_t 20.507 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=32 oneblob_rand --sha1=dc-rs load=10.61
+  pidx T=32 sha1=dc-rs mode=tree objects=1 deltas=0 chunks=512 probes=1069498347 fixups=0
+    map 0.077 | pass1 walk 2.063 (chunk max 2.059, sum 23.029) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 1.981 (wait 0.000) | sort 0.000 write 0.004 | total 2.144 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 509) | probes 1069498347 inflated 385817 near 0 probe_t 19.749 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=32 oneblob_text load=10.61
+   7.27 start Indexing objects
+   7.27 Indexing objects: 100% (1/1), done.
+   7.49 start TOTAL 7.51 s RSS 4616 KB
+   7.49 end
+## pidx T=1 oneblob_text --sha1=dc load=10.53
+  pidx T=1 sha1=dc mode=tree objects=1 deltas=0 chunks=1 probes=0 fixups=0
+    map 0.026 | pass1 walk 3.203 (chunk max 3.203, sum 3.203) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 0.655 (wait 0.000) | sort 0.000 write 0.002 | total 3.231 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx T=32 oneblob_text --sha1=dc load=10.53
+  pidx T=32 sha1=dc mode=tree objects=1 deltas=0 chunks=512 probes=234743161 fixups=0
+    map 0.023 | pass1 walk 3.340 (chunk max 3.338, sum 7.982) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 0.719 (wait 0.000) | sort 0.000 write 0.004 | total 3.367 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 511) | probes 234743161 inflated 86434 near 0 probe_t 4.644 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=32 oneblob_text --sha1=dc-rs load=10.24
+  pidx T=32 sha1=dc-rs mode=tree objects=1 deltas=0 chunks=512 probes=234743161 fixups=0
+    map 0.023 | pass1 walk 3.273 (chunk max 3.271, sum 8.006) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 0.393 (wait 0.000) | sort 0.000 write 0.004 | total 3.301 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 511) | probes 234743161 inflated 86434 near 0 probe_t 4.735 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=32 fakechain load=9.90
+   0.00 start Indexing objects
+   7.12 Indexing objects: 100% (17891/17891), done.
+   7.24 start TOTAL 7.26 s RSS 5804 KB
+   7.24 end
+## pidx T=1 fakechain --sha1=dc load=9.75
+  pidx T=1 sha1=dc mode=tree objects=17891 deltas=0 chunks=1 probes=0 fixups=0
+    map 0.082 | pass1 walk 4.068 (chunk max 4.068, sum 4.068) stitch 0.001 | tree 0.000 resolve 0.000 | packsum 2.843 (wait 0.000) | sort 0.002 write 0.004 | total 4.157 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx T=32 fakechain --sha1=dc load=9.53
+  pidx T=32 sha1=dc mode=tree objects=17891 deltas=0 chunks=512 probes=1020511 fixups=499
+    map 0.081 | pass1 walk 0.180 (chunk max 0.030, sum 5.326) stitch 4.007 | tree 0.000 resolve 0.000 | packsum 2.830 (wait 0.000) | sort 0.001 write 0.004 | total 4.273 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 12 discarded 499 empty 0 (no candidate 0) | probes 1020511 inflated 1544 near 0 probe_t 0.013 | bogus objs 260714 MB 998.67 waste_t 5.193 | rewalk objs 17448 MB 998.62
+## pidx-rs T=32 fakechain --sha1=dc-rs load=9.25
+  pidx T=32 sha1=dc-rs mode=tree objects=17891 deltas=0 chunks=512 probes=1020511 fixups=499
+    map 0.071 | pass1 walk 0.137 (chunk max 0.021, sum 4.142) stitch 2.885 | tree 0.000 resolve 0.000 | packsum 1.639 (wait 0.000) | sort 0.001 write 0.004 | total 3.099 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 12 discarded 499 empty 0 (no candidate 0) | probes 1020511 inflated 1544 near 0 probe_t 0.016 | bogus objs 260714 MB 998.67 waste_t 4.027 | rewalk objs 17448 MB 998.62
+## git dc T=32 oneblob_rand load=9.25
+   7.28 start Indexing objects
+   7.28 Indexing objects: 100% (1/1), done.
+   7.56 start TOTAL 7.58 s RSS 4716 KB
+   7.56 end
+## pidx T=1 oneblob_rand --sha1=dc load=8.67
+  pidx T=1 sha1=dc mode=tree objects=1 deltas=0 chunks=1 probes=0 fixups=0
+    map 0.070 | pass1 walk 3.042 (chunk max 3.042, sum 3.042) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 2.911 (wait 0.000) | sort 0.000 write 0.004 | total 3.115 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx T=32 oneblob_rand --sha1=dc load=8.62
+  pidx T=32 sha1=dc mode=tree objects=1 deltas=0 chunks=512 probes=1069498347 fixups=0
+    map 0.064 | pass1 walk 3.382 (chunk max 3.379, sum 24.209) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 2.907 (wait 0.000) | sort 0.000 write 0.004 | total 3.451 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 509) | probes 1069498347 inflated 385817 near 0 probe_t 19.135 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=32 oneblob_rand --sha1=dc-rs load=8.62
+  pidx T=32 sha1=dc-rs mode=tree objects=1 deltas=0 chunks=512 probes=1069498347 fixups=0
+    map 0.065 | pass1 walk 2.139 (chunk max 2.135, sum 23.012) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 1.989 (wait 0.000) | sort 0.000 write 0.004 | total 2.209 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 509) | probes 1069498347 inflated 385817 near 0 probe_t 19.698 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## git dc T=32 oneblob_text load=8.49
+   7.18 start Indexing objects
+   7.18 Indexing objects: 100% (1/1), done.
+   7.42 start TOTAL 7.44 s RSS 4672 KB
+   7.42 end
+## pidx T=1 oneblob_text --sha1=dc load=8.29
+  pidx T=1 sha1=dc mode=tree objects=1 deltas=0 chunks=1 probes=0 fixups=0
+    map 0.023 | pass1 walk 3.292 (chunk max 3.292, sum 3.292) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 0.652 (wait 0.000) | sort 0.000 write 0.002 | total 3.316 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 0 (no candidate 0) | probes 0 inflated 0 near 0 probe_t 0.000 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx T=32 oneblob_text --sha1=dc load=9.23
+  pidx T=32 sha1=dc mode=tree objects=1 deltas=0 chunks=512 probes=234743161 fixups=0
+    map 0.017 | pass1 walk 3.395 (chunk max 3.392, sum 8.956) stitch 0.001 | tree 0.000 resolve 0.000 | packsum 0.770 (wait 0.000) | sort 0.000 write 0.003 | total 3.416 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 511) | probes 234743161 inflated 86434 near 0 probe_t 5.564 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+## pidx-rs T=32 oneblob_text --sha1=dc-rs load=9.05
+  pidx T=32 sha1=dc-rs mode=tree objects=1 deltas=0 chunks=512 probes=234743161 fixups=0
+    map 0.021 | pass1 walk 3.264 (chunk max 3.234, sum 8.156) stitch 0.000 | tree 0.000 resolve 0.000 | packsum 0.394 (wait 0.000) | sort 0.000 write 0.003 | total 3.289 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 0 empty 511 (no candidate 511) | probes 234743161 inflated 86434 near 0 probe_t 4.923 | bogus objs 0 MB 0.00 waste_t 0.000 | rewalk objs 0 MB 0.00
+#### fakechain: threads and chunks
+## pidx T=2 fakechain --sha1=dc load=9.05
+  pidx T=2 sha1=dc mode=tree objects=17891 deltas=0 chunks=32 probes=64211 fixups=31
+    map 0.065 | pass1 walk 2.063 (chunk max 0.148, sum 4.108) stitch 3.787 | tree 0.000 resolve 0.000 | packsum 2.796 (wait 0.000) | sort 0.001 write 0.003 | total 5.919 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 31 empty 0 (no candidate 0) | probes 64211 inflated 93 near 0 probe_t 0.001 | bogus objs 259130 MB 991.96 waste_t 3.981 | rewalk objs 17331 MB 991.92
+## pidx T=4 fakechain --sha1=dc load=8.64
+  pidx T=4 sha1=dc mode=tree objects=17891 deltas=0 chunks=64 probes=126749 fixups=63
+    map 0.062 | pass1 walk 1.054 (chunk max 0.082, sum 4.181) stitch 3.894 | tree 0.000 resolve 0.000 | packsum 2.784 (wait 0.000) | sort 0.001 write 0.003 | total 5.014 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 63 empty 0 (no candidate 0) | probes 126749 inflated 190 near 0 probe_t 0.001 | bogus objs 263310 MB 1007.97 waste_t 4.116 | rewalk objs 17611 MB 1007.94
+## pidx T=8 fakechain --sha1=dc load=8.43
+  pidx T=8 sha1=dc mode=tree objects=17891 deltas=0 chunks=128 probes=255919 fixups=127
+    map 0.064 | pass1 walk 0.550 (chunk max 0.051, sum 4.291) stitch 3.946 | tree 0.000 resolve 0.000 | packsum 2.775 (wait 0.000) | sort 0.001 write 0.003 | total 4.564 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 127 empty 0 (no candidate 0) | probes 255919 inflated 382 near 0 probe_t 0.002 | bogus objs 265400 MB 1015.97 waste_t 4.256 | rewalk objs 17751 MB 1015.96
+## pidx T=16 fakechain --sha1=dc load=8.96
+  pidx T=16 sha1=dc mode=tree objects=17891 deltas=0 chunks=256 probes=514485 fixups=255
+    map 0.063 | pass1 walk 0.279 (chunk max 0.032, sum 4.414) stitch 3.933 | tree 0.000 resolve 0.000 | packsum 2.805 (wait 0.000) | sort 0.001 write 0.003 | total 4.279 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 255 empty 0 (no candidate 0) | probes 514485 inflated 769 near 0 probe_t 0.005 | bogus objs 266445 MB 1019.97 waste_t 4.393 | rewalk objs 17821 MB 1019.96
+## pidx T=32 fakechain --sha1=dc load=9.76
+  pidx T=32 sha1=dc mode=tree objects=17891 deltas=0 chunks=512 probes=1020511 fixups=499
+    map 0.066 | pass1 walk 0.157 (chunk max 0.027, sum 4.883) stitch 3.812 | tree 0.000 resolve 0.000 | packsum 2.744 (wait 0.000) | sort 0.001 write 0.003 | total 4.040 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 12 discarded 499 empty 0 (no candidate 0) | probes 1020511 inflated 1544 near 0 probe_t 0.012 | bogus objs 260714 MB 998.67 waste_t 4.760 | rewalk objs 17448 MB 998.62
+## pidx T=32 fakechain --sha1=dc --cpt 1 load=9.46
+  pidx T=32 sha1=dc mode=tree objects=17891 deltas=0 chunks=32 probes=64211 fixups=31
+    map 0.061 | pass1 walk 0.223 (chunk max 0.219, sum 4.938) stitch 3.808 | tree 0.000 resolve 0.000 | packsum 2.757 (wait 0.000) | sort 0.001 write 0.004 | total 4.096 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 31 empty 0 (no candidate 0) | probes 64211 inflated 93 near 0 probe_t 0.002 | bogus objs 259130 MB 991.96 waste_t 4.719 | rewalk objs 17331 MB 991.92
+## pidx T=32 fakechain --sha1=dc --cpt 4 load=9.26
+  pidx T=32 sha1=dc mode=tree objects=17891 deltas=0 chunks=128 probes=255919 fixups=127
+    map 0.057 | pass1 walk 0.189 (chunk max 0.073, sum 5.606) stitch 3.984 | tree 0.000 resolve 0.000 | packsum 2.890 (wait 0.000) | sort 0.001 write 0.003 | total 4.234 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 0 discarded 127 empty 0 (no candidate 0) | probes 255919 inflated 382 near 0 probe_t 0.004 | bogus objs 265400 MB 1015.97 waste_t 5.529 | rewalk objs 17751 MB 1015.96
+## pidx T=32 fakechain --sha1=dc --cpt 64 load=8.76
+  pidx T=32 sha1=dc mode=tree objects=17891 deltas=0 chunks=2048 probes=4015329 fixups=1979
+    map 0.060 | pass1 walk 0.159 (chunk max 0.010, sum 4.942) stitch 3.843 | tree 0.000 resolve 0.000 | packsum 2.794 (wait 0.000) | sort 0.001 write 0.003 | total 4.067 s
+    spec probe_objs=3 accept_mb=4.00 | chunks ok 1 resync 68 discarded 1979 empty 0 (no candidate 0) | probes 4015329 inflated 6189 near 0 probe_t 0.050 | bogus objs 258561 MB 993.42 waste_t 4.741 | rewalk objs 17338 MB 992.32

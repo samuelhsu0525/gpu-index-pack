@@ -1,0 +1,20 @@
+awesome bc98e517ddca672f55f9857d714fc3ea3c3540b2 107
+zlib 358aaf67b33c3f87cbf03e6bd988507f896e05f6 104
+jq 23f17c33b99de21bf0391a44586dd79299f7f815 102
+libgit2 e1f4f33c29eac69132029628dffed357de155cad 107
+curl 247091fdf1c253e17d6e35fef513adab4a786ce3 104
+redis 58954a2c900ad7456b1e65365e450a059faee9e4 105
+godot-demo-projects 281a99f02178db944bcddef39aa694e3bfbe354a 119
+twemoji bad3bceeafc901ace42a3dfe0421db6388daafb9 107
+-r--r--r-- 1 user group    1627129 Dec  9 01:08 data/extra/awesome.pack
+-r--r--r-- 1 user group  135205888 Dec  9 01:08 data/extra/curl.pack
+-r--r--r-- 1 user group  618922124 Dec  9 01:09 data/extra/godot-demo-projects.pack
+-rw-r--r-- 1 user group  491527802 Dec  8 23:22 data/extra/inc_v7.0_v7.4-rc4.pack
+-rw-r--r-- 1 user group  163509385 Dec  8 23:22 data/extra/inc_v7.3_v7.4-rc4.pack
+-rw-r--r-- 1 user group   13001379 Dec  8 23:21 data/extra/inc_v7.4-rc3_v7.4-rc4.pack
+-r--r--r-- 1 user group    8681913 Dec  9 01:08 data/extra/jq.pack
+-r--r--r-- 1 user group   77414178 Dec  9 01:08 data/extra/libgit2.pack
+-rw-r--r-- 1 user group 4159985343 Dec  8 23:18 data/extra/llvm_ref.pack
+-r--r--r-- 1 user group  230112196 Dec  9 01:09 data/extra/redis.pack
+-r--r--r-- 1 user group  862716644 Dec  9 01:10 data/extra/twemoji.pack
+-r--r--r-- 1 user group    5921289 Dec  9 01:08 data/extra/zlib.pack

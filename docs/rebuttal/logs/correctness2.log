@@ -1,0 +1,209 @@
+pack-31980fb74d3 [pidx --sha1=dc] SAME
+pack-31980fb74d3 [pidx --sha1=plain] SAME
+pack-31980fb74d3 [pidx --sha1=dc --level] SAME
+pack-31980fb74d3 [pidx-rs --sha1=dc-rs] SAME
+pack-31980fb74d3 [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+pack-31980fb74d3 [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+pack-31980fb74d3 [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+pack-31980fb74d3 [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+pack-3a2803b490a [pidx --sha1=dc] SAME
+pack-3a2803b490a [pidx --sha1=plain] SAME
+pack-3a2803b490a [pidx --sha1=dc --level] SAME
+pack-3a2803b490a [pidx-rs --sha1=dc-rs] SAME
+pack-3a2803b490a [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+pack-3a2803b490a [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+pack-3a2803b490a [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+pack-3a2803b490a [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+pack-5e456bbe955 [pidx --sha1=dc] SAME
+pack-5e456bbe955 [pidx --sha1=plain] SAME
+pack-5e456bbe955 [pidx --sha1=dc --level] SAME
+pack-5e456bbe955 [pidx-rs --sha1=dc-rs] SAME
+pack-5e456bbe955 [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+pack-5e456bbe955 [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+pack-5e456bbe955 [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+pack-5e456bbe955 [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+pack-1fc7be652fa [pidx --sha1=dc] SAME
+pack-1fc7be652fa [pidx --sha1=plain] SAME
+pack-1fc7be652fa [pidx --sha1=dc --level] SAME
+pack-1fc7be652fa [pidx-rs --sha1=dc-rs] SAME
+pack-1fc7be652fa [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+pack-1fc7be652fa [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+pack-1fc7be652fa [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+pack-1fc7be652fa [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+pack-da92d270f17 [pidx --sha1=dc] SAME
+pack-da92d270f17 [pidx --sha1=plain] SAME
+pack-da92d270f17 [pidx --sha1=dc --level] SAME
+pack-da92d270f17 [pidx-rs --sha1=dc-rs] SAME
+pack-da92d270f17 [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+pack-da92d270f17 [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+pack-da92d270f17 [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+pack-da92d270f17 [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+pack-ca005729be9 [pidx --sha1=dc] SAME
+pack-ca005729be9 [pidx --sha1=plain] SAME
+pack-ca005729be9 [pidx --sha1=dc --level] SAME
+pack-ca005729be9 [pidx-rs --sha1=dc-rs] SAME
+pack-ca005729be9 [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+pack-ca005729be9 [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+pack-ca005729be9 [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+pack-ca005729be9 [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+pack-5cec0591179 [pidx --sha1=dc] SAME
+pack-5cec0591179 [pidx --sha1=plain] SAME
+pack-5cec0591179 [pidx --sha1=dc --level] SAME
+pack-5cec0591179 [pidx-rs --sha1=dc-rs] SAME
+pack-5cec0591179 [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+pack-5cec0591179 [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+pack-5cec0591179 [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+pack-5cec0591179 [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+ref.pack [pidx --sha1=dc] SAME
+ref.pack [pidx --sha1=plain] SAME
+ref.pack [pidx --sha1=dc --level] SAME
+ref.pack [pidx-rs --sha1=dc-rs] SAME
+ref.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+ref.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+ref.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+ref.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+w16.pack [pidx --sha1=dc] SAME
+w16.pack [pidx --sha1=plain] SAME
+w16.pack [pidx --sha1=dc --level] SAME
+w16.pack [pidx-rs --sha1=dc-rs] SAME
+w16.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+w16.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+w16.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+w16.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+w1.pack [pidx --sha1=dc] SAME
+w1.pack [pidx --sha1=plain] SAME
+w1.pack [pidx --sha1=dc --level] SAME
+w1.pack [pidx-rs --sha1=dc-rs] SAME
+w1.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+w1.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+w1.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+w1.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+w2.pack [pidx --sha1=dc] SAME
+w2.pack [pidx --sha1=plain] SAME
+w2.pack [pidx --sha1=dc --level] SAME
+w2.pack [pidx-rs --sha1=dc-rs] SAME
+w2.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+w2.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+w2.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+w2.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+w4.pack [pidx --sha1=dc] SAME
+w4.pack [pidx --sha1=plain] SAME
+w4.pack [pidx --sha1=dc --level] SAME
+w4.pack [pidx-rs --sha1=dc-rs] SAME
+w4.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+w4.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+w4.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+w4.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+w8.pack [pidx --sha1=dc] SAME
+w8.pack [pidx --sha1=plain] SAME
+w8.pack [pidx --sha1=dc --level] SAME
+w8.pack [pidx-rs --sha1=dc-rs] SAME
+w8.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+w8.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+w8.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+w8.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+dup.pack [pidx --sha1=dc] SAME
+dup.pack [pidx --sha1=plain] SAME
+dup.pack [pidx --sha1=dc --level] SAME
+dup.pack [pidx-rs --sha1=dc-rs] SAME
+dup.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+dup.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+dup.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+dup.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+stitch.pack [pidx --sha1=dc] SAME
+stitch.pack [pidx --sha1=plain] SAME
+stitch.pack [pidx --sha1=dc --level] SAME
+stitch.pack [pidx-rs --sha1=dc-rs] SAME
+stitch.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+stitch.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+stitch.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+stitch.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+postfail.pack [pidx --sha1=dc] SAME
+postfail.pack [pidx --sha1=plain] SAME
+postfail.pack [pidx --sha1=dc --level] SAME
+postfail.pack [pidx-rs --sha1=dc-rs] SAME
+postfail.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+postfail.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+postfail.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+postfail.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+postfail4m.pack [pidx --sha1=dc] SAME
+postfail4m.pack [pidx --sha1=plain] SAME
+postfail4m.pack [pidx --sha1=dc --level] SAME
+postfail4m.pack [pidx-rs --sha1=dc-rs] SAME
+postfail4m.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] SAME
+postfail4m.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] SAME
+postfail4m.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] SAME
+postfail4m.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] SAME
+corrupt bad_trailer.pack [pidx --sha1=dc] exit=128
+corrupt bad_trailer.pack [pidx --sha1=plain] exit=128
+corrupt bad_trailer.pack [pidx --sha1=dc --level] exit=128
+corrupt bad_trailer.pack [pidx-rs --sha1=dc-rs] exit=128
+corrupt bad_trailer.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] exit=128
+corrupt bad_trailer.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] exit=128
+corrupt bad_trailer.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] exit=128
+corrupt bad_trailer.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] exit=128
+corrupt flip_adler.pack [pidx --sha1=dc] exit=128
+corrupt flip_adler.pack [pidx --sha1=plain] exit=128
+corrupt flip_adler.pack [pidx --sha1=dc --level] exit=128
+corrupt flip_adler.pack [pidx-rs --sha1=dc-rs] exit=128
+corrupt flip_adler.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] exit=128
+corrupt flip_adler.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] exit=128
+corrupt flip_adler.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] exit=128
+corrupt flip_adler.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] exit=128
+corrupt flip_data_0.pack [pidx --sha1=dc] exit=128
+corrupt flip_data_0.pack [pidx --sha1=plain] exit=128
+corrupt flip_data_0.pack [pidx --sha1=dc --level] exit=128
+corrupt flip_data_0.pack [pidx-rs --sha1=dc-rs] exit=128
+corrupt flip_data_0.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] exit=128
+corrupt flip_data_0.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] exit=128
+corrupt flip_data_0.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] exit=128
+corrupt flip_data_0.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] exit=128
+corrupt flip_data_1.pack [pidx --sha1=dc] exit=128
+corrupt flip_data_1.pack [pidx --sha1=plain] exit=128
+corrupt flip_data_1.pack [pidx --sha1=dc --level] exit=128
+corrupt flip_data_1.pack [pidx-rs --sha1=dc-rs] exit=128
+corrupt flip_data_1.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] exit=128
+corrupt flip_data_1.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] exit=128
+corrupt flip_data_1.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] exit=128
+corrupt flip_data_1.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] exit=128
+corrupt flip_data_2.pack [pidx --sha1=dc] exit=128
+corrupt flip_data_2.pack [pidx --sha1=plain] exit=128
+corrupt flip_data_2.pack [pidx --sha1=dc --level] exit=128
+corrupt flip_data_2.pack [pidx-rs --sha1=dc-rs] exit=128
+corrupt flip_data_2.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] exit=128
+corrupt flip_data_2.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] exit=128
+corrupt flip_data_2.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] exit=128
+corrupt flip_data_2.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] exit=128
+corrupt flip_data_3.pack [pidx --sha1=dc] exit=128
+corrupt flip_data_3.pack [pidx --sha1=plain] exit=128
+corrupt flip_data_3.pack [pidx --sha1=dc --level] exit=128
+corrupt flip_data_3.pack [pidx-rs --sha1=dc-rs] exit=128
+corrupt flip_data_3.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] exit=128
+corrupt flip_data_3.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] exit=128
+corrupt flip_data_3.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] exit=128
+corrupt flip_data_3.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] exit=128
+corrupt flip_header.pack [pidx --sha1=dc] exit=128
+corrupt flip_header.pack [pidx --sha1=plain] exit=128
+corrupt flip_header.pack [pidx --sha1=dc --level] exit=128
+corrupt flip_header.pack [pidx-rs --sha1=dc-rs] exit=128
+corrupt flip_header.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] exit=128
+corrupt flip_header.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] exit=128
+corrupt flip_header.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] exit=128
+corrupt flip_header.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] exit=128
+corrupt truncated.pack [pidx --sha1=dc] exit=128
+corrupt truncated.pack [pidx --sha1=plain] exit=128
+corrupt truncated.pack [pidx --sha1=dc --level] exit=128
+corrupt truncated.pack [pidx-rs --sha1=dc-rs] exit=128
+corrupt truncated.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] exit=128
+corrupt truncated.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] exit=128
+corrupt truncated.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] exit=128
+corrupt truncated.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] exit=128
+corrupt postfail_bad.pack [pidx --sha1=dc] exit=128
+corrupt postfail_bad.pack [pidx --sha1=plain] exit=128
+corrupt postfail_bad.pack [pidx --sha1=dc --level] exit=128
+corrupt postfail_bad.pack [pidx-rs --sha1=dc-rs] exit=128
+corrupt postfail_bad.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc] exit=128
+corrupt postfail_bad.pack [pidx-gpu --gpu --gpu-min 0 --sha1=dc --cpudc] exit=128
+corrupt postfail_bad.pack [pidx-gpu --gpu --gpu-min 0 --sha1=plain] exit=128
+corrupt postfail_bad.pack [pidx-gpu-rs --gpu --gpu-min 0 --sha1=dc-rs] exit=128
+ALL CORRECT
