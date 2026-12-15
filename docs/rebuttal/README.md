@@ -13,6 +13,7 @@ Paths under the scratch directory are shown as `$WORK`; user names are replaced 
   and its six panels as single-column figures.
   `fig_datasets` (2 panels): the extra datasets from 1.6 MB to a 4.2 GB REF_DELTA pack (time and speedup over git),
   and PIDX-Rust thread scaling vs forced GPU on the smallest packs; numbers in `datasets_data.txt`.
+  `fig_datasets_bars`: the same in the style of `fig_speedup`, small packs only (1.6–135 MB): speedup over git as bars.
 
 Regenerate:
 

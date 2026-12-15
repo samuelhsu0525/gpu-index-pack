@@ -26,12 +26,36 @@ NAMES = {'awesome': 'awesome', 'zlib': 'zlib', 'jq': 'jq', 'inc_v7.4-rc3_v7.4-rc
          'twemoji': 'twemoji (PNG/SVG)', 'llvm_ref': 'llvm, REF_DELTA only'}
 TOOLS = [('git-dc', '', 'git', 's'), ('gix', '', 'gix', '^'), ('pidx-gpu-rs', '--gpu --sha1=dc-rs', 'pidx-gpu', 'o')]
 SMALL = ['awesome', 'zlib', 'jq', 'inc_v7.4-rc3_v7.4-rc4']
-SMALL_COL = [mf.YELLOW, mf.MAGENTA, mf.GREEN, mf.VIOLET]   # packs, not tools: avoid the tool colours of (a)
+SMALL_COL = dict(zip(SMALL, [mf.YELLOW, mf.MAGENTA, mf.GREEN, mf.VIOLET]))   # packs, not tools: avoid the tool colours of (a)
+BAR_PACKS = ['awesome', 'jq', 'inc_v7.4-rc3_v7.4-rc4', 'libgit2', 'curl']   # fig_datasets_bars: small packs only, 1.6-135 MB
+BAR_SMALL = ['awesome', 'jq', 'inc_v7.4-rc3_v7.4-rc4']
 DATA = []
 
 
 def human(b):
     return '%.1f MB' % (b / 1e6) if b < 1e9 else '%.1f GB' % (b / 1e9)
+
+
+def draw_small(bx, mean, record, small=SMALL):
+    """(b) small packs: PIDX-Rust strong scaling on the CPU path, and the forced-GPU time."""
+    TS = [1, 4, 16, 32]
+    for p in small:
+        col = SMALL_COL[p]
+        ys = [mean((p, 'pidx-rs', '--sha1=dc-rs', t)) for t in TS]
+        bx.plot(TS, ys, color=col, marker='o', markeredgecolor='white', markeredgewidth=0.6, label=NAMES[p])
+        gpu = mean((p, 'pidx-gpu-rs', '--gpu --gpu-min 0 --sha1=dc-rs', 32))
+        bx.scatter([128], [gpu], marker='D', s=20, color=col, edgecolor='white', linewidth=0.6, zorder=3)
+        if record: DATA.append('small: %s pidx-rs %s forced-gpu %.3f' % (p, ' '.join('T%d %.3f' % (t, y) for t, y in zip(TS, ys)), gpu))
+    bx.axvline(64, color=mf.AXIS, linewidth=0.6)
+    bx.annotate('GPU\nforced', (128, 0.5), ha='center', va='top', fontsize=8, color=mf.INK2)
+    bx.set_xscale('log', base=2); bx.set_yscale('log')
+    bx.xaxis.set_major_locator(FixedLocator(TS + [128]))
+    bx.xaxis.set_major_formatter(FuncFormatter(lambda v, _: 'GPU' if v == 128 else '%d' % v)); bx.xaxis.set_minor_locator(NullLocator())
+    bx.yaxis.set_major_locator(FixedLocator([0.01, 0.03, 0.1, 0.3, 1])); bx.yaxis.set_minor_locator(NullLocator())
+    bx.yaxis.set_major_formatter(FuncFormatter(lambda v, _: '%g' % v)); bx.set_ylim(0.01, 1.5); bx.set_xlim(0.8, 180)
+    bx.set_xlabel('PIDX-Rust threads (CPU path)'); bx.set_ylabel('Time (s), log scale')
+    bx.set_title('(b) Small packs: CPU threads vs forced GPU', loc='left')
+    bx.legend(loc='lower center', bbox_to_anchor=(0.45, 1.07), ncol=len(small) if len(small) <= 3 else 2, handlelength=1.2, columnspacing=0.8)
 
 
 def main():
@@ -68,25 +92,29 @@ def main():
     ax.invert_yaxis(); ax.grid(axis='y', visible=False); ax.set_xlabel('Time (s), 32 threads, log scale')
     ax.set_title('(a) Every pack: speedup over git on the right', loc='left')
     ax.legend(loc='lower center', bbox_to_anchor=(0.45, 1.07), ncol=3, handletextpad=0.2, columnspacing=0.9)
-    # (b) small packs: PIDX-Rust scaling and forced GPU
-    TS = [1, 4, 16, 32]
-    for p, col in zip(SMALL, SMALL_COL):
-        ys = [mean((p, 'pidx-rs', '--sha1=dc-rs', t)) for t in TS]
-        bx.plot(TS, ys, color=col, marker='o', markeredgecolor='white', markeredgewidth=0.6, label=NAMES[p])
-        gpu = mean((p, 'pidx-gpu-rs', '--gpu --gpu-min 0 --sha1=dc-rs', 32))
-        bx.scatter([128], [gpu], marker='D', s=20, color=col, edgecolor='white', linewidth=0.6, zorder=3)
-        DATA.append('small: %s pidx-rs %s forced-gpu %.3f' % (p, ' '.join('T%d %.3f' % (t, y) for t, y in zip(TS, ys)), gpu))
-    bx.axvline(64, color=mf.AXIS, linewidth=0.6)
-    bx.annotate('GPU\nforced', (128, 0.5), ha='center', va='top', fontsize=8, color=mf.INK2)
-    bx.set_xscale('log', base=2); bx.set_yscale('log')
-    bx.xaxis.set_major_locator(FixedLocator(TS + [128]))
-    bx.xaxis.set_major_formatter(FuncFormatter(lambda v, _: 'GPU' if v == 128 else '%d' % v)); bx.xaxis.set_minor_locator(NullLocator())
-    bx.yaxis.set_major_locator(FixedLocator([0.01, 0.03, 0.1, 0.3, 1])); bx.yaxis.set_minor_locator(NullLocator())
-    bx.yaxis.set_major_formatter(FuncFormatter(lambda v, _: '%g' % v)); bx.set_ylim(0.01, 1.5); bx.set_xlim(0.8, 180)
-    bx.set_xlabel('PIDX-Rust threads (CPU path)'); bx.set_ylabel('Time (s), log scale')
-    bx.set_title('(b) Small packs: CPU threads vs forced GPU', loc='left')
-    bx.legend(loc='lower center', bbox_to_anchor=(0.45, 1.07), ncol=2, handlelength=1.2, columnspacing=0.8)
+    draw_small(bx, mean, True)
     mf.save(fig, 'fig_datasets', a.out)
+
+    # Small packs only, drawn like fig_speedup: speedup over git as bars (linear axis), labelled with time and speedup.
+    bpacks = BAR_PACKS
+    mf.WIDE.add('fig_datasets_bars')
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(mf.COL2, 2.4), gridspec_kw={'width_ratios': [1.55, 1], 'wspace': 0.55})
+    h = 0.36
+    for off, (tool, extra, ent) in zip((-h / 2, h / 2), [('gix', '', 'gix'), ('pidx-gpu-rs', '--gpu --sha1=dc-rs', 'pidx-gpu')]):
+        ts = [mean((p, tool, extra, 32)) for p in bpacks]; sp = [mean((p, 'git-dc', '', 32)) / t for p, t in zip(bpacks, ts)]
+        r = ax.barh([y + off for y in range(len(bpacks))], sp, height=h, color=mf.TOOL[ent][1],
+                    label='PIDX (default)' if ent == 'pidx-gpu' else mf.TOOL[ent][0])
+        for rect, t, v in zip(r, ts, sp):
+            ax.annotate('%s  %.1f×' % ('%.1f s' % t if t >= 10 else '%.2f s' % t, v), (rect.get_width(), rect.get_y() + rect.get_height() / 2),
+                        xytext=(3, 0), textcoords='offset points', va='center', ha='left', fontsize=8, color=mf.INK)
+    ax.set_yticks(range(len(bpacks)))
+    ax.set_yticklabels(['%s, %s\ngit %s' % (NAMES[p], human(size[p]), '%.1f s' % mean((p, 'git-dc', '', 32)) if mean((p, 'git-dc', '', 32)) >= 10
+                        else '%.2f s' % mean((p, 'git-dc', '', 32))) for p in bpacks], linespacing=1.0)
+    ax.invert_yaxis(); ax.grid(axis='y', visible=False); ax.set_xlim(0, 18); ax.set_xlabel('Speedup over git 2.56.1 (32 threads)')
+    ax.set_title('(a) Small packs: time and speedup over git', loc='left')
+    ax.legend(loc='lower center', bbox_to_anchor=(0.45, 1.04), ncol=2, handlelength=1, columnspacing=0.9)
+    draw_small(bx, mean, False, BAR_SMALL)
+    mf.save(fig, 'fig_datasets_bars', a.out)
     with open(os.path.join(a.out, 'datasets_data.txt'), 'w') as f: f.write('\n'.join(DATA) + '\n')
 
 
