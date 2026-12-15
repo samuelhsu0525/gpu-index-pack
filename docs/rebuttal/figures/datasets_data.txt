@@ -1,0 +1,16 @@
+datasets: awesome 1627129 git 0.237 gix 0.050 pidx-c 0.038 pidx 0.023 x10.4
+datasets: zlib 5921289 git 0.260 gix 0.093 pidx-c 0.047 pidx 0.048 x5.4
+datasets: jq 8681913 git 0.333 gix 0.130 pidx-c 0.061 pidx 0.050 x6.7
+datasets: inc_v7.4-rc3_v7.4-rc4 13001379 git 1.113 gix 0.150 pidx-c 0.095 pidx 0.076 x14.6
+datasets: libgit2 77414178 git 2.043 gix 0.960 pidx-c 0.455 pidx 0.421 x4.8
+datasets: curl 135205888 git 3.527 gix 1.777 pidx-c 0.645 pidx 0.547 x6.4
+datasets: inc_v7.3_v7.4-rc4 163509385 git 5.447 gix 1.617 pidx-c 0.703 pidx 0.564 x9.7
+datasets: redis 230112196 git 4.277 gix 2.083 pidx-c 0.848 pidx 0.718 x6.0
+datasets: inc_v7.0_v7.4-rc4 491527802 git 16.263 gix 6.870 pidx-c 1.945 pidx 1.710 x9.5
+datasets: godot-demo-projects 618922124 git 8.073 gix 3.693 pidx-c 1.912 pidx 1.728 x4.7
+datasets: twemoji 862716644 git 8.997 gix 3.840 pidx-c 2.366 pidx 1.406 x6.4
+datasets: llvm_ref 4159985343 git 125.680 gix 81.090 pidx-c 36.901 pidx 32.465 x3.9
+small: awesome pidx-rs T1 0.101 T4 0.046 T16 0.025 T32 0.027 forced-gpu 0.592
+small: zlib pidx-rs T1 0.282 T4 0.095 T16 0.045 T32 0.035 forced-gpu 0.666
+small: jq pidx-rs T1 0.414 T4 0.134 T16 0.056 T32 0.043 forced-gpu 0.637
+small: inc_v7.4-rc3_v7.4-rc4 pidx-rs T1 0.502 T4 0.156 T16 0.083 T32 0.083 forced-gpu 0.739
