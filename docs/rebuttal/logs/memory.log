@@ -1,0 +1,19 @@
+## pidx T=32 linux --sha1=dc  load=8.51
+  map 0.494 | pass1 walk 3.622 (chunk max 0.514, sum 113.368) stitch 0.644 | tree 0.464 resolve 22.199 | packsum 21.382 (wait 0.000) | sort 0.638 write 1.017 | total 29.078 s
+TOTAL 29.48 s RSS 8532280 KB
+## pidx T=32 linux --sha1=dc --level load=19.39
+  map 0.494 | pass1 walk 3.689 (chunk max 0.703, sum 115.113) stitch 0.612 | tree 0.624 resolve 24.441 | packsum 18.410 (wait 0.000) | sort 0.566 write 5.100 | total 35.525 s
+TOTAL 37.80 s RSS 32854528 KB
+## pidx T=32 linux --sha1=dc  load=23.39
+  map 0.504 | pass1 walk 3.645 (chunk max 0.538, sum 113.757) stitch 0.673 | tree 0.474 resolve 22.199 | packsum 20.741 (wait 0.000) | sort 0.579 write 5.056 | total 33.129 s
+TOTAL 33.64 s RSS 8493920 KB
+## pidx T=32 linux --sha1=dc --level load=24.49
+  map 0.496 | pass1 walk 3.663 (chunk max 0.540, sum 114.703) stitch 0.644 | tree 0.605 resolve 26.226 | packsum 19.385 (wait 0.000) | sort 0.639 write 5.210 | total 37.483 s
+TOTAL 40.09 s RSS 32847740 KB
+## pidx T=32 linux --sha1=dc  load=24.60
+  map 0.520 | pass1 walk 3.736 (chunk max 0.626, sum 116.618) stitch 0.594 | tree 0.438 resolve 22.168 | packsum 20.677 (wait 0.000) | sort 0.621 write 4.927 | total 33.003 s
+TOTAL 33.40 s RSS 8515360 KB
+## pidx T=32 linux --sha1=dc --level load=26.81
+  map 0.497 | pass1 walk 3.778 (chunk max 0.617, sum 118.232) stitch 0.645 | tree 0.640 resolve 25.121 | packsum 19.082 (wait 0.000) | sort 0.541 write 4.520 | total 35.743 s
+TOTAL 38.11 s RSS 32847144 KB
+done-run8
