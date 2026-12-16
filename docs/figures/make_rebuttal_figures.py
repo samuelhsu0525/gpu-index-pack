@@ -3,7 +3,8 @@
 
 usage: make_rebuttal_figures.py LOG [--out DIR]
   LOG: scaling_all.log (REPS repetitions of git, PIDX-C, PIDX-Rust, PIDX-GPU at T = 1..64 on git/git, llvm-project, Linux)
-Writes fig_scaling_all.pdf/.png and appends the plotted numbers to scaling_all_data.txt.
+Writes fig_scaling_all.pdf/.png (rebuttal), fig_strong_scaling_all.pdf/.png (camera-ready Fig. 4: the speedup row only)
+and the six single panels, and writes the plotted numbers to scaling_all_data.txt.
 Same style and entity colours as make_figures.py. Points are medians; whiskers span min..max of the repetitions.
 """
 import argparse, os, statistics as st, sys
@@ -91,6 +92,16 @@ def main():
     mf.WIDE.add('fig_scaling_all')
     mf.save(fig, 'fig_scaling_all', a.out)
     with open(os.path.join(a.out, 'scaling_all_data.txt'), 'w') as f: f.write('\n'.join(data) + '\n')
+    # camera-ready Fig. 4: the speedup row only, full width (fig_strong_scaling_all)
+    fig, axs = plt.subplots(1, 3, figsize=(mf.COL2, 2.15), sharey=True)
+    for c, repo in enumerate(REPOS):
+        draw_speedup(axs[c], G, repo); axs[c].set_title(mf.REPO[repo]); axs[c].set_xlabel('Threads')
+    axs[0].set_ylabel('Speedup over 1 thread')
+    h, l = axs[1].get_legend_handles_labels()
+    fig.legend(h, l, loc='lower center', ncol=4, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(w_pad=0.8)
+    mf.WIDE.add('fig_strong_scaling_all')
+    mf.save(fig, 'fig_strong_scaling_all', a.out)
     # the same six panels as single-column figures: fig_scaling_<repo>_{time,speedup}
     for repo in REPOS:
         for kind, draw, ylab in (('time', draw_time, 'Time (s, log)'), ('speedup', draw_speedup, 'Speedup over 1 thread')):
