@@ -1,5 +1,9 @@
 # 平行化與 GPU 加速的 Git Packfile 索引建立
 
+> **Note.** This is our earlier internal write-up (in Chinese), kept for reference. Its numbers are from the
+> review version. The final results are in the camera-ready paper and the top-level `README.md`; the raw logs
+> are in `docs/rebuttal/logs/`.
+
 > NTU-PP-MiniConf 2026 · Final Project 完整報告
 >
 > 暫定論文題目：*Parallelizing Git Pack Indexing without Weakening Its Guarantees: Speculative Boundary Discovery, GPU Delta Resolution, and GPU Collision-Detecting SHA-1*

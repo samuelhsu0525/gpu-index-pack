@@ -2,23 +2,29 @@
 
 `pidx` builds the index of a git packfile (`.idx` v2 and `.rev`) **byte-for-byte identical to
 `git index-pack`**, with all of git's checks kept: collision-detecting SHA-1 (sha1dc), per-object
-CRC32, the whole-pack checksum, and zlib's Adler-32. It is 7–11.6× faster than git 2.56.1 on large
+CRC32, the whole-pack checksum, and zlib's Adler-32. It is 6.9–11.3× faster than git 2.56.1 on large
 repositories.
+
+Paper: *PIDX: Accelerating Git Packfile Indexing through Speculative Parallelism*, NTU-PP-MiniConf 2026
+(camera-ready). The numbers below are the camera-ready results.
 
 | 32 threads, median of 3 | Linux kernel (6.6 GB pack) | llvm-project (4.1 GB) | git/git (0.33 GB) |
 |---|---:|---:|---:|
-| git 2.56.1 | 191.1 s | 128.2 s | 7.49 s |
-| gitoxide | 74.2 s | 52.6 s | 3.70 s |
-| pidx, CPU only (Rust sha1dc) | 24.9 s (7.7×) | 21.7 s (5.9×) | 1.07 s (7.0×) |
-| **pidx, GPU** (sha1dc on the GPU) | **16.4 s (11.6×)** | **18.1 s (7.1×)** | 1.06 s (falls back to the CPU) |
+| git 2.56.1 | 188.9 s | 123.7 s | 7.35 s |
+| git + Rust sha1dc patch | 161.9 s (1.2×) | 106.3 s (1.2×) | 6.45 s (1.1×) |
+| gitoxide 0.62.0 | 73.2 s (2.6×) | 51.0 s (2.4×) | 3.67 s (2.0×) |
+| pidx, CPU only (git's C sha1dc) | 29.3 s (6.5×) | 26.8 s (4.6×) | 1.30 s (5.6×) |
+| pidx, CPU only (Rust sha1dc) | 24.9 s (7.6×) | 20.8 s (5.9×) | 1.04 s (7.1×) |
+| **pidx, GPU** (sha1dc on the GPU) | **16.7 s (11.3×)** | **18.0 s (6.9×)** | 1.02 s (7.2×, falls back to the CPU) |
 
-Measured on 2× Xeon Gold 6226R (32 cores) and an RTX A6000. pidx scales to 18.4–19.2× over its own
-single-thread time at 32 threads (git: 5.1×).
+On the Linux kernel, pidx cuts git's sequential pass 1 from 130.5 s to about 4 s. At 32 threads the CPU
+versions scale to 17.0–22.6× over their own single-thread time (git: 3.5–5.1×).
 
-On an Apple M1 (8 threads, CPU only) pidx with the Rust sha1dc is 3.9–4.3× faster than git 2.56.1 and
-1.5–1.9× faster than gitoxide. With git's C sha1dc it gains only 1.4–1.7×: software sha1dc dominates there,
-and git with the SIMD/ARMv8 sha1dc patch beats it on llvm-project (76.5 s vs 98.3 s).
-Results from six more machines are in the paper's appendix (`docs/figures/make_appendix_figures.py`).
+On six more machines (an H100 node, two desktops with 6 GB GPUs, and three Apple laptops), pidx with the
+Rust sha1dc is 3.1–12.5× faster than git on the Linux kernel, and the GPU version reaches 17.9× on the
+H100 node. On Apple silicon (CPU only), pidx with git's C sha1dc gains only 1.2–2.0× because software
+sha1dc dominates; the Rust sha1dc raises this to 3.4–5.5×. See the paper's appendix and
+`docs/figures/make_appendix_figures.py`.
 
 ## How it works
 
@@ -28,7 +34,7 @@ pidx keeps the result exact and removes that bottleneck:
 
 1. **Speculative boundary discovery (pass 1).**
    - The pack is cut into 16×T chunks.
-   - Each thread starts at the first offset in its chunk where the next 3 objects decode, then walks
+   - Each thread starts at the first offset in its chunk where the next 3 objects decode (or one large object inflates 4 MiB cleanly), then walks
      its chunk doing all of git's pass-1 work: inflate, CRC32, and sha1dc of base objects.
    - Chunks are stitched together. A wrong guess is repaired by re-walking sequentially, so the
      output is always exact.
@@ -48,8 +54,24 @@ pidx keeps the result exact and removes that bottleneck:
      SHA-1 on the GPU.
    - Objects over 2 MB are hashed on the CPU.
 
-See [`docs/report.md`](docs/report.md) for the full write-up: method, experiments, scaling, ablations, and
-limitations.
+The paper has the full method and evaluation. [`docs/report.md`](docs/report.md) is our earlier internal
+write-up in Chinese, with review-version numbers.
+
+## Environment
+
+The main results come from one server:
+
+| | |
+|---|---|
+| CPU | 2× Intel Xeon Gold 6226R (2×16 cores, 2.9 GHz); 32 worker threads unless noted |
+| Memory | 503 GB |
+| GPU | NVIDIA RTX A6000, 48 GB, PCIe 3.0 x16 |
+| OS | Ubuntu 22.04 |
+| Compilers | gcc 11.4 (`-O3 -march=native`), nvcc 12.2 (`-arch=sm_86`), Rust 1.100.0 (`-C target-cpu=native`) |
+| Libraries | zlib 1.2.11, OpenSSL 3.0.2, nvCOMP 6.0.0.12 |
+
+Inputs, baseline commits, and the timing method are in [`docs/repro/README.md`](docs/repro/README.md);
+the other platforms are listed in the paper's appendix.
 
 ## Build
 
@@ -118,13 +140,28 @@ bench/correctness.sh                  # .idx/.rev byte comparison against git, c
 bench/compare.sh    > compare.log     # end-to-end comparison (3 repetitions)
 bench/scaling.sh    > scaling.log     # strong and weak scaling
 bench/ablation.sh   > ablation.log    # ablations and sensitivity
+bench/ablation_reps.sh > ablation_reps.log   # three repetitions of each ablation (camera-ready)
+bench/scaling_all.sh   > scaling_all.log     # strong scaling of every configuration (camera-ready)
 bench/parse_bench.py compare.log --median
 bench/macos.sh      > macos.log       # Apple silicon: correctness, comparison, strong scaling (CPU only)
 python3 docs/figures/make_figures.py --a6000 DIR_WITH_THE_THREE_LOGS --m1 macos.log --out docs/figures
 ```
 
+The rebuttal and camera-ready experiments (speculation statistics, adversarial packs, extra packs, network
+replay) have their own scripts in `bench/` and are listed with their logs in
+[`docs/rebuttal/README.md`](docs/rebuttal/README.md).
+
 `make_figures.py` redraws every figure in `docs/figures/` (PDF and PNG) from the raw logs and writes each
 plotted number to `figures_data.txt`. It also reads `sha1dc_test.log` (output of `build/sha1dc_test`).
+
+## Versions
+
+| Tag / commit | Contents |
+|---|---|
+| `paper-v1` | code, figures, and logs of the review version (submitted 2026-12-01) |
+| `rebuttal` | rebuttal experiments and poster data |
+| `fee37bb` | build used for the camera-ready main results (end-to-end, strong scaling, ablations) |
+| `main` | camera-ready figures and logs |
 
 ## Repository layout
 
@@ -139,4 +176,15 @@ plotted number to `figures_data.txt`. It also reads `sha1dc_test.log` (output of
 | `prototypes/` | feasibility tools: sequential pack scanner, first boundary-search prototype, nvCOMP inflate test |
 | `bench/` | experiment scripts (`macos.sh` for Apple silicon) and log parser |
 | `docs/figures/` | paper figures and `make_figures.py`, which regenerates them from the logs |
+| `docs/rebuttal/` | rebuttal and camera-ready raw logs (end-to-end rerun, speculation, adversarial packs, extra packs, network, ablation repeats, strong scaling of every configuration) and their figures |
+| `docs/repro/` | exact inputs (pack SHA-256, refs) and baseline commits of the server results |
+| `docs/poster/` | poster numbers and figure |
 | `docs/report.md` | full report |
+
+`fig_strong_scaling` and `fig_platforms` in `docs/figures/` are from the review version; the camera-ready uses
+`fig_strong_scaling_all` and the appendix tables instead.
+
+## License
+
+pidx is released under the MIT License (see [`LICENSE`](LICENSE)). `third_party/sha1dc/` keeps its own MIT
+license.

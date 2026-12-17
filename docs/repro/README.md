@@ -23,7 +23,7 @@ a different pack; compare against `packs.sha256`. `refs-<repo>.txt` lists every 
 | git + Rust sha1dc patch (Schindelin) | gitgitgadget/git PR 2240, `aac6a83a8ebd91f33cbe2074245b6d45cb264105` (2026-09-28) | `DC_SHA1_RS=YesPlease` |
 | git + SIMD/ARMv8 sha1dc patch (Chacon) | maschwenk/git PR 1, `5cd339ea00273845babdb5253920f8fa49245a1e` (2026-11-06) | default |
 | gitoxide (gix 0.62.0) | `27ed3a4624a90a98842eec9417c5f6c7383c4baf` (2026-11-24) | `cargo build --release --no-default-features --features max-pure` |
-| PIDX | `c063f1a15b67b92fb546f28610e700665ebb9460` | `make all-variants`: gcc 11.4 `-O3 -march=native`, nvcc 12.2 `-arch=sm_86`, nvCOMP 6.0.0.12, Rust 1.100.0 (`-C target-cpu=native`), zlib 1.2.11, OpenSSL 3.0.2 |
+| PIDX | `fee37bb998d58f7f4147f55b1c45ad3018871a9d` (end-to-end, strong scaling, ablations); `c063f1a15b67b92fb546f28610e700665ebb9460` (weak scaling, sha1dc cost) | `make all-variants`: gcc 11.4 `-O3 -march=native`, nvcc 12.2 `-arch=sm_86`, nvCOMP 6.0.0.12, Rust 1.100.0 (`-C target-cpu=native`), zlib 1.2.11, OpenSSL 3.0.2 |
 
 All git builds also use `NO_CURL NO_EXPAT NO_TCLTK NO_GETTEXT NO_PERL NO_PYTHON NO_GITWEB`.
 
